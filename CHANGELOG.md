@@ -5,6 +5,13 @@ Tutte le modifiche ai plugin, all'installer e al sito web vengono registrate qui
 
 ---
 
+## [2.0.1] — 2026-12-21 — Daniele
+### Installer Selettivo dei Plugin & Pulizia Sito Web
+- **Installer selettivo (`installer/BundleInstaller.cs`):** aggiunta lista interattiva con spunte per scegliere esattamente quali plugin installare o aggiornare (con pulsanti *Seleziona tutti* / *Deseleziona tutti* e opzione di pulizia cache Ableton mirata **solo** ai plugin spuntati, così i preset degli altri plugin restano intatti). La selezione viene mantenuta automaticamente anche dopo l'elevazione Amministratore UAC.
+- **Sito Web (`docs/index.html`):** copy ripulito e reso scorrevole senza marchi esterni o gergo tecnico inutile.
+
+---
+
 ## [2.0.0] — 2026-12-21 — Daniele
 ### Migrazione al Monorepo Condiviso `Orage-audio/PluginAudioOrage`
 - **Architettura collaborativa:** creati `AGENTS.md`, `BUNDLE_MANIFEST.json`, `CHANGELOG.md` e struttura pulita `plugins/<NomePlugin>/` per lavorare in due PC diversi con Antigravity sempre sincronizzati.

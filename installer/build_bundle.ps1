@@ -55,8 +55,9 @@ foreach ($p in $manifest.plugins) {
     $disp = ($p.displayName -replace '\|', '-')
     $ver = ($p.version -replace '\|', '-')
     $vst = ($p.vst3Name -replace '\|', '-')
+    $exe = ($p.exeName -replace '\|', '-')
     $tag = ($p.tagline -replace '\|', '-')
-    $infoLines.Add("PLUGIN=$disp|$ver|$vst|$tag")
+    $infoLines.Add("PLUGIN=$disp|$ver|$vst|$exe|$tag")
 }
 $infoPath = Join-Path $PayloadTemp "bundle_info.txt"
 [System.IO.File]::WriteAllLines($infoPath, $infoLines.ToArray(), [System.Text.UTF8Encoding]::new($false))
