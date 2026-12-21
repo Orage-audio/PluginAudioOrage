@@ -29,7 +29,14 @@ PluginAudioOrage/
 ├── AGENTS.md                        <- Questo file (cervello condiviso tra i due PC)
 ├── BUNDLE_MANIFEST.json             <- UNICA fonte di verità (versioni, autori, descrizioni, file)
 ├── CHANGELOG.md                     <- Diario cronologico delle modifiche (chi ha fatto cosa)
+├── CMakeLists.txt                   <- Super-build CMake opzionale per compilare tutti i plugin
+├── .agents/
+│   └── skills/
+│       ├── orage-design-system/     <- Skill automatica: identità visiva ufficiale Orage Audio
+│       └── orage-vst-architect/     <- Skill automatica: standard DSP, anti-glitch e test VST3
 ├── shared/
+│   ├── OrageTheme.h                 <- LookAndFeel ufficiale Orage pronto all'uso (colori, knob, LED)
+│   ├── OrageLogoFont.h              <- Font wordmark Fugaz One embedded
 │   └── OrageUpdateChecker.h         <- Modulo C++/JUCE condiviso per controllo aggiornamenti in-plugin
 ├── plugins/
 │   ├── Vox2D/                       <- Sorgenti C++/JUCE (build/ è in .gitignore!)
@@ -62,9 +69,11 @@ PluginAudioOrage/
 
 ---
 
-## 3. Standard Visivo & Audio Obbligatorio ("Orage Design System")
+## 3. Standard Visivo & Audio Obbligatorio ("Orage Design System" + "Orage VST Architect")
 
-Ogni plugin (nuovo o aggiornato) e ogni modifica al sito `docs/index.html` DEVE rispettare lo stile **Orage Audio ("Industrial Analog Restraint")**:
+> **OBBLIGATORIO PER ENTRAMBI I PC:** questa repository include già le due skill ufficiali di workspace in `.agents/skills/orage-design-system/SKILL.md` e `.agents/skills/orage-vst-architect/SKILL.md`, più i componenti C++ pronti in `shared/OrageTheme.h` e `shared/OrageLogoFont.h`. **Leggi SEMPRE quelle due skill prima di progettare, creare o modificare qualsiasi plugin o interfaccia**, così i plugin realizzati sui due PC avranno identica qualità audio e identica identità visiva Orage Audio.
+
+Sintesi dei vincoli non negoziabili:
 - **Palette 2 toni scuri:** `#000000` (sfondo assoluto / display OLED) + `#141417` (pannelli/card opachi) + hairline `1px` `rgba(255,255,255,0.12)`.
 - **Accento unico:** Ambra caldo Orage `#C88318` / `#D99B32` (MAI arancione neon `#FF6A00`).
 - **Bottoni:** rettangolari con raggio `4px`, testo nero (`#000000`) sui bottoni primari ambra. Zero "box dentro box", zero emoji decorative nella GUI.
