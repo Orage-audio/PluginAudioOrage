@@ -1,6 +1,6 @@
 {
   "bundleName": "Orage Audio Studio Bundle",
-  "bundleVersion": "2.2.0",
+  "bundleVersion": "2.3.0",
   "lastUpdated": "2026-12-21",
   "lastUpdatedBy": "Daniele",
   "repoUrl": "https://github.com/Orage-audio/PluginAudioOrage",
@@ -8,6 +8,50 @@
   "installerDownloadUrl": "download/OrageAudio-Bundle-Installer.exe",
   "zipDownloadUrl": "download/OrageAudio-Bundle-Windows.zip",
   "plugins": [
+    {
+      "id": "balancer",
+      "folder": "plugins/OrageBalancer",
+      "productName": "Orage Balancer",
+      "displayName": "Orage Balancer",
+      "version": "1.1.0",
+      "author": "Daniele",
+      "category": "Mix & Mastering",
+      "shortRole": "TONAL BALANCE & EQ",
+      "tagline": "Bilanciamento tonale con 7 curvature per genere, spettro PRE/POST/REF e correttore adattivo a 8 bande",
+      "description": "Analizzatore Master e Mix a latenza zero con display di bilanciamento tonale a doppia vista (corridoio continuo e 4 macro-bande), 7 curvature di riferimento per macro-genere (All-Purpose, Modern Pop, Club/Bass Heavy, Rock, Acoustic/Jazz, Lo-Fi/Warm, Orchestral), selettore indipendente per spettro PRE, POST e corridoio REF, misuratore di loudness ITU-R BS.1770, True Peak 4x, correlazione stereo e bilanciatore adattivo a 8 bande con controllo loudness e limiter True-Peak.",
+      "vst3Name": "Orage Balancer.vst3",
+      "exeName": "Orage Balancer.exe",
+      "previewImage": "balancer_preview.png",
+      "highlights": [
+        "Display Bilanciamento Tonale con vista Fine (corridoio) e Broad (4 macro-bande)",
+        "7 curvature di riferimento per genere musicale con selettori indipendenti PRE, POST e REF",
+        "Loudness ITU-R BS.1770, True Peak 4x, storico 60 secondi e correlazione stereo L/R",
+        "Bilanciatore adattivo a 8 bande + controllo LUFS/True-Peak a 0.0 ms (bit-identico in bypass)"
+      ],
+      "lastUpdated": "2026-12-21"
+    },
+    {
+      "id": "unmask",
+      "folder": "plugins/OrageUnmask",
+      "productName": "Orage Unmask",
+      "displayName": "Orage Unmask",
+      "version": "1.0.0",
+      "author": "Daniele",
+      "category": "Mix & Clarity",
+      "shortRole": "SIDECHAIN CARVER",
+      "tagline": "Scultore spettrale dinamico su sidechain a latenza zero per far respirare voce e lead nel mix",
+      "description": "Processore dinamico su sidechain a latenza zero: ascolta lo strumento protagonista dal bus sidechain e scava in tempo reale solo le 4 bande di frequenza in conflitto sulla traccia di sottofondo, lasciando intatti gli attacchi percussivi grazie al modulo Salva Attacchi e offrendo telemetria in tempo reale dello spazio liberato.",
+      "vst3Name": "Orage Unmask.vst3",
+      "exeName": "Orage Unmask.exe",
+      "previewImage": "unmask_preview.png",
+      "highlights": [
+        "Scavo spettrale dinamico su 4 bande adattive guidato dal sidechain a 0.0 ms",
+        "Modulo Salva Attacchi per preservare punch di batterie, chitarre e percussioni",
+        "Filtro passa-alte sul sidechain e visualizzatore live dello spazio liberato in dB",
+        "Ideale per aprire spazio alla voce su synth, pad, tastiere e bus strumenti"
+      ],
+      "lastUpdated": "2026-12-21"
+    },
     {
       "id": "corda",
       "folder": "plugins/OrageCorda",

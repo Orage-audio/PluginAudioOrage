@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <title>Orage Audio — Studio Bundle v2.2 (Orage Corda, Orage VOX, PulseForge, DrumForge, LevelGuard, PLF Little Cosm)</title>
-  <meta name="description" content="Sei plugin VST3 e Standalone a latenza zero per Ableton Live: chitarra acustica ed elettrica, voce, batterie, sintetizzatori, controllo volume e colore analogico.">
+  <title>Orage Audio — Studio Bundle v2.3 (8 Plugin VST3 &amp; Standalone)</title>
+  <meta name="description" content="Otto plugin VST3 e Standalone a latenza zero per Ableton Live: bilanciamento tonale e mastering, scavo spettrale sidechain, chitarra, voce, batterie, sequencer MIDI, controllo volume e colore analogico.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -514,7 +514,7 @@
 
     .stage-selector {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       margin-bottom: 12px;
       background-color: var(--bg-oled);
@@ -687,8 +687,120 @@
 
     .chain-flow-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
+    }
+
+    .cat-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .cat-filter-btn {
+      appearance: none;
+      background-color: var(--bg-oled);
+      color: var(--text-secondary);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-ctrl);
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out-strong), color 150ms var(--ease-out-strong), border-color 150ms var(--ease-out-strong);
+    }
+
+    .cat-filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--line-machined);
+    }
+
+    .cat-filter-btn[aria-pressed="true"] {
+      background-color: var(--amber-led);
+      color: var(--text-ink);
+      border-color: var(--amber-core);
+    }
+
+    .chain-node.is-hidden {
+      display: none;
+    }
+
+    .group-divider-banner {
+      margin-top: 64px;
+      padding: 20px 24px;
+      background-color: var(--bg-rack-bay);
+      border: 1px solid var(--line-machined);
+      border-left: 3px solid var(--amber-led);
+      border-radius: var(--radius-rack);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .group-divider-banner.cobalt { border-left-color: var(--cobalt-led); }
+    .group-divider-banner.emerald { border-left-color: var(--emerald-led); }
+
+    .group-divider-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber-led);
+      margin-bottom: 4px;
+    }
+
+    .group-divider-banner.cobalt .group-divider-kicker { color: var(--cobalt-core); }
+    .group-divider-banner.emerald .group-divider-kicker { color: var(--emerald-core); }
+
+    .group-divider-banner h2 {
+      font-size: clamp(1.3rem, 2vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .group-divider-banner p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 56ch;
+    }
+
+    .curve-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .curve-chip {
+      appearance: none;
+      background-color: var(--bg-rack-inset);
+      color: var(--text-secondary);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-ctrl);
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out-strong), color 140ms var(--ease-out-strong), border-color 140ms var(--ease-out-strong);
+    }
+
+    .curve-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--line-machined);
+    }
+
+    .curve-chip[aria-pressed="true"] {
+      background-color: var(--amber-led);
+      color: var(--text-ink);
+      border-color: var(--amber-core);
     }
 
     .chain-node {
@@ -1470,17 +1582,14 @@
       <a href="#top" class="brand-link">
         <span class="jewel-led" aria-hidden="true"></span>
         <span class="brand-wordmark">Orage</span>
-        <span class="brand-model" id="bundle-version-pill">Bundle v2.2</span>
+        <span class="brand-model" id="bundle-version-pill">Bundle v2.3</span>
       </a>
 
-      <nav class="nav-links" aria-label="Strumenti del bundle">
-        <a href="#catena" data-section="catena">Catena Live</a>
-        <a href="#corda" data-section="corda">Orage Corda</a>
-        <a href="#vox2d" data-section="vox2d">Orage VOX</a>
-        <a href="#pulseforge" data-section="pulseforge">PulseForge</a>
-        <a href="#drumforge" data-section="drumforge">DrumForge</a>
-        <a href="#levelguard" data-section="levelguard">LevelGuard</a>
-        <a href="#littlecosm" data-section="littlecosm">Little Cosm</a>
+      <nav class="nav-links" aria-label="Categorie del bundle">
+        <a href="#catena" data-section="catena">Panoramica (8)</a>
+        <a href="#gruppo-mix" data-section="gruppo-mix">Mix &amp; Master</a>
+        <a href="#gruppo-strumenti" data-section="gruppo-strumenti">Voce &amp; Chitarra</a>
+        <a href="#gruppo-midi" data-section="gruppo-midi">Creazione MIDI</a>
         <a href="#installer" data-section="installer">Setup .EXE</a>
       </nav>
 
@@ -1508,12 +1617,12 @@
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1>Suona chitarra, synth, beat e voce dal vivo.</h1>
+          <h1>Otto strumenti a latenza zero: dal groove al master.</h1>
           <p class="hero-lead">
-            Sei macchine VST3 e Standalone a latenza zero per Ableton Live.
+            Otto plugin VST3 e Standalone pensati per suonare, registrare, pulire e bilanciare il mix senza uscire dal flusso creativo.
           </p>
           <p class="hero-sublead">
-            Sei strumenti pensati per produrre e suonare dal vivo senza interrompere il flusso: un <strong>channel strip per chitarre acustiche ed elettriche</strong> con Human Warp trasparente, una <strong>suite completa per la voce</strong>, <strong>sequencer polifonici</strong>, <strong>batterie evolutive da 8 battute</strong>, controllo del volume percepito e colore analogico.
+            Un solo pacchetto ordinato in <strong>tre famiglie chiare</strong>: <strong>Mix &amp; Master</strong> (bilanciamento tonale, scavo sidechain, controllo volume percepito e colore analogico), <strong>Voce &amp; Chitarra</strong> (channel strip chitarra con Human Warp e suite vocale a 9 moduli) e <strong>Creazione MIDI</strong> (sequencer armonici e batterie evolutive su 8 battute).
           </p>
 
           <div class="action-row">
@@ -1521,49 +1630,63 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
               Installa Bundle (.EXE)
             </a>
-            <a href="download/OrageAudio-Bundle-Windows.zip" class="btn btn-outline">
-              Archivio (.ZIP)
+            <a href="#catena" class="btn btn-outline">
+              Esplora gli 8 Plugin
             </a>
           </div>
 
           <div class="hero-spec-strip">
             <span><strong>Cartella:</strong> Plug-Ins / Orage Audio</span>
-            <span><strong>Setup:</strong> Aggiornamento automatico su Ableton</span>
-            <span><strong>CPU:</strong> &lt; 2% per istanza</span>
+            <span><strong>Installer:</strong> Selezione libera per plugin</span>
+            <span><strong>Latenza:</strong> 0.0 ms Live</span>
           </div>
         </div>
 
-        <!-- Interactive Hardware Stage Switcher -->
+        <!-- Interactive Hardware Stage Switcher (4x2 balanced grid for all 8 plugins) -->
         <div class="hero-rack-stage" aria-label="Selettore interfaccia plugin">
           <div class="stage-selector" role="tablist">
-            <button type="button" class="stage-tab" role="tab" aria-selected="true" data-target="slide-corda" data-label="Orage Corda: Channel Strip Chitarra Acustica &amp; Elettrica con Human Warp, EQ, Compressore, Delay e Riverbero" data-link="#corda">
-              <span class="jewel-led" aria-hidden="true"></span>
-              Orage Corda
+            <button type="button" class="stage-tab" role="tab" aria-selected="true" data-target="slide-balancer" data-label="Orage Balancer: Bilanciamento tonale con 7 curvature per genere, spettro PRE/POST/REF e EQ adattivo a 8 bande" data-link="#balancer">
+              <span class="jewel-led emerald" aria-hidden="true"></span>
+              Balancer
             </button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-vox2d" data-label="Orage VOX: Suite Vocale a 9 Moduli (Allineamento, Intonazione, Armonie, Delay e Riverbero)" data-link="#vox2d">
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-unmask" data-label="Orage Unmask: Scultore spettrale su sidechain per liberare spazio alla voce e al lead senza smussare gli attacchi" data-link="#unmask">
+              <span class="jewel-led cobalt" aria-hidden="true"></span>
+              Unmask
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-corda" data-label="Orage Corda: Channel Strip Chitarra Acustica &amp; Elettrica con Human Warp, EQ, Compressore, Delay e Riverbero" data-link="#corda">
+              <span class="jewel-led" aria-hidden="true"></span>
+              Corda
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-vox2d" data-label="Orage VOX: Suite Vocale a 9 Moduli (Allineamento sidechain, Intonazione, Armonie, Delay e Riverbero)" data-link="#vox2d">
               <span class="jewel-led" aria-hidden="true"></span>
               Orage VOX
             </button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-pulseforge" data-label="PulseForge: 3 Sequencer MIDI sincronizzati (Basso, Arpeggio, Accordi)" data-link="#pulseforge">
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-pulseforge" data-label="PulseForge: 3 Sequencer MIDI sincronizzati nella stessa scala (Basso, Arpeggio, Accordi)" data-link="#pulseforge">
               <span class="jewel-led" aria-hidden="true"></span>
               PulseForge
             </button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-drumforge" data-label="DrumForge: Generatore di batterie organiche a 4 corsie su 8 battute" data-link="#drumforge">
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-drumforge" data-label="DrumForge: Generatore di batterie organiche a 4 corsie su frasi evolutive da 8 battute" data-link="#drumforge">
               <span class="jewel-led" aria-hidden="true"></span>
               DrumForge
             </button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-levelguard" data-label="LevelGuard: Tetto automatico sul volume percepito per synth e bus" data-link="#levelguard">
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-levelguard" data-label="LevelGuard: Tetto automatico sul volume percepito per domare filtri e cambi preset dei synth" data-link="#levelguard">
               <span class="jewel-led cobalt" aria-hidden="true"></span>
               LevelGuard
             </button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-littlecosm" data-label="PLF Little Cosm: Multieffetto analogico a 4 moduli riordinabili" data-link="#littlecosm">
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-littlecosm" data-label="PLF Little Cosm: Multieffetto analogico a 4 moduli riordinabili con Capture looper" data-link="#littlecosm">
               <span class="jewel-led emerald" aria-hidden="true"></span>
               Little Cosm
             </button>
           </div>
 
           <div class="stage-viewport">
-            <div class="stage-slide" id="slide-corda" data-active="true" role="tabpanel">
+            <div class="stage-slide" id="slide-balancer" data-active="true" role="tabpanel">
+              <img src="balancer_preview.png" alt="Interfaccia Orage Balancer Bilanciamento Tonale e Correttore Adattivo">
+            </div>
+            <div class="stage-slide" id="slide-unmask" data-active="false" role="tabpanel">
+              <img src="unmask_preview.png" alt="Interfaccia Orage Unmask Scultore Spettrale Dinamico Sidechain">
+            </div>
+            <div class="stage-slide" id="slide-corda" data-active="false" role="tabpanel">
               <img src="corda_preview.png" alt="Interfaccia Orage Corda Channel Strip per Chitarra Acustica ed Elettrica">
             </div>
             <div class="stage-slide" id="slide-vox2d" data-active="false" role="tabpanel">
@@ -1585,125 +1708,431 @@
 
           <div class="stage-footer-bar">
             <span class="stage-status-text" id="stage-readout">
-              <strong>Modulo:</strong> Orage Corda: Channel Strip Chitarra Acustica &amp; Elettrica con Human Warp, EQ, Compressore, Delay e Riverbero
+              <strong>Modulo:</strong> Orage Balancer: Bilanciamento tonale con 7 curvature per genere, spettro PRE/POST/REF e EQ adattivo a 8 bande
             </span>
-            <a href="#corda" class="stage-jump-link" id="stage-jump">Vai ai controlli</a>
+            <a href="#balancer" class="stage-jump-link" id="stage-jump">Vai alla scheda</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SIGNAL CHAIN SECTION -->
+    <!-- PANORAMICA & MAPPA CHIARA DEL BUNDLE (FILTRABILE PER RUOLO) -->
     <section id="catena" class="signal-console-section" data-reveal>
       <div class="section-head">
         <div>
-          <h2>Come lavorano insieme durante una jam o una produzione</h2>
+          <h2>Quale plugin usare e dove metterlo</h2>
         </div>
         <p>
-          Ogni plugin risolve un ostacolo preciso di chi suona sintetizzatori e voce dal vivo: dalla generazione armonica iniziale fino al controllo dei picchi di risonanza sul master.
+          Una mappa immediata di tutti gli 8 strumenti: filtra per fase di lavoro e clicca una scheda per scoprire controlli ed esempi pratici.
         </p>
       </div>
 
       <div class="signal-chain-rack">
+        <div class="cat-filter-bar" role="group" aria-label="Filtra plugin per categoria">
+          <button type="button" class="cat-filter-btn" data-filter="all" aria-pressed="true">Tutti gli 8 plugin</button>
+          <button type="button" class="cat-filter-btn" data-filter="mix" aria-pressed="false">Mix &amp; Master (4)</button>
+          <button type="button" class="cat-filter-btn" data-filter="strumenti" aria-pressed="false">Voce &amp; Chitarra (2)</button>
+          <button type="button" class="cat-filter-btn" data-filter="midi" aria-pressed="false">Creazione MIDI (2)</button>
+        </div>
+
         <div class="chain-flow-grid">
-          <a href="#corda" class="chain-node" data-led="amber">
-            <div>
-              <div class="node-top">
-                <span class="jewel-led" aria-hidden="true"></span>
-                <span class="node-routing-io">Guitar Channel / Warp</span>
-              </div>
-              <h3 style="margin-top: 12px;">Orage Corda</h3>
-              <p>
-                Channel strip a doppia sezione <strong>Acustica ed Elettrica</strong>: preamp analogico, EQ a 4 bande, compressore ottico o FET, analizzatore di groove live con <strong>Human Warp</strong> trasparente, delay e riverbero dedicati.
-              </p>
-            </div>
-            <div class="node-problem-solved">
-              Suono chitarra da disco e groove naturale
-            </div>
-          </a>
-
-          <a href="#pulseforge" class="chain-node" data-led="amber">
-            <div>
-              <div class="node-top">
-                <span class="jewel-led" aria-hidden="true"></span>
-                <span class="node-routing-io">MIDI Out / USB &amp; DAW</span>
-              </div>
-              <h3 style="margin-top: 12px;">PulseForge</h3>
-              <p>
-                Invia in parallelo linee di basso monofoniche, arpeggi poliritmici e accordi a qualsiasi <strong>synth hardware esterno</strong> o <strong>strumento VST</strong>, mantenendoli bloccati nella stessa scala.
-              </p>
-            </div>
-            <div class="node-problem-solved">
-              Evita di programmare clip MIDI a mano
-            </div>
-          </a>
-
-          <a href="#drumforge" class="chain-node" data-led="amber">
-            <div>
-              <div class="node-top">
-                <span class="jewel-led" aria-hidden="true"></span>
-                <span class="node-routing-io">MIDI Drum / 4 Corsie</span>
-              </div>
-              <h3 style="margin-top: 12px;">DrumForge</h3>
-              <p>
-                Genera batterie vive su <strong>8 battute evolutive</strong> (Kick/Sub, Snare/Rim, Hats, Perc/Foley) con 8 stili producer, micro-timing pocket e mapping diretto per Ableton Drum Rack.
-              </p>
-            </div>
-            <div class="node-problem-solved">
-              Addio loop di batteria statici da 1 bar
-            </div>
-          </a>
-
-          <a href="#vox2d" class="chain-node" data-led="amber">
-            <div>
-              <div class="node-top">
-                <span class="jewel-led" aria-hidden="true"></span>
-                <span class="node-routing-io">Vocal FX / Sidechain Align</span>
-              </div>
-              <h3 style="margin-top: 12px;">Orage VOX</h3>
-              <p>
-                Suite vocale a 9 moduli indipendenti attivabili uno per uno: allineamento automatico delle doppie voci su sidechain, intonazione naturale o robotica, formante, filtro, saturazione, armonie, apertura stereo, delay a tempo e riverbero.
-              </p>
-            </div>
-            <div class="node-problem-solved">
-              Tutto per la voce in un solo plugin
-            </div>
-          </a>
-
-          <a href="#littlecosm" class="chain-node" data-led="emerald">
+          <a href="#balancer" class="chain-node" data-led="emerald" data-cat="mix">
             <div>
               <div class="node-top">
                 <span class="jewel-led emerald" aria-hidden="true"></span>
-                <span class="node-routing-io">Audio FX / 4 Stadi</span>
+                <span class="node-routing-io">Master / Mix Bus</span>
               </div>
-              <h3 style="margin-top: 12px;">PLF Little Cosm</h3>
+              <h3 style="margin-top: 12px;">Orage Balancer</h3>
               <p>
-                Colora qualsiasi synth o voce combinando saturazione a valvole, wow &amp; flutter a nastro, delay granulare e riverbero cavernoso, con ordine dei moduli invertibile al volo.
+                Analizza il bilanciamento tonale su <strong>7 curvature di riferimento per genere</strong> con spettro PRE/POST/REF, loudness ITU-R BS.1770 e <strong>EQ adattivo a 8 bande</strong> + limiter True-Peak.
               </p>
             </div>
             <div class="node-problem-solved">
-              Congela accordi in droni con Capture
+              Mix e master equilibrati su ogni impianto
             </div>
           </a>
 
-          <a href="#levelguard" class="chain-node" data-led="cobalt">
+          <a href="#unmask" class="chain-node" data-led="cobalt" data-cat="mix">
             <div>
               <div class="node-top">
                 <span class="jewel-led cobalt" aria-hidden="true"></span>
-                <span class="node-routing-io">Synth Bus / LUFS Lock</span>
+                <span class="node-routing-io">Sottofondo + Sidechain</span>
               </div>
-              <h3 style="margin-top: 12px;">LevelGuard</h3>
+              <h3 style="margin-top: 12px;">Orage Unmask</h3>
               <p>
-                Posto su qualsiasi traccia synth o sul bus, doma l’esplosione tra 1 e 5 kHz quando apri il cutoff e la risonanza o cambi preset, lasciando intatta la dinamica quando suoni piano.
+                Ascolta voce o lead dal sidechain e <strong>scava dinamicamente solo le frequenze in conflitto</strong> su pad, synth e chitarre, proteggendo gli attacchi percussivi.
               </p>
             </div>
             <div class="node-problem-solved">
-              Addio fader da abbassare in fretta
+              Voce e lead nitidi senza abbassare la base
+            </div>
+          </a>
+
+          <a href="#levelguard" class="chain-node" data-led="cobalt" data-cat="mix">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led cobalt" aria-hidden="true"></span>
+                <span class="node-routing-io">Traccia Synth / Bus</span>
+              </div>
+              <h3 style="margin-top: 12px;">LevelGuard</h3>
+              <p>
+                Imposta un tetto sul <strong>volume percepito</strong>: doma risonanze e salti di volume quando apri il filtro o cambi preset su un synth, lasciando intatta la dinamica bassa.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Addio fader da abbassare in fretta dal vivo
+            </div>
+          </a>
+
+          <a href="#littlecosm" class="chain-node" data-led="emerald" data-cat="mix">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led emerald" aria-hidden="true"></span>
+                <span class="node-routing-io">Insert Colore &amp; Spazio</span>
+              </div>
+              <h3 style="margin-top: 12px;">PLF Little Cosm</h3>
+              <p>
+                Console creativa a <strong>4 moduli riordinabili</strong> (saturazione, nastro, riverberi e texture granulari) con funzione <strong>Capture</strong> per congelare accordi in droni continui.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Calore analogico e spazi cinematografici
+            </div>
+          </a>
+
+          <a href="#corda" class="chain-node" data-led="amber" data-cat="strumenti">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span class="node-routing-io">Traccia Chitarra</span>
+              </div>
+              <h3 style="margin-top: 12px;">Orage Corda</h3>
+              <p>
+                Channel strip a doppia sezione <strong>Acustica ed Elettrica</strong>: preamp caldo, EQ a 4 bande, compressore ottico/FET, <strong>Human Warp</strong> trasparente, delay e riverbero.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Chitarra pronta da disco e groove naturale
+            </div>
+          </a>
+
+          <a href="#vox2d" class="chain-node" data-led="amber" data-cat="strumenti">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span class="node-routing-io">Traccia Voce / Cori</span>
+              </div>
+              <h3 style="margin-top: 12px;">Orage VOX</h3>
+              <p>
+                Suite vocale a <strong>9 moduli ON/OFF</strong>: allineamento doppie voci su sidechain, intonazione naturale o robotica, formante, filtro, saturazione, armonie, stereo, delay e riverbero.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Tutta la catena vocale in un solo pannello
+            </div>
+          </a>
+
+          <a href="#pulseforge" class="chain-node" data-led="amber" data-cat="midi">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span class="node-routing-io">Traccia MIDI → Synth</span>
+              </div>
+              <h3 style="margin-top: 12px;">PulseForge</h3>
+              <p>
+                Genera in parallelo <strong>basso, arpeggio e accordi</strong> sempre nella stessa scala per pilotare qualsiasi synth hardware esterno o plugin virtuale.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Idee armoniche live senza scrivere note a mano
+            </div>
+          </a>
+
+          <a href="#drumforge" class="chain-node" data-led="amber" data-cat="midi">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span class="node-routing-io">Traccia MIDI → Drum Rack</span>
+              </div>
+              <h3 style="margin-top: 12px;">DrumForge</h3>
+              <p>
+                Genera batterie organiche su <strong>8 battute evolutive</strong> (Kick, Snare, Hats, Perc) con 8 stili producer, ghost notes, fill e mapping diretto 16-Pad per Ableton.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Batterie che respirano invece di loop statici
             </div>
           </a>
         </div>
       </div>
     </section>
+
+    <!-- ====================================================================== -->
+    <!-- RACK 01: MIX, CHIAREZZA & MASTERING                                    -->
+    <!-- ====================================================================== -->
+    <div id="gruppo-mix" class="group-divider-banner emerald" data-reveal>
+      <div>
+        <div class="group-divider-kicker">Famiglia 01 · Mix, Chiarezza &amp; Mastering</div>
+        <h2>Pulisci, bilancia, controlla e colora il tuo suono</h2>
+      </div>
+      <p>
+        I quattro strumenti dedicati alla fase di missaggio e finalizzazione: bilanciamento tonale con correttore adattivo, scavo spettrale su sidechain, controllo del volume percepito e colore analogico.
+      </p>
+    </div>
+
+    <!-- INSTRUMENT: ORAGE BALANCER -->
+    <section id="balancer" class="instrument-section" data-reveal>
+      <div class="hardware-unit-3d">
+        <div class="instrument-faceplate">
+          <div class="instrument-id">
+            <span class="rack-screw" aria-hidden="true"></span>
+            <span class="jewel-led emerald" aria-hidden="true"></span>
+            <span class="instrument-brand">Orage</span>
+            <h2 class="instrument-name">BALANCER v1.1</h2>
+            <span class="instrument-tagline">Bilanciamento Tonale, Analisi Master/Mix &amp; EQ Adattivo a 8 Bande</span>
+          </div>
+          <div class="instrument-specs">
+            <span class="spec-pill">7 Curvature Genere</span>
+            <span class="spec-pill">Vista Fine &amp; Broad</span>
+            <span class="spec-pill">Spettro PRE / POST / REF</span>
+            <span class="rack-screw" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="instrument-chassis">
+          <div class="workbench-top">
+            <div class="gui-display-bay">
+              <img src="balancer_preview.png" alt="Pannello Orage Balancer con corridoio target di bilanciamento tonale, spettro PRE/POST/REF e EQ adattivo a 8 bande">
+            </div>
+
+            <div class="why-it-exists">
+              <h3>Vedi subito se il tuo mix o master è bilanciato su ogni impianto — e correggilo a latenza zero.</h3>
+              <p>
+                <strong>Orage Balancer</strong> unisce in un solo strumento la lettura completa del tuo master (<strong>Loudness ITU-R BS.1770</strong>, <strong>True Peak 4x</strong>, distribuzione spettrale e <strong>correlazione stereo</strong>) con un grande display di <strong>Bilanciamento Tonale</strong>: dietro al corridoio verde di riferimento vedi in tempo reale lo spettro del tuo brano.
+              </p>
+              <p>
+                Quando il correttore è in <strong>Bypass</strong>, il segnale passa bit-identico per un ascolto puro. Quando accendi il <strong>Bilanciatore Adattivo</strong>, un equalizzatore a 8 bande a fase minima e uno stadio Loudness/True-Peak portano dolcemente il master dentro il corridoio target del macro-genere scelto, con controllo <strong>Intensità 0–100%</strong> e blocco curva.
+              </p>
+
+              <div class="oled-telemetry-box">
+                <div class="oled-header emerald">
+                  <span>Esplora le 7 Curvature di Riferimento</span>
+                  <span id="balancer-curve-lufs">Target Master: -12.5 LUFS</span>
+                </div>
+                <ul class="scenario-list" id="balancer-curve-desc">
+                  <li><strong>All-Purpose (Default):</strong> Bilanciamento moderno versatile con fondamenta sub salde (15–25%), bassi compatti sotto i 250 Hz (70–80%), medi puliti e aria dolce e mai aspra.</li>
+                </ul>
+                <div class="curve-chip-row" role="group" aria-label="Anteprima 7 curvature di riferimento">
+                  <button type="button" class="curve-chip" data-curve="all" aria-pressed="true">All-Purpose</button>
+                  <button type="button" class="curve-chip" data-curve="pop" aria-pressed="false">Modern Pop</button>
+                  <button type="button" class="curve-chip" data-curve="club" aria-pressed="false">Club / Bass</button>
+                  <button type="button" class="curve-chip" data-curve="rock" aria-pressed="false">Rock / Alt</button>
+                  <button type="button" class="curve-chip" data-curve="acoustic" aria-pressed="false">Acoustic / Jazz</button>
+                  <button type="button" class="curve-chip" data-curve="lofi" aria-pressed="false">Lo-Fi / Warm</button>
+                  <button type="button" class="curve-chip" data-curve="orchestral" aria-pressed="false">Orchestral</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="silkscreen-divider">
+            <span>Display Bilanciamento Tonale, Selettori PRE/POST/REF, Metering &amp; Correttore Adattivo</span>
+          </div>
+
+          <div class="controls-matrix">
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>01. Vista FINE &amp; Vista BROAD</strong>
+                <span class="ctrl-range emerald">Corridoio &amp; 4 Bande</span>
+              </div>
+              <p class="ctrl-body">
+                In vista <code>FINE</code> vedi il corridoio continuo <code>20 Hz – 20 kHz</code> con lo spettro a 1/3 d’ottava (bianco dentro target, ambra dove esce); in vista <code>BROAD</code> controlli a colpo d’occhio le 4 macro-zone <code>LOW</code>, <code>LOW-MID</code>, <code>HIGH-MID</code> e <code>HIGH</code>.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>02. Selettori PRE / POST / REF</strong>
+                <span class="ctrl-range emerald">3 Layer Indipendenti</span>
+              </div>
+              <p class="ctrl-body">
+                Accendi e spegni con un clic lo spettro originale <code>PRE</code> (blu), lo spettro corretto <code>POST</code> (bianco/ambra) e il corridoio <code>REF</code> (verde) per confrontare all’istante il prima e il dopo.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>03. 7 Curvature per Macro-Genere</strong>
+                <span class="ctrl-range emerald">Target Coerenti</span>
+              </div>
+              <p class="ctrl-body">
+                Cambiando genere dal menu in alto si aggiornano insieme il corridoio target, le soglie semaforiche di <code>SUB</code> / <code>SOTTO 250</code> / <code>ARIA</code>, il target <code>LUFS</code> e l’obiettivo dell’EQ adattivo.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>04. Modalità MIX &amp; MASTER</strong>
+                <span class="ctrl-range emerald">Prima o Dopo Limiter</span>
+              </div>
+              <p class="ctrl-body">
+                In <code>MIX</code> giudica l’headroom prima del limiter (attorno a <code>-6 dBFS</code>); in <code>MASTER</code> misura <code>LUFS Integrato</code>, <code>Short-Term</code>, <code>LRA</code>, <code>PSR</code>, storico 60 secondi e <code>True Peak 4x</code> con avviso <code>OVER</code>.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>05. Bilanciatore Adattivo 8 Bande</strong>
+                <span class="ctrl-range emerald">EQ + LUFS / True-Peak</span>
+              </div>
+              <p class="ctrl-body">
+                Apprende solo sul segnale originale (zero oscillazioni), permette di escludere separatamente <code>EQ</code> o <code>LUFS/TP</code>, bloccare la curva appresa (<code>BLOCCA</code>) e dosare l’intervento con <code>INTENSITÀ</code>.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>06. Soglie Custom &amp; Report</strong>
+                <span class="ctrl-range emerald">Studio Recall</span>
+              </div>
+              <p class="ctrl-body">
+                Personalizza ogni soglia dal pannello <code>SOGLIE</code>, congela le letture con <code>FREEZE</code> oppure premi <code>COPIA</code> per ottenere un report testuale completo pronto per gli appunti di sessione.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUMENT: ORAGE UNMASK -->
+    <section id="unmask" class="instrument-section" data-reveal>
+      <div class="hardware-unit-3d">
+        <div class="instrument-faceplate">
+          <div class="instrument-id">
+            <span class="rack-screw" aria-hidden="true"></span>
+            <span class="jewel-led cobalt" aria-hidden="true"></span>
+            <span class="instrument-brand">Orage</span>
+            <h2 class="instrument-name">UNMASK v1.0</h2>
+            <span class="instrument-tagline">Scultore Spettrale Dinamico su Sidechain a Latenza Zero</span>
+          </div>
+          <div class="instrument-specs">
+            <span class="spec-pill">4 Bande Adattive</span>
+            <span class="spec-pill">Salva Attacchi</span>
+            <span class="spec-pill">0.0 ms Sidechain</span>
+            <span class="rack-screw" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="instrument-chassis">
+          <div class="workbench-top reverse">
+            <div class="why-it-exists">
+              <h3>Apri spazio pulito per la voce o il lead senza svuotare la base quando tacciono.</h3>
+              <p>
+                Quando synth, pad o chitarre coprono la voce, tagliare con un EQ fisso indebolisce la base anche nei momenti strumentali. <strong>Orage Unmask</strong> lavora su <strong>sidechain a latenza zero</strong>: ascolta il protagonista e scava dinamicamente solo le frequenze esatte in cui avviene la collisione, lasciando intatto il resto dello spettro.
+              </p>
+              <p>
+                Grazie al rilevatore <strong>Salva Attacchi</strong>, quando sul sottofondo passa una pennata di chitarra o un colpo di batteria lo scavo si ritrae per un istante preservando punch e definizione, mentre il display OLED ti mostra in diretta quanti dB di spazio stai liberando.
+              </p>
+
+              <div class="oled-telemetry-box">
+                <div class="oled-header cobalt">
+                  <span>Come si usa in 3 passi in Ableton Live</span>
+                  <span>Latenza: 0.0 ms</span>
+                </div>
+                <ul class="scenario-list">
+                  <li><strong>1. Inserisci sul sottofondo:</strong> Carica Orage Unmask su un pad, bus synth, chitarre o tastiere.</li>
+                  <li><strong>2. Invia il protagonista al Sidechain (CH 3/4):</strong> Seleziona la traccia Voce o Lead come ingresso sidechain del plugin (il LED nell’header diventa verde <em>ATTIVO</em>).</li>
+                  <li><strong>3. Regola Profondità e Soglia:</strong> Imposta quanto spazio aprire nelle fasce medie e formanti mantenendo acceso <em>Salva Attacchi</em>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="gui-display-bay">
+              <img src="unmask_preview.png" alt="Pannello Orage Unmask con display spettrale sidechain, 4 manopole Orage e telemetria conflitti">
+            </div>
+          </div>
+
+          <div class="silkscreen-divider">
+            <span>Controlli Essenziali di Scavo Dinamico &amp; Telemetria Live</span>
+          </div>
+
+          <div class="controls-matrix">
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>01. Profondità</strong>
+                <span class="ctrl-range cobalt">0 .. 100%</span>
+              </div>
+              <p class="ctrl-body">
+                Controlla l’intensità dello scavo sulle 4 macro-zone spettrali (medio-bassi, corpo, formanti vocali e presenza): da un alleggerimento impercettibile fino a una separazione netta.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>02. Soglia</strong>
+                <span class="ctrl-range cobalt">-48 .. 0 dB</span>
+              </div>
+              <p class="ctrl-body">
+                Stabilisce il livello del segnale sidechain oltre il quale inizia l’intervento: così lo scavo si attiva solo quando la voce o il lead entrano davvero in conflitto con il sottofondo.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>03. Rilascio</strong>
+                <span class="ctrl-range cobalt">10 .. 500 ms</span>
+              </div>
+              <p class="ctrl-body">
+                Determina con quanta rapidità le bande scavate tornano a <code>0 dB</code> appena il protagonista fa una pausa: breve per incastri ritmici, più morbido per pad e tappeti.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>04. Filtro Sidechain</strong>
+                <span class="ctrl-range cobalt">20 .. 400 Hz</span>
+              </div>
+              <p class="ctrl-body">
+                Taglia le basse frequenze indesiderate dal segnale di controllo (es. rimbombi o sub) evitando che inneschino scavi inutili sul resto del mix.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>05. Salva Attacchi</strong>
+                <span class="ctrl-range cobalt">Protezione Transienti</span>
+              </div>
+              <p class="ctrl-body">
+                Analizza in tempo reale gli attacchi rapidi della traccia di sottofondo e riduce momentaneamente il taglio per lasciare intatti groove, pennate e colpi percussivi.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>06. Telemetria Conflitti Live</strong>
+                <span class="ctrl-range cobalt">Tracking Automatico</span>
+              </div>
+              <p class="ctrl-body">
+                Mostra in tempo reale le frequenze inseguite automaticamente, i <code>dB di spazio liberati</code>, lo stato della connessione sidechain e l’intervento della protezione attacchi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- RACK 02: VOCE & CHITARRA                                               -->
+    <!-- ====================================================================== -->
+    <div id="gruppo-strumenti" class="group-divider-banner" data-reveal>
+      <div>
+        <div class="group-divider-kicker">Famiglia 02 · Voce &amp; Chitarra</div>
+        <h2>Catene complete per strumenti acustici, elettrici e vocali</h2>
+      </div>
+      <p>
+        Due suite dedicate pronte all’uso: dal preamp caldo e dal timing naturale per chitarra fino alla catena vocale modulare a 9 stadi.
+      </p>
+    </div>
 
     <!-- INSTRUMENT 0: ORAGE CORDA (DUAL-SECTION GUITAR CHANNEL & HUMAN WARP) -->
     <section id="corda" class="instrument-section" data-reveal>
@@ -1951,6 +2380,19 @@
       </div>
     </section>
 
+    <!-- ====================================================================== -->
+    <!-- RACK 03: CREAZIONE & GROOVE MIDI                                       -->
+    <!-- ====================================================================== -->
+    <div id="gruppo-midi" class="group-divider-banner" data-reveal>
+      <div>
+        <div class="group-divider-kicker">Famiglia 03 · Creazione &amp; Groove MIDI</div>
+        <h2>Sequencer armonici e batterie evolutive su 8 battute</h2>
+      </div>
+      <p>
+        Due generatori MIDI pensati per improvvisare e scrivere parti vive in pochi secondi, pronti per synth hardware, plugin virtuali e Ableton Drum Rack.
+      </p>
+    </div>
+
     <!-- INSTRUMENT 2: ORAGE PULSEFORGE -->
     <section id="pulseforge" class="instrument-section" data-reveal>
       <div class="hardware-unit-3d">
@@ -1959,7 +2401,7 @@
             <span class="rack-screw" aria-hidden="true"></span>
             <span class="jewel-led" aria-hidden="true"></span>
             <span class="instrument-brand">Orage</span>
-            <h2 class="instrument-name">PulseForge v1.0</h2>
+            <h2 class="instrument-name">PulseForge v1.2</h2>
             <span class="instrument-tagline">3-Track Generative MIDI Sequencer &amp; Hardware Synth Driver</span>
           </div>
           <div class="instrument-specs">
@@ -2183,6 +2625,19 @@
       </div>
     </section>
 
+    <!-- ====================================================================== -->
+    <!-- RACK 04: DINAMICA LIVE & COLORE ANALOGICO                              -->
+    <!-- ====================================================================== -->
+    <div id="gruppo-dinamica" class="group-divider-banner cobalt" data-reveal>
+      <div>
+        <div class="group-divider-kicker">Famiglia 04 · Dinamica Live &amp; Colore Analogico</div>
+        <h2>Controllo del volume percepito e carattere da studio</h2>
+      </div>
+      <p>
+        Due macchine da inserire su synth, bus e strumenti per tenere il livello sempre sotto controllo dal vivo e aggiungere calore a nastro, saturazione e spazi granulari.
+      </p>
+    </div>
+
     <!-- INSTRUMENT 4: ORAGE LEVELGUARD -->
     <section id="levelguard" class="instrument-section" data-reveal>
       <div class="hardware-unit-3d">
@@ -2191,7 +2646,7 @@
             <span class="rack-screw" aria-hidden="true"></span>
             <span class="jewel-led cobalt" aria-hidden="true"></span>
             <span class="instrument-brand">Orage</span>
-            <h2 class="instrument-name">LevelGuard v1.0</h2>
+            <h2 class="instrument-name">LevelGuard v1.2</h2>
             <span class="instrument-tagline">Perceived Loudness Ceiling &amp; Resonant Filter Tamer</span>
           </div>
           <div class="instrument-specs">
@@ -2457,7 +2912,7 @@
             </div>
             <div class="terminal-line" style="margin-top: 8px;">
               <span class="terminal-prompt">02</span>
-              <span>Plugin inclusi: <span id="terminal-plugin-list"><span class="terminal-ok">Orage Corda.vst3</span>, <span class="terminal-ok">Vox2D.vst3</span>, <span class="terminal-ok">PulseForge.vst3</span>, <span class="terminal-ok">DrumForge.vst3</span>, <span class="terminal-ok">LevelGuard.vst3</span>, <span class="terminal-ok">PLF Little Cosm.vst3</span></span></span>
+              <span>Plugin inclusi (8): <span id="terminal-plugin-list"><span class="terminal-ok">Orage Balancer.vst3</span>, <span class="terminal-ok">Orage Unmask.vst3</span>, <span class="terminal-ok">Orage Corda.vst3</span>, <span class="terminal-ok">Vox2D.vst3</span>, <span class="terminal-ok">PulseForge.vst3</span>, <span class="terminal-ok">DrumForge.vst3</span>, <span class="terminal-ok">LevelGuard.vst3</span>, <span class="terminal-ok">PLF Little Cosm.vst3</span></span></span>
             </div>
             <div class="terminal-line" style="margin-top: 8px;">
               <span class="terminal-prompt">03</span>
@@ -2476,7 +2931,7 @@
 
   <footer class="studio-footer">
     <div>
-      <strong id="footer-bundle-title">Orage Audio — Studio Bundle v2.2</strong> | Plugin VST3 &amp; Standalone per chitarra, sintetizzatori, batterie e voce dal vivo.
+      <strong id="footer-bundle-title">Orage Audio — Studio Bundle v2.3</strong> | Otto plugin VST3 &amp; Standalone per creare, suonare, mixare e finalizzare.
     </div>
     <div>
       Repository e aggiornamenti su <a href="https://github.com/Orage-audio/PluginAudioOrage" target="_blank" rel="noopener">GitHub (Orage-audio/PluginAudioOrage)</a>
@@ -2571,6 +3026,67 @@
         });
       }
 
+      // 2C. Category Filter in Overview Grid (#catena)
+      const catBtns = document.querySelectorAll('.cat-filter-btn');
+      const chainNodes = document.querySelectorAll('.chain-node[data-cat]');
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          catBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          chainNodes.forEach((node) => {
+            const match = filter === 'all' || node.getAttribute('data-cat') === filter;
+            node.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      // 2D. Interactive Orage Balancer 7-Curve Preview Switcher
+      const curveChips = document.querySelectorAll('.curve-chip[data-curve]');
+      const curveLufsEl = document.getElementById('balancer-curve-lufs');
+      const curveDescEl = document.getElementById('balancer-curve-desc');
+      const curveInfo = {
+        all: {
+          lufs: 'Target Master: -12.5 LUFS',
+          html: '<li><strong>All-Purpose (Default):</strong> Bilanciamento moderno versatile con fondamenta sub salde (15–25%), bassi compatti sotto i 250 Hz (70–80%), medi puliti e aria dolce e mai aspra.</li>'
+        },
+        pop: {
+          lufs: 'Target Master: -9.7 LUFS',
+          html: '<li><strong>Modern Pop / Indie:</strong> Sub controllato (12–20%), basso teso e compatto, medi-alti e presenza vocale (1–4 kHz) in primo piano e aria aperta per massima resa in streaming.</li>'
+        },
+        club: {
+          lufs: 'Target Master: -8.7 LUFS',
+          html: '<li><strong>Club / Bass Heavy:</strong> Sub profondo e autorevole (22–32%) per impianti club e festival, medio-bassi 250–500 Hz asciutti per zero fango e transienti nitidi in alto.</li>'
+        },
+        rock: {
+          lufs: 'Target Master: -10.2 LUFS',
+          html: '<li><strong>Rock / Alternative:</strong> Sub asciutto (7–15%) per non impastare cassa e basso, punch su 80–200 Hz e grande densità su chitarre, rullante e presenza (500 Hz – 4 kHz).</li>'
+        },
+        acoustic: {
+          lufs: 'Target Master: -14.0 LUFS',
+          html: '<li><strong>Acoustic / Jazz:</strong> Basse organiche e leggere, calore naturale sui medio-bassi, medi aperti e trasparenti con aria setosa e ampia dinamica preservata.</li>'
+        },
+        lofi: {
+          lufs: 'Target Master: -13.0 LUFS',
+          html: '<li><strong>Lo-Fi / Warm:</strong> Basse morbide e rotonde, medio-bassi caldi e avvolgenti e attenuazione dolce sopra i 4 kHz per un suono vellutato stile nastro analogico.</li>'
+        },
+        orchestral: {
+          lufs: 'Target Master: -16.0 LUFS',
+          html: '<li><strong>Orchestral / Cinematic:</strong> Spettro bilanciato in stile classico con corpo ricco su medio-bassi e medi per archi, legni e ottoni, alte naturali e grande escursione dinamica.</li>'
+        }
+      };
+      if (curveChips.length > 0 && curveLufsEl && curveDescEl) {
+        curveChips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const key = chip.getAttribute('data-curve');
+            const info = curveInfo[key];
+            if (!info) return;
+            curveChips.forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+            curveLufsEl.textContent = info.lufs;
+            curveDescEl.innerHTML = info.html;
+          });
+        });
+      }
+
       // 3. Choreographed 3D Hardware Scroll Reveal + Replay on Re-enter + Active Rack Nav
       const revealEls = document.querySelectorAll('[data-reveal]');
       const navLinks = document.querySelectorAll('.nav-links a[data-section]');
@@ -2636,7 +3152,7 @@
           }
 
           // Render any future plugins that do not yet have a dedicated static section
-          const staticIds = new Set(['corda', 'vox2d', 'pulseforge', 'drumforge', 'levelguard', 'littlecosm']);
+          const staticIds = new Set(['balancer', 'unmask', 'corda', 'vox2d', 'pulseforge', 'drumforge', 'levelguard', 'littlecosm']);
           const extras = manifest.plugins.filter((p) => !staticIds.has(p.id));
           const extraSec = document.getElementById('extra-plugins-section');
           const extraGrid = document.getElementById('extra-plugins-grid');

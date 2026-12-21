@@ -5,6 +5,20 @@ Tutte le modifiche ai plugin, all'installer e al sito web vengono registrate qui
 
 ---
 
+## [2.3.0] — 2026-12-21 — Daniele
+### Due Nuovi Plugin nel Bundle: **Orage Balancer** (`v1.1.0`) e **Orage Unmask** (`v1.0.0`) + Revisione Sito Web
+- **Nuovo Plugin: Orage Balancer (`v1.1.0`) — Bilanciamento Tonale, Analisi Master/Mix & EQ Adattivo:**
+  - Display di Bilanciamento Tonale a doppia vista (**FINE** con corridoio target continuo `20 Hz – 20 kHz` e **BROAD** a 4 macro-bande `LOW / LOW-MID / HIGH-MID / HIGH`).
+  - **7 curvature di riferimento per macro-genere:** *All-Purpose*, *Modern Pop / Indie*, *Club / Bass Heavy*, *Rock / Alternative*, *Acoustic / Jazz*, *Lo-Fi / Warm*, *Orchestral / Cinematic*.
+  - **Selettori indipendenti `PRE` (blu), `POST` (bianco/ambra) e `REF` (verde)** salvati nel progetto DAW.
+  - Misurazione completa ITU-R BS.1770 (LUFS Integrato, Short-Term, Momentaneo, LRA, PSR), True Peak 4x FIR, 7 bande energetiche, correlazione stereo e Bilanciatore Adattivo a 8 bande + controllo LUFS/True-Peak a `0.0 ms` (bit-identico in bypass).
+- **Nuovo Plugin: Orage Unmask (`v1.0.0`) — Scultore Spettrale Dinamico Sidechain:**
+  - Scava in tempo reale fino a 4 bande di frequenza in conflitto sulla traccia di sottofondo guidato dal bus Sidechain (`CH 3/4`) a latenza `0.0 ms`.
+  - Include modulo **Salva Attacchi** per proteggere transienti e batterie, filtro passa-alte sul sidechain e telemetria live dello spazio liberato in dB.
+- **Sito Web riorganizzato per 8 plugin (`docs/index.html`):** navigazione snellita per categorie (*Creazione MIDI*, *Strumenti & Voce*, *Mix & Master*), filtro rapido nella panoramica, stage 4×2 nell'hero e schede chiare per tutti gli 8 strumenti.
+
+---
+
 ## [2.2.0] — 2026-12-21 — Daniele
 ### Nuovo Plugin nel Bundle: **Orage Corda** (`v1.0.0`) — Guitar Channel Strip
 - **Doppia sezione dedicata `ACUSTICA` / `ELETTRICA`:** voicing, frequenze EQ, saturazione preamp, compressore e spazi dedicati sia alla chitarra acustica/classica cantautoriale sia all'elettrica clean calda e blues-jazz.
