@@ -1,8 +1,8 @@
 {
   "Name": "DrumForge",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Factory Info": {
-    "Vendor": "DaMA",
+    "Vendor": "Orage Audio",
     "URL": "",
     "E-Mail": "",
     "Flags": {
@@ -16,8 +16,8 @@
       "CID": "ABCDEF019182FAEB44614D4144724667",
       "Category": "Audio Module Class",
       "Name": "DrumForge",
-      "Vendor": "DaMA",
-      "Version": "1.0.0",
+      "Vendor": "Orage Audio",
+      "Version": "1.0.1",
       "SDKVersion": "VST 3.8.0",
       "Sub Categories": [
         "Instrument",
@@ -32,8 +32,8 @@
       "CID": "ABCDEF011234ABCD44614D4144724667",
       "Category": "Component Controller Class",
       "Name": "DrumForge",
-      "Vendor": "DaMA",
-      "Version": "1.0.0",
+      "Vendor": "Orage Audio",
+      "Version": "1.0.1",
       "SDKVersion": "VST 3.8.0",
       "Sub Categories": [
         "Instrument",

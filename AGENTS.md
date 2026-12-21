@@ -29,6 +29,8 @@ PluginAudioOrage/
 ├── AGENTS.md                        <- Questo file (cervello condiviso tra i due PC)
 ├── BUNDLE_MANIFEST.json             <- UNICA fonte di verità (versioni, autori, descrizioni, file)
 ├── CHANGELOG.md                     <- Diario cronologico delle modifiche (chi ha fatto cosa)
+├── shared/
+│   └── OrageUpdateChecker.h         <- Modulo C++/JUCE condiviso per controllo aggiornamenti in-plugin
 ├── plugins/
 │   ├── Vox2D/                       <- Sorgenti C++/JUCE (build/ è in .gitignore!)
 │   ├── PulseForge/
@@ -73,6 +75,38 @@ Ogni plugin (nuovo o aggiornato) e ogni modifica al sito `docs/index.html` DEVE 
   - **VIETATO:** nomi di plugin, brand o prodotti commerciali protetti da marchio/copyright usati solo come esempio in chat (es. "VocAlign", "Auto-Tune", "EMT 140", "Lexicon 480L", "LA-2A", "TB-303", "Abbey Road", ecc.) e gergo da programmatore o decorazioni inutili (es. "Anodized Aluminum", "DTW+WSOLA", "8-FDN", "SQLite", "16-bit GZIP").
   - **CONSENTITO E CONSIGLIATO:** riferimenti storici generici, liberi da copyright e di uso comune nel mondo audio per far capire subito il suono (es. *plate vintage*, *riverbero a camera*, *nastro magnetico / tape slap / wow & flutter*, *compressore ottico*, *saturazione valvolare*, *preamp anni '70*, *glide acid*, *filtro risonante*, *ghost notes*, *sidechain*).
 - **Audio anti-glitch:** zero allocazioni dinamiche o mutex in `processBlock()`, buffer grandi sullo heap (`std::vector` pre-allocati in `prepareToPlay()`), smoothing sui parametri per evitare click/zipper noise, stato salvato/ripristinato correttamente in `getStateInformation` / `setStateInformation`.
+
+---
+
+## 3B. Sistema Auto-Update Integrato nei Plugin (`shared/OrageUpdateChecker.h`)
+
+**OBBLIGATORIO su TUTTI i plugin (esistenti e nuovi):** ogni plugin deve includere il modulo condiviso `shared/OrageUpdateChecker.h` (header-only C++17 / JUCE + WinHTTP nativo di Windows, zero librerie esterne, zero impatto sull'audio thread).
+
+### Come funziona
+1. All'apertura della GUI, `OrageUpdateBadge` controlla silenziosamente (1 volta per sessione, in background) `https://orage-audio.github.io/PluginAudioOrage/bundle_manifest.json`.
+2. Se il plugin è aggiornato o il PC è offline, il badge resta **invisibile** (`setVisible(false)`).
+3. Se su GitHub c'è una versione più alta di quella compilata nel plugin, compare una discreta pillola ambra **`AGGIORNA vX.Y.Z`**.
+4. Al clic dell'utente, scarica in background `OrageAudio-Bundle-Installer.exe` e lo lancia automaticamente **pre-selezionato solo su quel plugin** (`--select=<vst3Name>`).
+
+### Come integrarlo in 3 righe in qualsiasi nuovo plugin
+1. In `plugins/<NuovoPlugin>/Source/PluginEditor.h`:
+   ```cpp
+   #include "../../../shared/OrageUpdateChecker.h"
+   // ... tra i membri privati dell'Editor:
+   OrageUpdate::OrageUpdateBadge updateBadge { "<id_nel_manifest>", "<versione_es_1.0.0>", "<NomePlugin>.vst3" };
+   ```
+2. Nel costruttore di `PluginEditor.cpp`:
+   ```cpp
+   addChildComponent (updateBadge);
+   ```
+3. In `resized()` di `PluginEditor.cpp` (in una zona libera del footer o dell'header, es. `132x20 px`):
+   ```cpp
+   updateBadge.setBounds (w - 146, h - 24, 132, 20);
+   ```
+> **IMPORTANTE:** ogni volta che aggiorni la versione di un plugin, aggiorna lo stesso numero di versione in **3 posti**:
+> 1. `project(... VERSION X.Y.Z)` in `CMakeLists.txt`
+> 2. La stringa passata a `OrageUpdateBadge` in `PluginEditor.h`
+> 3. Il campo `"version"` in `BUNDLE_MANIFEST.json` (è quello che i VST degli utenti controllano online!).
 
 ---
 

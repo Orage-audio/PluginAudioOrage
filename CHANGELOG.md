@@ -5,6 +5,15 @@ Tutte le modifiche ai plugin, all'installer e al sito web vengono registrate qui
 
 ---
 
+## [2.1.0] — 2026-12-21 — Daniele
+### Auto-Update Integrato in Tutti e 5 i Plugin (`shared/OrageUpdateChecker.h`)
+- **Modulo condiviso `shared/OrageUpdateChecker.h`:** controllo silenzioso in background degli aggiornamenti all'apertura della finestra VST3/Standalone (zero impatto sull'audio, silenzioso offline). Quando esce una nuova versione compare la pillola ambra `AGGIORNA vX.Y.Z`: con un clic scarica l'installer e lo apre già pre-selezionato solo su quel plugin.
+- **Integrato su tutti e 5 i plugin del bundle:**
+  - `Vox2D` (`1.4.1`), `PulseForge` (`1.2.1`), `DrumForge` (`1.0.1`, vendor unificato a `Orage Audio`), `LevelGuard` (`1.2.1`), `PLF Little Cosm` (`1.1.1`).
+- **Super-build CMake (`CMakeLists.txt` alla root) & `AGENTS.md`:** documentata la procedura di integrazione in 3 righe di `OrageUpdateChecker.h` per tutti i futuri plugin creati dal team.
+
+---
+
 ## [2.0.1] — 2026-12-21 — Daniele
 ### Installer Selettivo dei Plugin & Pulizia Sito Web
 - **Installer selettivo (`installer/BundleInstaller.cs`):** aggiunta lista interattiva con spunte per scegliere esattamente quali plugin installare o aggiornare (con pulsanti *Seleziona tutti* / *Deseleziona tutti* e opzione di pulizia cache Ableton mirata **solo** ai plugin spuntati, così i preset degli altri plugin restano intatti). La selezione viene mantenuta automaticamente anche dopo l'elevazione Amministratore UAC.

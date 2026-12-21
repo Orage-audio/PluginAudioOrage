@@ -4,6 +4,7 @@
 #include "PluginProcessor.h"
 #include "OrageTheme.h"
 #include "DrumStripComponent.h"
+#include "../../../shared/OrageUpdateChecker.h"
 
 //==============================================================================
 // DrumForge Main Editor Window (4-Lane Artist Drum Generator & Sequencer)
@@ -48,6 +49,7 @@ private:
     // 2. The 4 Horizontal Drum Sequence Lanes
     std::array<std::unique_ptr<DrumStripComponent>, DrumForge::kNumTracks> strips;
     int deviceCheckCounter = 0;
+    OrageUpdate::OrageUpdateBadge updateBadge { "drumforge", "1.0.1", "DrumForge.vst3" };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DrumForgeAudioProcessorEditor)
 };

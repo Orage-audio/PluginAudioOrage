@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Vox2D VERSION 1.0.0)
+project(Vox2D VERSION 1.4.1)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,11 +10,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # -----------------------------------------------------------------------------
 set(JUCE_PATH "C:/JUCE/JUCE" CACHE PATH "Path to local JUCE installation")
 
-if(EXISTS "${JUCE_PATH}/CMakeLists.txt")
-    message(STATUS "Using local JUCE from: ${JUCE_PATH}")
-    add_subdirectory("${JUCE_PATH}" "${CMAKE_BINARY_DIR}/JUCE" EXCLUDE_FROM_ALL)
-else()
-    message(FATAL_ERROR "Local JUCE not found at '${JUCE_PATH}'.")
+if(NOT TARGET juce::juce_audio_utils)
+    if(EXISTS "${JUCE_PATH}/CMakeLists.txt")
+        message(STATUS "Using local JUCE from: ${JUCE_PATH}")
+        add_subdirectory("${JUCE_PATH}" "${CMAKE_BINARY_DIR}/JUCE" EXCLUDE_FROM_ALL)
+    else()
+        message(FATAL_ERROR "Local JUCE not found at '${JUCE_PATH}'.")
+    endif()
 endif()
 
 juce_add_plugin(Vox2D

@@ -153,6 +153,7 @@ LevelGuardAudioProcessorEditor::LevelGuardAudioProcessorEditor (LevelGuardAudioP
                        "Mette in bypass il plugin per confrontare il volume libero originale con il volume protetto da LevelGuard.");
 
     addChildComponent (guideOverlay);
+    addChildComponent (updateBadge);
     addMouseListener (this, true);
 
     // Compact 780x430 footprint (almost 50% less screen area than 1080x560!)
@@ -375,7 +376,9 @@ void LevelGuardAudioProcessorEditor::resized()
     warmthKnob.setBounds      (startX + 4 * colW, knobY, knobW, knobH);
     outputTrimKnob.setBounds  (startX + 5 * colW, knobY, knobW, knobH);
 
+    updateBadge.setBounds (w - 148, h - 28, 132, 20);
     guideOverlay.setBounds (getLocalBounds());
+    guideOverlay.toFront (false);
 }
 
 void LevelGuardAudioProcessorEditor::paint (juce::Graphics& g)

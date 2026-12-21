@@ -1,6 +1,6 @@
 {
   "Name": "PulseForge",
-  "Version": "1.0.0",
+  "Version": "1.2.1",
   "Factory Info": {
     "Vendor": "Orage Audio",
     "URL": "",
@@ -17,7 +17,7 @@
       "Category": "Audio Module Class",
       "Name": "PulseForge",
       "Vendor": "Orage Audio",
-      "Version": "1.0.0",
+      "Version": "1.2.1",
       "SDKVersion": "VST 3.8.0",
       "Sub Categories": [
         "Instrument",
@@ -33,7 +33,7 @@
       "Category": "Component Controller Class",
       "Name": "PulseForge",
       "Vendor": "Orage Audio",
-      "Version": "1.0.0",
+      "Version": "1.2.1",
       "SDKVersion": "VST 3.8.0",
       "Sub Categories": [
         "Instrument",

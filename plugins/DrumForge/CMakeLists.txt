@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(DrumForge VERSION 1.0.0)
+project(DrumForge VERSION 1.0.1)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -19,8 +19,8 @@ if (NOT TARGET juce::juce_audio_utils)
 endif()
 
 juce_add_plugin(DrumForge
-    COMPANY_NAME "DaMA"
-    BUNDLE_ID "com.dama.drumforge"
+    COMPANY_NAME "Orage Audio"
+    BUNDLE_ID "com.orage.drumforge"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT TRUE

@@ -2,6 +2,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "PluginProcessor.h"
+#include "../../../shared/OrageUpdateChecker.h"
 
 //==============================================================================
 // Custom Boutique Vintage Hardware LookAndFeel (Soundtoys / Little AlterBoy Style)
@@ -403,6 +404,7 @@ private:
     juce::String currentHoverText  = "Soundtoys Hardware Style: clicca sui pulsanti retroilluminati per scegliere gli algoritmi e muovi i pomelli per scolpire il suono.";
 
     ChromaGuideOverlayComponent guideOverlay;
+    OrageUpdate::OrageUpdateBadge updateBadge { "littlecosm", "1.1.1", "PLF Little Cosm.vst3" };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ChromaCosmAudioProcessorEditor)
 };

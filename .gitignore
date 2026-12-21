@@ -1,4 +1,5 @@
 # Build outputs (never commit compiled build trees)
+build/
 **/build/
 **/cmake-build-*/
 **/*.pdb

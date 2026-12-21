@@ -278,6 +278,7 @@ Vox2DAudioProcessorEditor::Vox2DAudioProcessorEditor (Vox2DAudioProcessor& p)
     if (audioProcessor.getAlignState() != Vox2D::VocalAlignEngine::State::Idle)
         preferAlignView = true;
 
+    addChildComponent (updateBadge);
     syncScaleTabStates();
     setResizable (true, true);
     setResizeLimits (980, 520, 1800, 1020);
@@ -720,7 +721,9 @@ void Vox2DAudioProcessorEditor::resized()
         reverbTypeBox.setBounds (c8x + 6, subY, c8w - 12, subH);
     }
 
+    updateBadge.setBounds (infoFooterBounds.getRight() - 142, infoFooterBounds.getY() + 11, 130, 22);
     guideOverlay.setBounds (getLocalBounds());
+    guideOverlay.toFront (false);
 }
 
 void Vox2DAudioProcessorEditor::paint (juce::Graphics& g)

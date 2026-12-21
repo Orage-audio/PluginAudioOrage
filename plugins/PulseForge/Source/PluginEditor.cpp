@@ -118,6 +118,7 @@ PulseForgeAudioProcessorEditor::PulseForgeAudioProcessorEditor (PulseForgeAudioP
         juce::MessageManager::callAsync ([this]() { repaint(); });
     };
 
+    addChildComponent (updateBadge);
     updateProgressionControls();
     setSize (1180, 528);
     startTimerHz (60);
@@ -286,6 +287,7 @@ void PulseForgeAudioProcessorEditor::resized()
     x += 120;
 
     dragMidiBtn.setBounds (x, headY, 90, headH);
+    updateBadge.setBounds (w - 146, h - 22, 132, 19);
 
 
     // 2. 3 Sequence Strips (Lanes)

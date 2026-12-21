@@ -227,7 +227,8 @@ ChromaCosmAudioProcessorEditor::ChromaCosmAudioProcessorEditor (ChromaCosmAudioP
         audioProcessor.apvts, "chromaBypass", chromaBypassBtn));
     registerControlDescription (chromaBypassBtn, "MASTER BYPASS", "Bypassa all'istante l'intero motore audio per il confronto A/B trasparente.");
 
-    // Interactive Guide Overlay
+    // Auto-update badge & Interactive Guide Overlay
+    addChildComponent (updateBadge);
     addChildComponent (guideOverlay);
     guideOverlay.setVisible (false);
 
@@ -1034,6 +1035,8 @@ void ChromaCosmAudioProcessorEditor::resized()
     // Right-pinned utilities in Top Bar
     openGuideBtn.setBounds    (static_cast<int> (topBarRect.getRight() - 84.0f * scale),  static_cast<int> (topY), static_cast<int> (76.0f * scale), static_cast<int> (topH));
     tapTempoBtn.setBounds     (static_cast<int> (topBarRect.getRight() - 136.0f * scale), static_cast<int> (topY), static_cast<int> (44.0f * scale), static_cast<int> (topH));
+    updateBadge.setBounds     (static_cast<int> (W - woodW - 144.0f * scale), static_cast<int> (H - 31.0f * scale), static_cast<int> (130.0f * scale), static_cast<int> (21.0f * scale));
+    guideOverlay.toFront (false);
 
     // Module Bounds & Knob Placements
     const float contentX = woodW + 12.0f * scale;

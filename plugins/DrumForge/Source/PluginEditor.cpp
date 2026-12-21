@@ -148,6 +148,7 @@ DrumForgeAudioProcessorEditor::DrumForgeAudioProcessorEditor (DrumForgeAudioProc
         juce::MessageManager::callAsync ([this]() { repaint(); });
     };
 
+    addChildComponent (updateBadge);
     setSize (1180, 642);
     startTimerHz (60);
 }
@@ -293,6 +294,7 @@ void DrumForgeAudioProcessorEditor::resized()
     x += 101;
 
     dragMidiBtn.setBounds (x, headY, 104, headH);
+    updateBadge.setBounds (w - 300, h - 22, 132, 19);
 
     // 2. 4 Horizontal Drum Strips
     int curY = 76;

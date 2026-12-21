@@ -3,6 +3,7 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "PluginProcessor.h"
 #include "OrageTheme.h"
+#include "../../../shared/OrageUpdateChecker.h"
 
 //==============================================================================
 // Interactive Guide & Controls Reference Overlay (Compact Orage Style)
@@ -191,6 +192,7 @@ private:
     juce::String infoBody   = "Premi 'FISSA VOLUME ORA' mentre suoni per bloccare la soglia al volume attuale, o clicca '? INFO' per l'elenco completo dei tasti.";
 
     LevelGuardGuideOverlay guideOverlay;
+    OrageUpdate::OrageUpdateBadge updateBadge { "levelguard", "1.2.1", "LevelGuard.vst3" };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LevelGuardAudioProcessorEditor)
 };

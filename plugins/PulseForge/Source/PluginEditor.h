@@ -4,6 +4,7 @@
 #include "PluginProcessor.h"
 #include "OrageTheme.h"
 #include "SequenceStripComponent.h"
+#include "../../../shared/OrageUpdateChecker.h"
 
 //==============================================================================
 // Main Editor Window (Orage Evolver-Inspired 3-Track Strips & Global Header)
@@ -55,6 +56,7 @@ private:
     // 2. The 3 Horizontal Sequence Strips (Lanes)
     std::array<std::unique_ptr<SequenceStripComponent>, PulseForge::kNumTracks> strips;
     int deviceCheckCounter = 0;
+    OrageUpdate::OrageUpdateBadge updateBadge { "pulseforge", "1.2.1", "PulseForge.vst3" };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (PulseForgeAudioProcessorEditor)
 };
