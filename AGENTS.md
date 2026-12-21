@@ -1,6 +1,6 @@
 # AGENTS.md — Protocollo Operativo Condiviso Orage Audio
 
-Questa repository (`https://github.com/Orage-audio/PluginAudioOrage`) è il **monorepo ufficiale di Orage Audio**, condiviso tra **Daniele** e il suo **collaboratore** su due PC Windows diversi, ciascuno assistito dalla propria istanza di **Antigravity**.
+Questa repository (`https://github.com/Orage-audio/PluginAudioOrage`) è il **monorepo ufficiale di Orage Audio**, condiviso tra **Daniele** e **Riccardo** su due PC Windows diversi, ciascuno assistito dalla propria istanza di **Antigravity**.
 
 > **OBBLIGATORIO PER OGNI ISTANZA DI ANTIGRAVITY:** segui rigorosamente questo protocollo all'inizio e alla fine di ogni sessione di lavoro per mantenere i due PC, l'installer `.exe` e il sito GitHub Pages sempre perfettamente allineati, senza conflitti né perdite di preset.
 
@@ -143,7 +143,7 @@ Quando un plugin è pronto, testato e approvato dall'utente, esegui questi passa
    - Salva uno screenshot pulito e nitido in `docs/<id>_preview.png` (es. via test `createComponentSnapshot` JUCE).
 3. **Aggiorna `BUNDLE_MANIFEST.json`:**
    - Incrementa `bundleVersion` (es. `2.0.0` -> `2.1.0` per nuovo plugin, `2.0.1` per update di un plugin esistente).
-   - Aggiorna `lastUpdated` e `lastUpdatedBy` (`"Daniele"` o nome collaboratore).
+   - Aggiorna `lastUpdated` e `lastUpdatedBy` (`"Daniele"` o `"Riccardo"`).
    - Aggiungi o aggiorna la voce del plugin dentro l'array `"plugins"` (versione, descrizione, highlights, nomi file `.vst3`/`.exe`, `previewImage`).
 4. **Aggiorna `CHANGELOG.md`:**
    - Aggiungi in cima la nuova versione con data, autore e sintesi chiara di cosa è stato aggiunto o migliorato.
