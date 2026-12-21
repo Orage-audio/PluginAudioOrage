@@ -1,0 +1,118 @@
+{
+  "bundleName": "Orage Audio Studio Bundle",
+  "bundleVersion": "2.0.0",
+  "lastUpdated": "2026-12-21",
+  "lastUpdatedBy": "Daniele",
+  "repoUrl": "https://github.com/Orage-audio/PluginAudioOrage",
+  "siteUrl": "https://orage-audio.github.io/PluginAudioOrage/",
+  "installerDownloadUrl": "download/OrageAudio-Bundle-Installer.exe",
+  "zipDownloadUrl": "download/OrageAudio-Bundle-Windows.zip",
+  "plugins": [
+    {
+      "id": "vox2d",
+      "folder": "plugins/Vox2D",
+      "productName": "Vox2D",
+      "displayName": "Orage VOX (Vox2D)",
+      "version": "1.4.0",
+      "author": "Daniele",
+      "category": "Vocal Suite",
+      "shortRole": "VOCAL FX & ALIGN",
+      "tagline": "Suite vocale modulare a 9 stadi a latenza zero",
+      "description": "Suite completa tutto-fare per la voce con 9 moduli indipendenti attivabili singolarmente: Vocal Align con cattura sidechain e salvataggio nel progetto DAW, Auto-Tune trasparente o Robot con selezione tonalita Maggiore/Minore, Formant Shifter, Filtro Voce (Telefono/Megafono/Radio), Saturazione analogica, Armonie a 4 voci, Stereo Widener, Delay BPM-sync e Riverbero vocale Room/Plate/Chamber/Hall.",
+      "vst3Name": "Vox2D.vst3",
+      "exeName": "Vox2D.exe",
+      "previewImage": "vox2d_preview.png",
+      "highlights": [
+        "9 moduli ON/OFF indipendenti a 0.0 ms di latenza",
+        "Vocal Align stile VocAlign con cattura sidechain persistente",
+        "Auto-Tune trasparente (Dolcezza Note) + modalita Robot",
+        "Delay vocale sync BPM e Riverbero Room/Plate/Chamber/Hall"
+      ],
+      "lastUpdated": "2026-12-21"
+    },
+    {
+      "id": "pulseforge",
+      "folder": "plugins/PulseForge",
+      "productName": "PulseForge",
+      "displayName": "PulseForge",
+      "version": "1.2.0",
+      "author": "Daniele",
+      "category": "MIDI Sequencer",
+      "shortRole": "MIDI GEN",
+      "tagline": "Generatore poliritmico e armonico MIDI con 8 stili e hardware sync",
+      "description": "Generatore di groove, arpeggi, accordi e pattern poliritmici MIDI pensato per ispirare sessioni live e produzione elettronica. Include morphing continuo tra stili, controllo densita/swing/umanizzazione e supporto sincronizzazione.",
+      "vst3Name": "PulseForge.vst3",
+      "exeName": "PulseForge.exe",
+      "previewImage": "pulseforge_preview.png",
+      "highlights": [
+        "Motore poliritmico e armonico MIDI real-time",
+        "Controlli rapidi di densita, swing e variazione",
+        "Perfetto per pilotare synth VST e hardware esterno"
+      ],
+      "lastUpdated": "2026-12-21"
+    },
+    {
+      "id": "drumforge",
+      "folder": "plugins/DrumForge",
+      "productName": "DrumForge",
+      "displayName": "DrumForge",
+      "version": "1.0.0",
+      "author": "Daniele",
+      "category": "Drum Generator",
+      "shortRole": "DRUM GEN",
+      "tagline": "Generatore di batterie organiche a 4 corsie su frasi da 8 battute",
+      "description": "Generatore ritmico MIDI a 4 corsie indipendenti (Kick/Sub, Snare/Rim, Hats/Cymbal, Perc/Foley) con motore evolutivo a 8 battute (128 step), 8 stili ispirati a grandi producer (Masego, FKJ, Bonobo, Kiasmos, Fisher, Burial, Classic 909, UK Garage), ghost notes, flam, ratchet, micro-timing pocket e mapping immediato per Ableton Drum Rack 16-Pad o GM.",
+      "vst3Name": "DrumForge.vst3",
+      "exeName": "DrumForge.exe",
+      "previewImage": "drumforge_preview.png",
+      "highlights": [
+        "4 corsie indipendenti su 8 battute evolutive con fill",
+        "8 stili ritmici (Masego, FKJ, Bonobo, Kiasmos, Burial...)",
+        "Mapping nativo Ableton Drum Rack 16-Pad + synth preview interno"
+      ],
+      "lastUpdated": "2026-12-21"
+    },
+    {
+      "id": "levelguard",
+      "folder": "plugins/LevelGuard",
+      "productName": "LevelGuard",
+      "displayName": "LevelGuard",
+      "version": "1.2.0",
+      "author": "Daniele",
+      "category": "Dynamics & Loudness",
+      "shortRole": "DYNAMICS",
+      "tagline": "Auto-gain intelligente, True Peak Limiter e controllo dinamico live",
+      "description": "Guardiano dinamico trasparente per mix, bus e live set: mantiene il livello target costante senza schiacciare i transienti, protegge dai picchi digitali con True Peak limiting e offre lettura immediata in stile analogico Orage.",
+      "vst3Name": "LevelGuard.vst3",
+      "exeName": "LevelGuard.exe",
+      "previewImage": "levelguard_preview.png",
+      "highlights": [
+        "Livellamento automatico trasparente per live e mix bus",
+        "Protezione True Peak a latenza ultra-ridotta",
+        "Metering analogico ad alta leggibilita"
+      ],
+      "lastUpdated": "2026-12-21"
+    },
+    {
+      "id": "littlecosm",
+      "folder": "plugins/LittleCosm",
+      "productName": "PLF Little Cosm",
+      "displayName": "PLF Little Cosm",
+      "version": "1.1.0",
+      "author": "Daniele",
+      "category": "Space & Texture",
+      "shortRole": "SPACE FX",
+      "tagline": "Riverbero atmosferico e texture spaziali granulari",
+      "description": "Processore spaziale creativo per trasformare synth, chitarre e voci in paesaggi sonori profondi. Combina diffusione modulata, shimmer armonico e controllo di colore tonale per ambienti cinematografici e organici.",
+      "vst3Name": "PLF Little Cosm.vst3",
+      "exeName": "PLF Little Cosm.exe",
+      "previewImage": "little_cosm_preview.png",
+      "highlights": [
+        "Spazi cinematografici e code modulate organiche",
+        "Controllo immediato di ampiezza, densita e tono",
+        "Ideale per pad, voci eteree e sound design"
+      ],
+      "lastUpdated": "2026-12-21"
+    }
+  ]
+}

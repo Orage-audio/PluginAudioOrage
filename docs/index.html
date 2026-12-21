@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="it" data-type="software">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Orage Audio: Evolver Studio Bundle v2.0 (Orage VOX, PulseForge, DrumForge, LevelGuard, PLF Little Cosm)</title>
+  <meta name="description" content="Cinque strumenti VST3 e Standalone nati per produrre batterie, suonare sintetizzatori e cantare dal vivo su Ableton Live senza latenza, senza salti di volume e senza menu infiniti.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Hallmark · v2.0.0 */
+    /* critique: Orage Evolver Hardware Design System with 3D perspective scroll-scrubbed chassis boot, OLED clip-path reveals and Emil Kowalski choreography */
+    :root {
+      /* Studio Rack & Anodized Aluminum Tokens */
+      --bg-studio: #090A0D;
+      --bg-rack-bay: #111318;
+      --bg-rack-inset: #16181E;
+      --bg-rack-hover: #1C2029;
+      --bg-oled: #07080A;
+
+      --alu-light: #E8EBF0;
+      --alu-base: #D8DCE3;
+      --alu-dark: #C4C9D2;
+      --alu-bevel: #9BA2AE;
+      --alu-text: #0C0D10;
+      --alu-muted: #2B2F37;
+      --alu-specular: #FFFFFF;
+
+      /* Screw & Hardware Bezel Tokens */
+      --screw-hole: #08090B;
+      --screw-rim: #4A505C;
+      --screw-head: #272B33;
+      --screw-shadow: rgba(0, 0, 0, 0.9);
+      --led-bezel: #1B1D22;
+      --pill-border: #2A2E37;
+
+      /* Text & Silkscreen Tokens */
+      --text-primary: #F2F4F8;
+      --text-secondary: #A6AEBC;
+      --text-dim: #6C7382;
+      --text-ink: #0B0C0E;
+
+      /* Border & Hairline Tokens */
+      --line-subtle: rgba(255, 255, 255, 0.08);
+      --line-machined: rgba(255, 255, 255, 0.15);
+      --line-amber: rgba(255, 172, 32, 0.42);
+      --line-cobalt: rgba(30, 107, 255, 0.42);
+      --line-emerald: rgba(16, 185, 129, 0.42);
+      --tab-hover-bg: rgba(255, 255, 255, 0.04);
+
+      /* Jewel LED Tokens */
+      --amber-led: #FFAC20;
+      --amber-core: #FFD685;
+      --amber-deep: #8C5600;
+      --amber-dim: rgba(255, 172, 32, 0.14);
+
+      --cobalt-led: #1E6BFF;
+      --cobalt-core: #85B8FF;
+      --cobalt-deep: #092B75;
+      --cobalt-dim: rgba(30, 107, 255, 0.14);
+
+      --emerald-led: #10B981;
+      --emerald-core: #76F2C5;
+      --emerald-deep: #064E3B;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+
+      /* Typography Tokens */
+      --font-logo: 'Fugaz One', cursive;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Emil Kowalski Motion Tokens */
+      --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+      /* Layout Tokens (Strict 4px Scale) */
+      --container-max: 1240px;
+      --radius-rack: 8px;
+      --radius-ctrl: 4px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      background-color: var(--bg-studio);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    ::selection {
+      background-color: var(--amber-led);
+      color: var(--text-ink);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-studio);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-rack-inset);
+      border: 2px solid var(--bg-studio);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--alu-bevel);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber-led);
+      outline-offset: 2px;
+    }
+
+    button:disabled,
+    [aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Scroll Choreography Spine (Hallmark scroll-choreography.md § 3) */
+    .scroll-spine {
+      position: fixed;
+      inset-block: 0;
+      left: 16px;
+      width: 4px;
+      background-color: var(--line-subtle);
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .scroll-spine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--amber-led);
+      transform-origin: top;
+      transform: scaleY(var(--scroll-progress, 0));
+    }
+
+    @supports (animation-timeline: scroll()) {
+      @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+        .scroll-spine::after {
+          animation: spine-grow linear both;
+          animation-timeline: scroll(root);
+        }
+        @keyframes spine-grow {
+          from { transform: scaleY(0); }
+          to { transform: scaleY(1); }
+        }
+      }
+    }
+
+    @media (max-width: 82rem) {
+      .scroll-spine {
+        display: none;
+      }
+    }
+
+    /* Sticky Studio Rack Navigation Bar */
+    .rack-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-studio);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .rack-nav {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-logo);
+      font-size: 1.75rem;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .brand-model {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--amber-led);
+      background-color: var(--amber-dim);
+      border: 1px solid var(--line-amber);
+      padding: 4px 8px;
+      border-radius: var(--radius-ctrl);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-ctrl);
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: color 150ms var(--ease-out-strong), background-color 150ms var(--ease-out-strong), border-color 150ms var(--ease-out-strong), transform 120ms var(--ease-out-strong);
+    }
+
+    .nav-links a[data-current="true"] {
+      color: var(--text-primary);
+      background-color: var(--bg-rack-inset);
+      border-color: var(--line-amber);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-rack-inset);
+      }
+    }
+
+    .nav-links a:active {
+      transform: scale(0.97);
+    }
+
+    .nav-cta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      background-color: var(--amber-led);
+      padding: 8px 16px;
+      border-radius: var(--radius-ctrl);
+      text-decoration: none;
+      transition: transform 120ms var(--ease-out-strong), background-color 150ms var(--ease-out-strong);
+      white-space: nowrap;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-cta:hover {
+        background-color: var(--amber-core);
+      }
+    }
+
+    .nav-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Wrapper */
+    .page-shell {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Authentic Evolver Jewel Lamp */
+    .jewel-led {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--amber-core) 0%, var(--amber-led) 55%, var(--amber-deep) 100%);
+      box-shadow: 0 0 0 2px var(--led-bezel), 0 0 12px var(--amber-led);
+      flex-shrink: 0;
+    }
+
+    .jewel-led.cobalt {
+      background: radial-gradient(circle at 35% 35%, var(--cobalt-core) 0%, var(--cobalt-led) 55%, var(--cobalt-deep) 100%);
+      box-shadow: 0 0 0 2px var(--led-bezel), 0 0 12px var(--cobalt-led);
+    }
+
+    .jewel-led.emerald {
+      background: radial-gradient(circle at 35% 35%, var(--emerald-core) 0%, var(--emerald-led) 55%, var(--emerald-deep) 100%);
+      box-shadow: 0 0 0 2px var(--led-bezel), 0 0 12px var(--emerald-led);
+    }
+
+    /* 19-inch Rack Slotted Screw Hole */
+    .rack-screw {
+      width: 8px;
+      height: 16px;
+      border-radius: 4px;
+      background-color: var(--screw-hole);
+      border: 1px solid var(--screw-rim);
+      box-shadow: inset 0 2px 4px var(--screw-shadow);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .rack-screw::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background-color: var(--screw-head);
+      border: 1px solid var(--text-ink);
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      padding: 40px 0 56px;
+      border-bottom: 1px solid var(--line-subtle);
+      perspective: 1400px;
+    }
+
+    /* Brushed Aluminum Hardware Header Strip */
+    .evolver-faceplate-bar {
+      background: linear-gradient(180deg, var(--alu-light) 0%, var(--alu-base) 52%, var(--alu-dark) 100%);
+      color: var(--alu-text);
+      border: 1px solid var(--alu-bevel);
+      border-radius: var(--radius-rack);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .faceplate-left, .faceplate-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .faceplate-title {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--alu-text);
+      letter-spacing: -0.01em;
+    }
+
+    .faceplate-sub {
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--alu-muted);
+    }
+
+    .faceplate-telemetry {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-rack-bay);
+      padding: 4px 12px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--pill-border);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2rem, 3.3vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .hero-lead {
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      max-width: 56ch;
+    }
+
+    .hero-sublead {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 24px;
+      max-width: 58ch;
+    }
+
+    .hero-sublead strong {
+      color: var(--text-primary);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-ctrl);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 130ms var(--ease-out-strong), background-color 160ms var(--ease-out-strong), border-color 160ms var(--ease-out-strong);
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-amber {
+      background-color: var(--amber-led);
+      color: var(--text-ink);
+      border-color: var(--amber-core);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-amber:hover {
+        background-color: var(--amber-core);
+        transform: translateY(-2px);
+      }
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border-color: var(--line-machined);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-outline:hover {
+        border-color: var(--amber-led);
+        background-color: var(--bg-rack-inset);
+        transform: translateY(-2px);
+      }
+    }
+
+    .hero-spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-spec-strip span strong {
+      color: var(--text-primary);
+    }
+
+    /* Interactive Hardware Rack Preview switcher in Hero */
+    .hero-rack-stage {
+      background-color: var(--bg-rack-bay);
+      color: var(--text-primary);
+      border: 1px solid var(--line-machined);
+      border-radius: var(--radius-rack);
+      padding: 16px;
+    }
+
+    .stage-selector {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+      background-color: var(--bg-oled);
+      color: var(--text-primary);
+      padding: 4px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .stage-tab {
+      appearance: none;
+      background-color: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: var(--radius-ctrl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out-strong), color 150ms var(--ease-out-strong), transform 120ms var(--ease-out-strong), border-color 150ms var(--ease-out-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stage-tab:hover {
+        color: var(--text-primary);
+        background-color: var(--tab-hover-bg);
+      }
+    }
+
+    .stage-tab:active {
+      transform: scale(0.97);
+    }
+
+    .stage-tab[aria-selected="true"] {
+      background-color: var(--bg-rack-inset);
+      color: var(--text-primary);
+      border-color: var(--line-amber);
+    }
+
+    .stage-viewport {
+      position: relative;
+      background-color: var(--bg-oled);
+      color: var(--text-primary);
+      border-radius: var(--radius-ctrl);
+      overflow: hidden;
+      border: 1px solid var(--line-subtle);
+      aspect-ratio: 16 / 9.2;
+    }
+
+    .stage-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      height: 100%;
+    }
+
+    .stage-slide[data-active="false"] {
+      display: none;
+    }
+
+    .js-enabled .stage-slide {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-out-expo), transform 280ms var(--ease-out-expo);
+    }
+
+    .js-enabled .stage-slide[data-active="true"] {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    .stage-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-ctrl);
+      display: block;
+    }
+
+    .stage-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 12px;
+      padding: 8px 12px;
+      background-color: var(--bg-oled);
+      color: var(--text-primary);
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--line-subtle);
+      font-size: 0.82rem;
+    }
+
+    .stage-status-text {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .stage-status-text strong {
+      color: var(--amber-led);
+      font-family: var(--font-mono);
+    }
+
+    .stage-jump-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--amber-led);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 150ms var(--ease-out-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stage-jump-link:hover {
+        color: var(--amber-core);
+      }
+    }
+
+    /* LIVE SIGNAL CHAIN & INTERACTIVE CONSOLE */
+    .signal-console-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line-subtle);
+      perspective: 1400px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.18;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 62ch;
+    }
+
+    .signal-chain-rack {
+      background-color: var(--bg-rack-bay);
+      color: var(--text-primary);
+      border: 1px solid var(--line-machined);
+      border-radius: var(--radius-rack);
+      padding: 24px;
+    }
+
+    .chain-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .chain-node {
+      background-color: var(--bg-rack-inset);
+      color: var(--text-primary);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-rack);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      transition: transform 220ms var(--ease-out-expo), border-color 180ms var(--ease-out-strong), background-color 180ms var(--ease-out-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .chain-node:hover {
+        transform: translateY(-4px);
+        border-color: var(--line-amber);
+        background-color: var(--bg-rack-hover);
+      }
+    }
+
+    .chain-node:active {
+      transform: scale(0.98);
+    }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .node-routing-io {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-oled);
+      padding: 4px 8px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .chain-node h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .chain-node p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .node-problem-solved {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--amber-led);
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .chain-node[data-led="cobalt"] .node-problem-solved {
+      color: var(--cobalt-core);
+    }
+
+    .chain-node[data-led="emerald"] .node-problem-solved {
+      color: var(--emerald-core);
+    }
+
+    /* INDIVIDUAL INSTRUMENT WORKBENCHES */
+    .instrument-section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line-subtle);
+      perspective: 1400px;
+    }
+
+    /* 3D Hardware Unit Wrapper for Scroll Scrub & Power-On Tilt */
+    .hardware-unit-3d {
+      transform-origin: center top;
+    }
+
+    /* Authentic Evolver Brushed Aluminum Section Banner */
+    .instrument-faceplate {
+      background: linear-gradient(180deg, var(--alu-light) 0%, var(--alu-base) 54%, var(--alu-dark) 100%);
+      color: var(--alu-text);
+      border: 1px solid var(--alu-bevel);
+      border-radius: var(--radius-rack) var(--radius-rack) 0 0;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .instrument-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .instrument-brand {
+      font-family: var(--font-logo);
+      font-size: 1.45rem;
+      color: var(--alu-text);
+      line-height: 1;
+    }
+
+    .instrument-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--alu-text);
+    }
+
+    .instrument-tagline {
+      font-style: italic;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--alu-muted);
+    }
+
+    .instrument-specs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .spec-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      background-color: var(--bg-rack-bay);
+      color: var(--text-primary);
+      padding: 4px 12px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--pill-border);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .instrument-chassis {
+      background-color: var(--bg-rack-bay);
+      color: var(--text-primary);
+      border: 1px solid var(--line-machined);
+      border-top: none;
+      border-radius: 0 0 var(--radius-rack) var(--radius-rack);
+      padding: 28px;
+    }
+
+    .workbench-top {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    .workbench-top.reverse {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .gui-display-bay {
+      background-color: var(--bg-oled);
+      color: var(--text-primary);
+      border: 1px solid var(--line-machined);
+      border-radius: var(--radius-rack);
+      padding: 8px;
+      overflow: hidden;
+      transition: border-color 180ms var(--ease-out-strong), transform 220ms var(--ease-out-expo);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .gui-display-bay:hover {
+        border-color: var(--line-amber);
+        transform: translateY(-4px);
+      }
+    }
+
+    .gui-display-bay img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-ctrl);
+    }
+
+    .why-it-exists {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .why-it-exists h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .why-it-exists p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .why-it-exists p strong {
+      color: var(--text-primary);
+    }
+
+    /* Interactive Demo / Telemetry OLED Box inside each plugin */
+    .oled-telemetry-box {
+      background-color: var(--bg-oled);
+      color: var(--text-primary);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-rack);
+      padding: 16px;
+      margin-top: 4px;
+    }
+
+    .oled-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--amber-led);
+      flex-wrap: wrap;
+    }
+
+    .oled-header.cobalt {
+      color: var(--cobalt-core);
+    }
+
+    .oled-header.emerald {
+      color: var(--emerald-core);
+    }
+
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .scenario-list li {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .scenario-list li strong {
+      color: var(--text-primary);
+    }
+
+    /* Silkscreen Hairline Divider with Center Title */
+    .silkscreen-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0 20px;
+    }
+
+    .silkscreen-divider::before,
+    .silkscreen-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--line-machined);
+      transform-origin: center;
+      transition: transform 640ms var(--ease-out-expo);
+    }
+
+    .silkscreen-divider span {
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Controls Matrix */
+    .controls-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ctrl-cell {
+      background-color: var(--bg-rack-inset);
+      color: var(--text-primary);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-rack);
+      padding: 16px;
+      transition: transform 220ms var(--ease-out-expo), border-color 160ms var(--ease-out-strong), background-color 160ms var(--ease-out-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ctrl-cell:hover {
+        transform: translateY(-4px);
+        border-color: var(--line-amber);
+        background-color: var(--bg-rack-hover);
+      }
+    }
+
+    .ctrl-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ctrl-head strong {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ctrl-range {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--amber-led);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ctrl-range.cobalt {
+      color: var(--cobalt-core);
+    }
+
+    .ctrl-range.emerald {
+      color: var(--emerald-core);
+    }
+
+    .ctrl-body {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .ctrl-body code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      background-color: var(--bg-oled);
+      padding: 0 4px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--line-subtle);
+    }
+
+    /* INTERACTIVE SIGNAL SIMULATOR */
+    .interactive-oled-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
+      flex-wrap: wrap;
+    }
+
+    .morph-toggle-btn {
+      appearance: none;
+      background-color: var(--bg-rack-inset);
+      border: 1px solid var(--line-amber);
+      color: var(--amber-led);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: var(--radius-ctrl);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 120ms var(--ease-out-strong), background-color 150ms var(--ease-out-strong), color 150ms var(--ease-out-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .morph-toggle-btn:hover {
+        background-color: var(--amber-dim);
+      }
+    }
+
+    .morph-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .morph-toggle-btn[aria-pressed="true"] {
+      background-color: var(--amber-led);
+      color: var(--text-ink);
+    }
+
+    .morph-readout {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* INSTALLER & SQLITE CACHE CLEANER SECTION */
+    .installer-section {
+      padding: 72px 0 32px;
+      perspective: 1400px;
+    }
+
+    .installer-rack {
+      background-color: var(--bg-rack-bay);
+      color: var(--text-primary);
+      border: 1px solid var(--line-amber);
+      border-radius: var(--radius-rack);
+      padding: 36px;
+    }
+
+    .installer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .installer-copy h2 {
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .installer-copy p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .terminal-box {
+      background-color: var(--bg-oled);
+      color: var(--text-secondary);
+      border: 1px solid var(--line-machined);
+      border-radius: var(--radius-rack);
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    .terminal-line {
+      display: flex;
+      gap: 12px;
+    }
+
+    .terminal-prompt {
+      color: var(--amber-led);
+      user-select: none;
+    }
+
+    .terminal-ok {
+      color: var(--emerald-core);
+    }
+
+    .terminal-path {
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    /*
+      CINEMATIC HARDWARE POWER-ON SCROLL CHOREOGRAPHY
+      (Emil Kowalski choreograph + Impeccable animate.md clip-path/3D depth)
+      - Base CSS is 100% visible without JS.
+      - Hero entrance on load: staggered wave (Faceplate -> Title -> Stage 3D tilt).
+      - On scroll, each 19" Hardware Unit tilts up in 3D perspective (rotateX(11deg) -> 0deg, translateY(64px) -> 0, scale(0.94) -> 1).
+      - The GUI Display Bay powers on like an OLED monitor using clip-path shutter + scale.
+      - The 6 Control Cells and 4 Signal Nodes cascade in with high-contrast 3D lift + shrinking organic stagger.
+    */
+    .js-enabled .evolver-faceplate-bar {
+      animation: hero-bar-in 680ms var(--ease-out-expo) both;
+    }
+
+    .js-enabled .hero-copy {
+      animation: hero-copy-in 760ms var(--ease-out-expo) 90ms both;
+    }
+
+    .js-enabled .hero-rack-stage {
+      animation: hero-stage-in 860ms var(--ease-out-expo) 170ms both;
+      transform-origin: center top;
+    }
+
+    @keyframes hero-bar-in {
+      from {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes hero-copy-in {
+      from {
+        opacity: 0;
+        transform: translateY(36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes hero-stage-in {
+      from {
+        opacity: 0;
+        transform: translateY(48px) rotateX(10deg) scale(0.93);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+
+    /* Scroll-triggered Sections: Marked dramatic 3D Hardware Rack Mount + OLED Shutter */
+    .js-enabled [data-reveal="pending"] .hardware-unit-3d,
+    .js-enabled [data-reveal="pending"] .signal-chain-rack,
+    .js-enabled [data-reveal="pending"] .installer-rack {
+      opacity: 0;
+      transform: translateY(68px) rotateX(11deg) scale(0.94);
+    }
+
+    .js-enabled [data-reveal="visible"] .hardware-unit-3d,
+    .js-enabled [data-reveal="visible"] .signal-chain-rack,
+    .js-enabled [data-reveal="visible"] .installer-rack {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
+      transition: opacity 780ms var(--ease-out-expo), transform 780ms var(--ease-out-expo);
+    }
+
+    /* Section Header Lead-in */
+    .js-enabled [data-reveal="pending"] .section-head {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+
+    .js-enabled [data-reveal="visible"] .section-head {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 640ms var(--ease-out-expo), transform 640ms var(--ease-out-expo);
+    }
+
+    /* GUI Display Bay: OLED Shutter Clip-Path + Zoom Settle */
+    .js-enabled [data-reveal="pending"] .gui-display-bay {
+      opacity: 0;
+      clip-path: inset(12% 8% 12% 8% round 8px);
+      transform: translateY(36px) scale(0.92);
+    }
+
+    .js-enabled [data-reveal="visible"] .gui-display-bay {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0% round 8px);
+      transform: translateY(0) scale(1);
+      transition: opacity 760ms var(--ease-out-expo) 90ms, clip-path 760ms var(--ease-out-expo) 90ms, transform 760ms var(--ease-out-expo) 90ms, border-color 180ms var(--ease-out-strong);
+    }
+
+    /* Supporting Explanation & OLED Telemetry Box */
+    .js-enabled [data-reveal="pending"] .why-it-exists {
+      opacity: 0;
+      transform: translateX(32px);
+    }
+
+    .js-enabled [data-reveal="pending"] .workbench-top.reverse .why-it-exists {
+      transform: translateX(-32px);
+    }
+
+    .js-enabled [data-reveal="visible"] .why-it-exists,
+    .js-enabled [data-reveal="visible"] .workbench-top.reverse .why-it-exists {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 720ms var(--ease-out-expo) 180ms, transform 720ms var(--ease-out-expo) 180ms;
+    }
+
+    /* Silkscreen Divider Draw-Out from Center */
+    .js-enabled [data-reveal="pending"] .silkscreen-divider::before,
+    .js-enabled [data-reveal="pending"] .silkscreen-divider::after {
+      transform: scaleX(0);
+    }
+
+    .js-enabled [data-reveal="visible"] .silkscreen-divider::before,
+    .js-enabled [data-reveal="visible"] .silkscreen-divider::after {
+      transform: scaleX(1);
+      transition: transform 820ms var(--ease-out-expo) 220ms;
+    }
+
+    /* Controls Matrix & Signal Chain Nodes: Dramatic 3D Pop-Up Wave */
+    .js-enabled [data-reveal="pending"] .ctrl-cell,
+    .js-enabled [data-reveal="pending"] .chain-node {
+      opacity: 0;
+      transform: translateY(44px) scale(0.92);
+    }
+
+    .js-enabled [data-reveal="visible"] .ctrl-cell,
+    .js-enabled [data-reveal="visible"] .chain-node {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 640ms var(--ease-out-expo), transform 640ms var(--ease-out-expo), border-color 160ms var(--ease-out-strong), background-color 160ms var(--ease-out-strong);
+    }
+
+    /* Non-uniform organic wave stagger (shrinking intervals: +70ms, +55ms, +45ms, +35ms, +25ms) */
+    .js-enabled [data-reveal="visible"] .ctrl-cell:nth-child(1),
+    .js-enabled [data-reveal="visible"] .chain-node:nth-child(1) {
+      transition-delay: 140ms, 140ms, 0ms, 0ms;
+    }
+    .js-enabled [data-reveal="visible"] .ctrl-cell:nth-child(2),
+    .js-enabled [data-reveal="visible"] .chain-node:nth-child(2) {
+      transition-delay: 210ms, 210ms, 0ms, 0ms;
+    }
+    .js-enabled [data-reveal="visible"] .ctrl-cell:nth-child(3),
+    .js-enabled [data-reveal="visible"] .chain-node:nth-child(3) {
+      transition-delay: 265ms, 265ms, 0ms, 0ms;
+    }
+    .js-enabled [data-reveal="visible"] .ctrl-cell:nth-child(4),
+    .js-enabled [data-reveal="visible"] .chain-node:nth-child(4) {
+      transition-delay: 310ms, 310ms, 0ms, 0ms;
+    }
+    .js-enabled [data-reveal="visible"] .ctrl-cell:nth-child(5),
+    .js-enabled [data-reveal="visible"] .chain-node:nth-child(5) {
+      transition-delay: 345ms, 345ms, 0ms, 0ms;
+    }
+    .js-enabled [data-reveal="visible"] .ctrl-cell:nth-child(6) {
+      transition-delay: 370ms, 370ms, 0ms, 0ms;
+    }
+
+    /* Terminal Lines Sequential Boot Reveal */
+    .js-enabled [data-reveal="pending"] .terminal-line {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .js-enabled [data-reveal="visible"] .terminal-line {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 520ms var(--ease-out-expo), transform 520ms var(--ease-out-expo);
+    }
+
+    .js-enabled [data-reveal="visible"] .terminal-line:nth-child(1) { transition-delay: 160ms; }
+    .js-enabled [data-reveal="visible"] .terminal-line:nth-child(2) { transition-delay: 250ms; }
+    .js-enabled [data-reveal="visible"] .terminal-line:nth-child(3) { transition-delay: 320ms; }
+    .js-enabled [data-reveal="visible"] .terminal-line:nth-child(4) { transition-delay: 375ms; }
+
+    /* Footer */
+    .studio-footer {
+      border-top: 1px solid var(--line-subtle);
+      padding: 40px 24px;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .studio-footer a {
+      color: var(--amber-led);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .studio-footer a:hover {
+        color: var(--amber-core);
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .workbench-top,
+      .workbench-top.reverse,
+      .installer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .chain-flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .controls-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .rack-nav {
+        padding: 12px 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .stage-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .chain-flow-grid,
+      .controls-matrix {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .instrument-chassis,
+      .installer-rack {
+        padding: 20px;
+      }
+
+      .evolver-faceplate-bar {
+        padding: 8px 12px;
+      }
+
+      .faceplate-sub {
+        display: none;
+      }
+    }
+
+    /* Reduced Motion Fallback (Collapses all delays and movement) */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+      .js-enabled [data-reveal="pending"] .hardware-unit-3d,
+      .js-enabled [data-reveal="pending"] .signal-chain-rack,
+      .js-enabled [data-reveal="pending"] .installer-rack,
+      .js-enabled [data-reveal="pending"] .section-head,
+      .js-enabled [data-reveal="pending"] .gui-display-bay,
+      .js-enabled [data-reveal="pending"] .why-it-exists,
+      .js-enabled [data-reveal="pending"] .ctrl-cell,
+      .js-enabled [data-reveal="pending"] .chain-node,
+      .js-enabled [data-reveal="pending"] .terminal-line {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+      .js-enabled [data-reveal="pending"] .silkscreen-divider::before,
+      .js-enabled [data-reveal="pending"] .silkscreen-divider::after {
+        transform: scaleX(1) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Spine -->
+  <div class="scroll-spine" aria-hidden="true"></div>
+
+  <!-- Sticky Studio Rack Header -->
+  <div class="rack-nav-wrap">
+    <header class="rack-nav">
+      <a href="#top" class="brand-link">
+        <span class="jewel-led" aria-hidden="true"></span>
+        <span class="brand-wordmark">Orage</span>
+        <span class="brand-model" id="bundle-version-pill">Bundle v2.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Strumenti del bundle">
+        <a href="#catena" data-section="catena">Catena Live</a>
+        <a href="#vox2d" data-section="vox2d">Orage VOX</a>
+        <a href="#pulseforge" data-section="pulseforge">PulseForge</a>
+        <a href="#drumforge" data-section="drumforge">DrumForge</a>
+        <a href="#levelguard" data-section="levelguard">LevelGuard</a>
+        <a href="#littlecosm" data-section="littlecosm">Little Cosm</a>
+        <a href="#installer" data-section="installer">Setup .EXE</a>
+      </nav>
+
+      <a href="download/OrageAudio-Bundle-Installer.exe" class="nav-cta">Installer .EXE</a>
+    </header>
+  </div>
+
+  <main id="top" class="page-shell">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <!-- Authentic Evolver Brushed Aluminum Rack Strip -->
+      <div class="evolver-faceplate-bar">
+        <div class="faceplate-left">
+          <span class="rack-screw" aria-hidden="true"></span>
+          <span class="jewel-led" aria-hidden="true"></span>
+          <span class="faceplate-title">Orage Evolver Series: Studio Rack Bundle</span>
+          <span class="faceplate-sub">Anodized Aluminum &amp; Zero-Latency Live DSP</span>
+        </div>
+        <div class="faceplate-right">
+          <span class="faceplate-telemetry">VST3 &amp; Standalone / Win 64-bit / 0.0 ms Live</span>
+          <span class="rack-screw" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Suona synth, beat e voce dal vivo.</h1>
+          <p class="hero-lead">
+            Cinque macchine VST3 e Standalone a latenza zero per Ableton Live.
+          </p>
+          <p class="hero-sublead">
+            Progettate per chi suona <strong>sintetizzatori hardware, batterie organiche, synth virtuali</strong> e registra voce in studio o dal vivo: sequenze polifoniche e drum groove da 8 battute che non perdono mai il pocket, una suite vocale modulare a 9 moduli (Auto-Tune trasparente, VocAlign salvato nel progetto, Delay BPM e Riverberi), tetto sul volume percepito e quattro stadi di saturazione e nastro.
+          </p>
+
+          <div class="action-row">
+            <a href="download/OrageAudio-Bundle-Installer.exe" class="btn btn-amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Installa Bundle (.EXE)
+            </a>
+            <a href="download/OrageAudio-Bundle-Windows.zip" class="btn btn-outline">
+              Archivio (.ZIP)
+            </a>
+          </div>
+
+          <div class="hero-spec-strip">
+            <span><strong>Cartella:</strong> Plug-Ins / Orage Audio</span>
+            <span><strong>Database:</strong> Pulizia cache SQLite Ableton</span>
+            <span><strong>CPU:</strong> &lt; 2% per istanza</span>
+          </div>
+        </div>
+
+        <!-- Interactive Hardware Stage Switcher -->
+        <div class="hero-rack-stage" aria-label="Selettore interfaccia plugin">
+          <div class="stage-selector" role="tablist">
+            <button type="button" class="stage-tab" role="tab" aria-selected="true" data-target="slide-vox2d" data-label="Orage VOX (Vox2D): Suite Vocale Modulare a 9 Moduli, Auto-Tune Trasparente, VocAlign, Delay &amp; Reverb" data-link="#vox2d">
+              <span class="jewel-led" aria-hidden="true"></span>
+              Orage VOX
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-pulseforge" data-label="Orage PulseForge: 3 Sequencer MIDI sincronizzati (Bass, Arp, Chords)" data-link="#pulseforge">
+              <span class="jewel-led" aria-hidden="true"></span>
+              PulseForge
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-drumforge" data-label="Orage DrumForge: Generatore di batterie organiche a 4 corsie su 8 battute e 8 stili producer" data-link="#drumforge">
+              <span class="jewel-led" aria-hidden="true"></span>
+              DrumForge
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-levelguard" data-label="Orage LevelGuard: Tetto LUFS unidirezionale e Filter Tamer per qualsiasi synth" data-link="#levelguard">
+              <span class="jewel-led cobalt" aria-hidden="true"></span>
+              LevelGuard
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-littlecosm" data-label="PLF Little Cosm: Console analogica a 4 moduli riordinabili e 20 circuiti" data-link="#littlecosm">
+              <span class="jewel-led emerald" aria-hidden="true"></span>
+              Little Cosm
+            </button>
+          </div>
+
+          <div class="stage-viewport">
+            <div class="stage-slide" id="slide-vox2d" data-active="true" role="tabpanel">
+              <img src="vox2d_preview.png" alt="Interfaccia Orage VOX Suite Vocale Modulare">
+            </div>
+            <div class="stage-slide" id="slide-pulseforge" data-active="false" role="tabpanel">
+              <img src="pulseforge_preview.png" alt="Interfaccia Orage PulseForge 3-Track Sequencer">
+            </div>
+            <div class="stage-slide" id="slide-drumforge" data-active="false" role="tabpanel">
+              <img src="drumforge_preview.png" alt="Interfaccia Orage DrumForge 4-Lane Artist Drum Generator">
+            </div>
+            <div class="stage-slide" id="slide-levelguard" data-active="false" role="tabpanel">
+              <img src="levelguard_preview.png" alt="Interfaccia Orage LevelGuard Perceived Loudness Ceiling">
+            </div>
+            <div class="stage-slide" id="slide-littlecosm" data-active="false" role="tabpanel">
+              <img src="little_cosm_preview.png" alt="Interfaccia PLF Little Cosm 4-Module Analog Console">
+            </div>
+          </div>
+
+          <div class="stage-footer-bar">
+            <span class="stage-status-text" id="stage-readout">
+              <strong>Modulo:</strong> Orage VOX (Vox2D): Suite Vocale Modulare a 9 Moduli, Auto-Tune Trasparente, VocAlign, Delay &amp; Reverb
+            </span>
+            <a href="#vox2d" class="stage-jump-link" id="stage-jump">Vai ai controlli</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNAL CHAIN SECTION -->
+    <section id="catena" class="signal-console-section" data-reveal>
+      <div class="section-head">
+        <div>
+          <h2>Come lavorano insieme durante una jam o una produzione</h2>
+        </div>
+        <p>
+          Ogni plugin risolve un ostacolo preciso di chi suona sintetizzatori e voce dal vivo: dalla generazione armonica iniziale fino al controllo dei picchi di risonanza sul master.
+        </p>
+      </div>
+
+      <div class="signal-chain-rack">
+        <div class="chain-flow-grid">
+          <a href="#pulseforge" class="chain-node" data-led="amber">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span class="node-routing-io">MIDI Out / USB &amp; DAW</span>
+              </div>
+              <h3 style="margin-top: 12px;">PulseForge</h3>
+              <p>
+                Invia in parallelo linee di basso monofoniche, arpeggi poliritmici e accordi a qualsiasi <strong>synth hardware esterno</strong> o <strong>strumento VST</strong>, mantenendoli bloccati nella stessa scala.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Evita di programmare clip MIDI a mano
+            </div>
+          </a>
+
+          <a href="#drumforge" class="chain-node" data-led="amber">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span class="node-routing-io">MIDI Drum / 4 Corsie</span>
+              </div>
+              <h3 style="margin-top: 12px;">DrumForge</h3>
+              <p>
+                Genera batterie vive su <strong>8 battute evolutive</strong> (Kick/Sub, Snare/Rim, Hats, Perc/Foley) con 8 stili producer, micro-timing pocket e mapping diretto per Ableton Drum Rack.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Addio loop di batteria statici da 1 bar
+            </div>
+          </a>
+
+          <a href="#vox2d" class="chain-node" data-led="amber">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span class="node-routing-io">Vocal FX / Sidechain Align</span>
+              </div>
+              <h3 style="margin-top: 12px;">Orage VOX</h3>
+              <p>
+                Suite vocale modulare tuttofare a 9 moduli ON/OFF: Auto-Tune trasparente (Key + Maggiore/Minore + Dolcezza Note), VocAlign Sidechain salvato nel progetto, Formante, Filtro, Saturazione, Armonie, Stereo, Delay BPM-Sync e Riverberi Room/Plate/Chamber/Hall.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              9 moduli ON/OFF + VocAlign + Reverb/Delay
+            </div>
+          </a>
+
+          <a href="#littlecosm" class="chain-node" data-led="emerald">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led emerald" aria-hidden="true"></span>
+                <span class="node-routing-io">Audio FX / 4 Stadi</span>
+              </div>
+              <h3 style="margin-top: 12px;">PLF Little Cosm</h3>
+              <p>
+                Colora qualsiasi synth o voce combinando saturazione a valvole, wow &amp; flutter a nastro, delay granulare e riverbero cavernoso, con ordine dei moduli invertibile al volo.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Congela accordi in droni con Capture
+            </div>
+          </a>
+
+          <a href="#levelguard" class="chain-node" data-led="cobalt">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led cobalt" aria-hidden="true"></span>
+                <span class="node-routing-io">Synth Bus / LUFS Lock</span>
+              </div>
+              <h3 style="margin-top: 12px;">LevelGuard</h3>
+              <p>
+                Posto su qualsiasi traccia synth o sul bus, doma l’esplosione tra 1 e 5 kHz quando apri il cutoff e la risonanza o cambi preset, lasciando intatta la dinamica quando suoni piano.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Addio fader da abbassare in fretta
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUMENT 1: ORAGE VOX (MODULAR VOCAL SUITE) -->
+    <section id="vox2d" class="instrument-section" data-reveal>
+      <div class="hardware-unit-3d">
+        <div class="instrument-faceplate">
+          <div class="instrument-id">
+            <span class="rack-screw" aria-hidden="true"></span>
+            <span class="jewel-led" aria-hidden="true"></span>
+            <span class="instrument-brand">Orage</span>
+            <h2 class="instrument-name">VOX (Vox2D) v1.4</h2>
+            <span class="instrument-tagline">Modular Vocal Suite: Auto-Tune, Sidechain Align &amp; Creative FX</span>
+          </div>
+          <div class="instrument-specs">
+            <span class="spec-pill">9 Moduli ON/OFF</span>
+            <span class="spec-pill">VocAlign + Salvataggio</span>
+            <span class="spec-pill">Room / Plate / Hall</span>
+            <span class="rack-screw" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="instrument-chassis">
+          <div class="workbench-top">
+            <div class="gui-display-bay">
+              <img src="vox2d_preview.png" alt="Pannello Orage VOX Suite Vocale Modulare con 7 moduli ON/OFF, Auto-Tune e Sidechain Align">
+            </div>
+
+            <div class="why-it-exists">
+              <h3>Un processore vocale modulare tuttofare: 9 moduli indipendenti, Auto-Tune trasparente, VocAlign salvato nel progetto, Delay e Riverberi da studio.</h3>
+              <p>
+                <strong>Orage VOX</strong> racchiude tutto ciò che serve per trattare qualsiasi voce principale, doppia voce o coro senza catene infinite di plugin. Ogni blocco ha il proprio interruttore <strong>ON / OFF</strong> con crossfade anti-click e <strong>0.0 ms di latenza</strong>. L’Auto-Tune a pieno corpo mantiene intatta la presenza e il calore della voce con controllo dedicato <strong>Dolcezza Note</strong> (impercettibile con Robot spento, aggressivo 0 ms con Robot acceso).
+              </p>
+              <p>
+                Integra inoltre un vero motore <strong>VocAlign (Cattura + DTW + WSOLA)</strong> che salva automaticamente l’audio catturato (compresso 16-bit GZIP) dentro il progetto di Ableton Live, più un <strong>Delay vocale BPM-Sync</strong> e un <strong>Riverbero 8-FDN</strong> (<em>Studio Room, Vintage Plate EMT 140, Warm Chamber, Concert Hall</em>) con EQ Abbey Road e auto-ducking.
+              </p>
+
+              <div class="oled-telemetry-box">
+                <div class="oled-header">
+                  <span>Simulatore Macro: Apri Ritornello (Strofa / Chorus)</span>
+                  <span id="morph-state-badge">Stato: Strofa Compatta</span>
+                </div>
+                <ul class="scenario-list" id="morph-details">
+                  <li><strong>Allinea &amp; Intonazione:</strong> Auto-Tune in tonalità (Key + Maggiore/Minore) con Umanizza al 38% e Sidechain Align attivo sulle doppie voci.</li>
+                  <li><strong>Immagine &amp; Carattere:</strong> Voce focalizzata al centro con calore valvolare controllato e filtro pronto ad aprirsi.</li>
+                </ul>
+                <div class="interactive-oled-bar">
+                  <button type="button" class="morph-toggle-btn" id="btn-2d-morph" aria-pressed="false">
+                    <span class="jewel-led" aria-hidden="true"></span>
+                    Apri Ritornello (Macro)
+                  </button>
+                  <span class="morph-readout" id="morph-readout-val">Filtro: 38% | Coro: 10% | Stereo: 32%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="silkscreen-divider">
+            <span>I 9 Moduli Indipendenti ON/OFF: Allinea, Intonazione, Formante, Filtro, Saturazione, Armonie, Stereo, Delay &amp; Riverbero</span>
+          </div>
+
+          <div class="controls-matrix">
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>01. Allinea (VocAlign + Salvataggio)</strong>
+                <span class="ctrl-range">DTW + WSOLA 0.0 ms</span>
+              </div>
+              <p class="ctrl-body">
+                Premi <code>CATTURA</code> e fai Play/Stop su Ableton con la voce guida sul <strong>Sidechain</strong>: allinea sillabe e micro-fase fino a <code>±260 ms</code> senza artefatti e <strong>salva automaticamente la cattura nel progetto Ableton (.als)</strong> per ricaricarla alla riapertura.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>02. Intonazione, Dolcezza Note &amp; Robot</strong>
+                <span class="ctrl-range">Trasparente / 0 ms</span>
+              </div>
+              <p class="ctrl-body">
+                Scegli <code>KEY</code> e clicca <code>MAGGIORE</code> o <code>MINORE</code>. Con <code>ROBOT</code> spento lavora a pieno corpo (zero calo volume e consonanti intatte) e <code>DOLCEZZA NOTE</code> rende il cambio note quasi impercettibile; accendi <code>ROBOT</code> per l’Hard-Tune aggressivo.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>03–05. Formante, Filtro &amp; Saturazione</strong>
+                <span class="ctrl-range">Carattere &amp; Colore</span>
+              </div>
+              <p class="ctrl-body">
+                <code>FORMANTE</code> sposta la gola (Profondo/Chiaro), <code>FILTRO</code> crea timbri telefono/radio/megafono (trascinabile sul grafico) e <code>SATURAZIONE</code> aggiunge calore valvolare e nastro con Auto-Gain.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>06–07. Armonie &amp; Stereo Doubler</strong>
+                <span class="ctrl-range">Coro &amp; Ampiezza</span>
+              </div>
+              <p class="ctrl-body">
+                <code>ARMONIE</code> genera fino a 3 voci in scala (Duetto +3a, Coro 3a+5a, Ottava Bassa, Ottave, Quinte); <code>STEREO</code> aggiunge un Micro-Pitch Doubler pulito che lascia il centro solido.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>08. Delay Vocale (Sync BPM)</strong>
+                <span class="ctrl-range">4 Stili + Auto-Ducking</span>
+              </div>
+              <p class="ctrl-body">
+                Sincronizzato al BPM di Ableton con filtro nastro analogico e auto-ducking mentre canti: <code>Tape Slap</code> (95/118 ms), <code>1/8 Sync</code>, <code>1/4 Ballad</code> (cantautorato) e <code>Ping-Pong</code> per ritornelli larghi.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>09. Riverbero Vocale (Room → Hall)</strong>
+                <span class="ctrl-range">8-FDN + Abbey Road EQ</span>
+              </div>
+              <p class="ctrl-body">
+                Motore 8-FDN modulato con Pre-Delay, filtro Abbey Road e ducking delicato: <code>Studio Room</code> (intima acustica), <code>Vintage Plate</code> (EMT 140), <code>Warm Chamber</code> (Abbey Road) e <code>Concert Hall</code> (Lexicon 480L).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUMENT 2: ORAGE PULSEFORGE -->
+    <section id="pulseforge" class="instrument-section" data-reveal>
+      <div class="hardware-unit-3d">
+        <div class="instrument-faceplate">
+          <div class="instrument-id">
+            <span class="rack-screw" aria-hidden="true"></span>
+            <span class="jewel-led" aria-hidden="true"></span>
+            <span class="instrument-brand">Orage</span>
+            <h2 class="instrument-name">PulseForge v1.0</h2>
+            <span class="instrument-tagline">3-Track Generative MIDI Sequencer &amp; Hardware Synth Driver</span>
+          </div>
+          <div class="instrument-specs">
+            <span class="spec-pill">Bass / Arp / Chords</span>
+            <span class="spec-pill">Direct USB &amp; DIN MIDI</span>
+            <span class="spec-pill">Drag &amp; Drop MIDI</span>
+            <span class="rack-screw" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="instrument-chassis">
+          <div class="workbench-top reverse">
+            <div class="why-it-exists">
+              <h3>Tre sequencer che dialogano nella stessa scala per pilotare qualsiasi synth hardware o VST.</h3>
+              <p>
+                Quando improvvisi con sintetizzatori esterni o plugin, cambiare tonalità o creare una variazione coerente tra basso, arpeggio e accordi richiede di fermare la musica o disegnare note nel piano roll. <strong>PulseForge</strong> racchiude tre corsie generative indipendenti (<strong>Seq 1: Bass</strong>, <strong>Seq 2: Arp</strong>, <strong>Seq 3: Chords</strong>) vincolate a un motore armonico centrale.
+              </p>
+              <p>
+                Premi <strong>Trio Harmonize</strong> e le tre macchine costruiscono all’istante un groove complementare: il basso lascia spazio agli accenti dell’arpeggio e gli accordi seguono il giro armonico scelto, inviando il MIDI direttamente alle porte USB/DIN dei tuoi synth fisici o alle tracce di Ableton.
+              </p>
+
+              <div class="oled-telemetry-box">
+                <div class="oled-header">
+                  <span>Routing Flessibile per Qualsiasi Setup</span>
+                  <span>Sync: Ableton Host</span>
+                </div>
+                <ul class="scenario-list">
+                  <li><strong>Corsia 1 (Mono Bass / Acid 303):</strong> Ideale per pilotare synth monofonici analogici o bassline VST su Canale 1 con Slide, Accent e Sub-Octave.</li>
+                  <li><strong>Corsie 2 &amp; 3 (Arp + Chord Stabs):</strong> Pilotano in parallelo qualsiasi polisinth hardware o virtuale su Canali 2 e 3, con synth polifonico di anteprima integrato.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="gui-display-bay">
+              <img src="pulseforge_preview.png" alt="Pannello Orage PulseForge con 3 corsie sequencer Bass, Arp e Chords">
+            </div>
+          </div>
+
+          <div class="silkscreen-divider">
+            <span>Architettura Sequencer: Armonia Globale, 6 Manopole Evolver &amp; Matrice 16 Step</span>
+          </div>
+
+          <div class="controls-matrix">
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Scale, Root &amp; Progression (ON/OFF)</strong>
+                <span class="ctrl-range">Armonia Compositore</span>
+              </div>
+              <p class="ctrl-body">
+                Imposta scala e <code>Root</code> e attiva o disattiva con un click <code>PROGRESSION</code>: 8 progressioni armoniche a 8 battute fedeli al profilo artista/genere attivo (con voice-leading fluido e zero scontri), selezionabili live dal pulsante <code>P1..P8</code>.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>12 Profili Artista &amp; Role</strong>
+                <span class="ctrl-range">Algoritmi Dedicati</span>
+              </div>
+              <p class="ctrl-body">
+                Ogni corsia modella fraseggio e armonia sul profilo scelto (<code>Classic House</code>, <code>Acid 303</code>, <code>Italo/EDM</code>, <code>Fisher</code>, <code>Kalkbrenner</code>, <code>Disclosure</code>, <code>Fred again..</code>, <code>Bonobo</code>, <code>Kiasmos</code>, <code>Bodzin</code>, <code>Burial</code>, <code>Laoum</code>) e sul ruolo desiderato.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Generate &amp; Save / Recall (Snapshot)</strong>
+                <span class="ctrl-range">Performance Live</span>
+              </div>
+              <p class="ctrl-body">
+                <code>GENERATE</code> crea nuovi pattern coerenti col profilo; tieni premuto <code>SAVE</code> per 1 secondo (o tasto destro) per memorizzare uno snapshot della sequenza (badge <code>[S]</code> anche sugli OLED hardware) e richiamalo istantaneamente con un click breve.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>6 Manopole Evolver &amp; MIDI Isolato</strong>
+                <span class="ctrl-range">Canali 1–16 Separati</span>
+              </div>
+              <p class="ctrl-body">
+                Scolpisci al volo <code>Complexity</code>, <code>Swing</code>, <code>Base Oct</code>, <code>Arp Oct</code>, <code>Ratio</code> e <code>MIDI Ch</code> (1–16) con uscita dedicata per porta USB/DIN senza fusioni di segnale tra i tuoi synth hardware.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Matrice Step &amp; Exp +</strong>
+                <span class="ctrl-range">Slide, Ratchet, Accent</span>
+              </div>
+              <p class="ctrl-body">
+                Clicca sui 16 pad per accendere o spegnere gli step, trascina verticalmente per cambiare nota nella scala ed espandi <code>Exp +</code> per programmare legati, ribattuti (Ratchet) e glide in stile TB-303.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Preview Synth &amp; Drag MIDI</strong>
+                <span class="ctrl-range">Export Istantaneo</span>
+              </div>
+              <p class="ctrl-body">
+                Attiva <code>Preview Synth</code> per ascoltare subito le 3 tracce anche senza synth collegati, e trascina il pulsante <code>Drag MIDI</code> direttamente dentro una clip di Ableton Live per esportare le note generate.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUMENT 3: ORAGE DRUMFORGE -->
+    <section id="drumforge" class="instrument-section" data-reveal>
+      <div class="hardware-unit-3d">
+        <div class="instrument-faceplate">
+          <div class="instrument-id">
+            <span class="rack-screw" aria-hidden="true"></span>
+            <span class="jewel-led" aria-hidden="true"></span>
+            <span class="instrument-brand">Orage</span>
+            <h2 class="instrument-name">DrumForge v1.0</h2>
+            <span class="instrument-tagline">4-Lane Organic Artist Drum Generator &amp; 8-Bar Groove Engine</span>
+          </div>
+          <div class="instrument-specs">
+            <span class="spec-pill">4 Corsie Indipendenti</span>
+            <span class="spec-pill">8 Stili Producer</span>
+            <span class="spec-pill">Ableton 16-Pad Map</span>
+            <span class="rack-screw" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="instrument-chassis">
+          <div class="workbench-top">
+            <div class="gui-display-bay">
+              <img src="drumforge_preview.png" alt="Pannello Orage DrumForge con 4 corsie ritmiche Kick, Snare, Hats e Perc/Foley">
+            </div>
+
+            <div class="why-it-exists">
+              <h3>Batterie che respirano su 8 battute: micro-timing, ghost notes, flam e fill automatici pronti per Ableton Drum Rack.</h3>
+              <p>
+                I loop di batteria da una battuta diventano presto meccanici. <strong>DrumForge</strong> genera interi groove organici su <strong>frasi da 8 battute (128 step)</strong> divisi in quattro corsie indipendenti: <strong>Kick/Sub</strong>, <strong>Snare/Rim</strong>, <strong>Hats/Cymbal</strong> e <strong>Perc/Foley</strong>.
+              </p>
+              <p>
+                Scegli uno degli <strong>8 stili artistici</strong> (<em>Masego, FKJ, Bonobo, Kiasmos, Fisher, Burial, Classic 909, UK Garage</em>), ascolta subito il beat con il synth preview integrato e trascina il pulsante <strong>Drag MIDI Kit</strong> dentro una traccia Drum Rack di Ableton Live per avere tutte le 16 note già mappate.
+              </p>
+
+              <div class="oled-telemetry-box">
+                <div class="oled-header">
+                  <span>Evoluzione Ritmica &amp; Routing DAW</span>
+                  <span>8-Bar Evolve Engine</span>
+                </div>
+                <ul class="scenario-list">
+                  <li><strong>8-Bar Evolve &amp; Artist Fill:</strong> Varia automaticamente ghost notes, aperture di hi-hat e rullate finali a fine frase per mantenere vivo il groove.</li>
+                  <li><strong>Mapping Flessibile:</strong> Switch immediato tra <em>Ableton Drum Rack (16-Pad)</em>, <em>General MIDI</em> e <em>Focused 4-Pad</em> per qualsiasi drum machine hardware o plugin.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="silkscreen-divider">
+            <span>Motore Ritmico: 4 Corsie, 8 Profili Artista, Pocket Micro-Timing &amp; Export MIDI</span>
+          </div>
+
+          <div class="controls-matrix">
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>4 Corsie Ritmiche</strong>
+                <span class="ctrl-range">Kick / Snare / Hats / Perc</span>
+              </div>
+              <p class="ctrl-body">
+                Ogni corsia ha il proprio controllo di <code>Density</code>, <code>Swing</code>, generazione indipendente, mute/solo e matrice step modificabile con il mouse per personalizzare ogni colpo.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>8 Stili Producer</strong>
+                <span class="ctrl-range">Groove Autentici</span>
+              </div>
+              <p class="ctrl-body">
+                Passa istantaneamente tra <code>Masego</code>, <code>FKJ</code>, <code>Bonobo</code>, <code>Kiasmos</code>, <code>Fisher</code>, <code>Burial</code>, <code>Classic 909</code> e <code>UK Garage</code> con fraseggi e accenti fedeli al genere.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>8-Bar Evolve &amp; Artist Fill</strong>
+                <span class="ctrl-range">128 Step Evolutivi</span>
+              </div>
+              <p class="ctrl-body">
+                Attiva <code>8-BAR EVOLVE</code> per generare variazioni coerenti tra le battute 1–8 e premi <code>ARTIST FILL</code> per lanciare un fill musicale prima del drop o del ritornello.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Micro-Timing, Flam &amp; Ratchet</strong>
+                <span class="ctrl-range">Human Pocket</span>
+              </div>
+              <p class="ctrl-body">
+                Spostamenti di micro-timing in stile J Dilla / UK Garage, ghost notes a bassa velocity, <code>Flam</code> sul rullante e <code>Ratchet</code> sugli hi-hat per un groove davvero suonato.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Ableton Drum Rack 16-Pad</strong>
+                <span class="ctrl-range">Zero Rimappatura</span>
+              </div>
+              <p class="ctrl-body">
+                Seleziona <code>Ableton 16-Pad</code>, <code>General MIDI</code> o <code>4-Pad</code> dal selettore in alto: le note MIDI in uscita pilotano subito qualsiasi Drum Rack o drum machine esterna.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Preview Kit &amp; Drag MIDI</strong>
+                <span class="ctrl-range">Export 1-Click</span>
+              </div>
+              <p class="ctrl-body">
+                Usa <code>PREVIEW KIT</code> per sentire il groove anche in modalità Standalone senza DAW, poi trascina <code>DRAG MIDI KIT</code> direttamente su una clip di Ableton Live.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUMENT 4: ORAGE LEVELGUARD -->
+    <section id="levelguard" class="instrument-section" data-reveal>
+      <div class="hardware-unit-3d">
+        <div class="instrument-faceplate">
+          <div class="instrument-id">
+            <span class="rack-screw" aria-hidden="true"></span>
+            <span class="jewel-led cobalt" aria-hidden="true"></span>
+            <span class="instrument-brand">Orage</span>
+            <h2 class="instrument-name">LevelGuard v1.0</h2>
+            <span class="instrument-tagline">Perceived Loudness Ceiling &amp; Resonant Filter Tamer</span>
+          </div>
+          <div class="instrument-specs">
+            <span class="spec-pill">Fletcher-Munson LUFS</span>
+            <span class="spec-pill">Poly, Mono &amp; Bus Profiles</span>
+            <span class="spec-pill">1-Click Auto-Lock</span>
+            <span class="rack-screw" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="instrument-chassis">
+          <div class="workbench-top">
+            <div class="gui-display-bay">
+              <img src="levelguard_preview.png" alt="Pannello Orage LevelGuard con grafico OLED della soglia percepita e blocco dB">
+            </div>
+
+            <div class="why-it-exists">
+              <h3>Spalanca il cutoff e la risonanza di qualsiasi synth: il volume percepito non esplode mai.</h3>
+              <p>
+                Un normale limiter guarda solo i picchi elettrici in dBFS. Quando apri un filtro risonante (Ladder 24 dB, State-Variable o Steiner-Parker) su qualsiasi sintetizzatore analogico o virtuale, l’energia si concentra tra <strong>1 kHz e 5 kHz</strong>, la zona in cui l’orecchio umano è fino a 15 dB più sensibile: anche se il meter della DAW sale di poco, nelle casse il synth copre tutto il resto del mix.
+              </p>
+              <p>
+                <strong>LevelGuard</strong> pesa il segnale secondo le curve psicoacustiche dell’orecchio e applica un <strong>tetto puramente unidirezionale</strong>: sotto la soglia il guadagno è esattamente <code>0.0 dB</code> (puoi suonare pianissimo o chiudere il filtro a zero senza che alcun compressore tiri su il fruscio), ma appena superi il tetto inchioda l’esplosione.
+              </p>
+
+              <div class="oled-telemetry-box">
+                <div class="oled-header cobalt">
+                  <span>Come Usarlo in 3 Secondi su Qualsiasi Synth</span>
+                  <span>Sotto Soglia: 0.0 dB</span>
+                </div>
+                <ul class="scenario-list">
+                  <li><strong>1. Suona il synth al volume giusto nel mix:</strong> LevelGuard tiene in memoria una finestra continua degli ultimi 2,5 secondi di audio.</li>
+                  <li><strong>2. Premi “Fissa Volume Ora (Lock)”:</strong> Anche se hai già tolto le mani dalla tastiera per prendere il mouse, il plugin legge il livello appena suonato e posiziona il tetto massimo esattamente lì.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="silkscreen-divider">
+            <span>Controlli Soglia Percepita &amp; Domatore di Risonanza</span>
+          </div>
+
+          <div class="controls-matrix">
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Synth Profile</strong>
+                <span class="ctrl-range cobalt">4 Tarature</span>
+              </div>
+              <p class="ctrl-body">
+                Adatta la curva di pesatura psicoacustica e i tempi di risposta al tipo di strumento: <code>Poly Synth (Chords &amp; Filter)</code>, <code>Mono Analog (Ladder 24dB)</code>, <code>Preset Guard (Fast Jam)</code> per chi cambia patch dal vivo, o <code>Synth Bus</code>.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Fissa Volume Ora (Lock)</strong>
+                <span class="ctrl-range cobalt">Buffer 2.5 Secondi</span>
+              </div>
+              <p class="ctrl-body">
+                Cattura la loudness percepita della frase musicale appena eseguita e allinea automaticamente <code>Soglia Max</code>. Elimina qualsiasi calcolo manuale di decibel mentre stai componendo.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Soglia Max (Ceiling)</strong>
+                <span class="ctrl-range cobalt">-36.0 .. 0.0 dB</span>
+              </div>
+              <p class="ctrl-body">
+                Il limite invalicabile di volume percepito. Puoi regolarlo con la manopola dedicata oppure trascinando verticalmente col mouse la linea ambra direttamente sull’oscilloscopio OLED.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Filter Tamer</strong>
+                <span class="ctrl-range cobalt">De-Harsher Dinamico</span>
+              </div>
+              <p class="ctrl-body">
+                Agisce prima del rider di volume: quando avverte un picco acido di risonanza sopra <code>1.1 kHz</code>, smussa solo la fitta sulle medio-alte lasciando intatti i bassi fondamentali del sintetizzatore.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Clamp Speed</strong>
+                <span class="ctrl-range cobalt">0 .. 100%</span>
+              </div>
+              <p class="ctrl-body">
+                Imposta la velocità di reazione del freno sopra soglia: valori alti bloccano all’istante i salti di volume quando scorri i preset di un synth; valori medi accompagnano in modo morbido le aperture lente del cutoff.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Analog Warmth &amp; Trim</strong>
+                <span class="ctrl-range cobalt">Soft Clip &amp; Uscita</span>
+              </div>
+              <p class="ctrl-body">
+                <code>Analog Warmth</code> arrotonda i transienti più spigolosi sulla soglia con una saturazione calda progressiva; <code>Output Trim</code> compensa il livello finale nel canale del mixer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUMENT 4: PLF LITTLE COSM -->
+    <section id="littlecosm" class="instrument-section" data-reveal>
+      <div class="hardware-unit-3d">
+        <div class="instrument-faceplate">
+          <div class="instrument-id">
+            <span class="rack-screw" aria-hidden="true"></span>
+            <span class="jewel-led emerald" aria-hidden="true"></span>
+            <span class="instrument-brand">Orage</span>
+            <h2 class="instrument-name">PLF Little Cosm v1.1</h2>
+            <span class="instrument-tagline">4-Module Reorderable Analog Color &amp; Texture Console</span>
+          </div>
+          <div class="instrument-specs">
+            <span class="spec-pill">20 Analog Circuits</span>
+            <span class="spec-pill">Free Module Routing</span>
+            <span class="spec-pill">Capture Drone Looper</span>
+            <span class="rack-screw" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="instrument-chassis">
+          <div class="workbench-top reverse">
+            <div class="why-it-exists">
+              <h3>Il calore imperfetto dei nastri vintage e delle console multi-effetto da tavolo.</h3>
+              <p>
+                Un sintetizzatore hardware o virtuale registrato diretto nella scheda audio può suonare piatto o troppo sterile. <strong>PLF Little Cosm</strong> mette in fila quattro banchi colore indipendenti: <strong>[A] Character</strong>, <strong>[B] Movement</strong>, <strong>[C] Diffusion</strong> e <strong>[D] Texture</strong>, ciascuno con 5 circuiti dedicati e tre sole manopole ad escursione musicale.
+              </p>
+              <p>
+                Con un click nella barra superiore inverti l’ordine dei quattro moduli senza interruzioni audio: puoi mandare il riverbero cavernoso <em>dentro</em> il fuzz al silicio per creare muri sonori shoegaze, oppure filtrare e comprimere in stile cassetta Type-I a fine catena.
+              </p>
+
+              <div class="oled-telemetry-box">
+                <div class="oled-header emerald">
+                  <span>Funzione Live: Capture Sustainer &amp; Drift</span>
+                  <span>24 Preset + XML Export</span>
+                </div>
+                <ul class="scenario-list">
+                  <li><strong>Tasto Capture nella Master Console:</strong> Cattura in crossfade l’accordo che stai suonando e lo trasforma in un tappeto continuo infinito su cui puoi improvvisare un assolo.</li>
+                  <li><strong>Parametri Drift, Wow e Wear:</strong> Introducono fluttuazioni organiche di intonazione ed età del nastro che danno movimento anche a una singola nota tenuta.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="gui-display-bay">
+              <img src="little_cosm_preview.png" alt="Pannello PLF Little Cosm con i 4 moduli Character, Movement, Diffusion, Texture e Master Console">
+            </div>
+          </div>
+
+          <div class="silkscreen-divider">
+            <span>I 4 Moduli Riordinabili (20 Circuiti) &amp; Master Console</span>
+          </div>
+
+          <div class="controls-matrix">
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>[A] Character</strong>
+                <span class="ctrl-range emerald">5 Circuiti Drive</span>
+              </div>
+              <p class="ctrl-body">
+                <code>Drive</code> (overdrive asimmetrico a valvole), <code>Sweeten</code> (preamp caldo da console anni ’70), <code>Fuzz</code> (distorsione satura al silicio), <code>Howl</code> (filtro risonante reattivo all’inviluppo) e <code>Swell</code> (attacco lento automatico per violini e pad).
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>[B] Movement</strong>
+                <span class="ctrl-range emerald">5 Modulazioni</span>
+              </div>
+              <p class="ctrl-body">
+                <code>Doubler</code> (chorus e flanger a bobina), <code>Vibrato</code> (oscillazione di pitch meccanica con controllo <code>Drift</code>), <code>Phaser</code> (6 stadi all-pass), <code>Tremolo</code> (pulsazione ottica) e <code>Pitch</code> (shimmer d’ottava).
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>[C] Diffusion</strong>
+                <span class="ctrl-range emerald">5 Spazi &amp; Echi</span>
+              </div>
+              <p class="ctrl-body">
+                <code>Cascade</code> (delay stereo multi-tap), <code>Reels</code> (eco a nastro magnetico con controllo <code>Wow</code>), <code>Space</code> (riverbero plate e caverna profonda), <code>Collage</code> (nuvola granulare) e <code>Reverse</code> (eco riavvolto al contrario).
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>[D] Texture</strong>
+                <span class="ctrl-range emerald">5 Filtri &amp; Lo-Fi</span>
+              </div>
+              <p class="ctrl-body">
+                <code>Filter</code> (passa-basso/passa-alto morfabile), <code>Squash</code> (compressore ottico pastoso in stile LA-2A), <code>Cassette</code> (saturazione e compressione nastro Type-I), <code>Broken</code> (drop-out radio) e <code>Interfere</code>.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Routing &amp; Calib</strong>
+                <span class="ctrl-range emerald">Ordine Flessibile</span>
+              </div>
+              <p class="ctrl-body">
+                Scegli al volo il percorso del segnale tra i 4 blocchi (es. <code>Diff &gt; Char &gt; Move &gt; Text</code>) e adatta la sensibilità d’ingresso (<code>Calib: Line / Synth / Hot</code>) per far lavorare i saturatori nel punto ideale.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>Tilt EQ, Mix &amp; Capture</strong>
+                <span class="ctrl-range emerald">Stadio Master</span>
+              </div>
+              <p class="ctrl-body">
+                Bilancia la brillantezza generale con <code>Tilt EQ</code> (Dark / Bright), dosa l’effetto in parallelo con <code>Mix</code> senza perdite di fase e usa <code>Tap</code> o il clock di Ableton per sincronizzare delay e modulazioni.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC EXTRA PLUGINS FROM BUNDLE_MANIFEST.JSON (Future Team Additions) -->
+    <section id="extra-plugins-section" class="instrument-section" style="display: none;" data-reveal>
+      <div class="section-head">
+        <div>
+          <h2>Nuovi Moduli del Bundle</h2>
+        </div>
+        <p>Aggiunti automaticamente al bundle dal team Orage Audio tramite <code>BUNDLE_MANIFEST.json</code>.</p>
+      </div>
+      <div id="extra-plugins-grid" class="controls-matrix"></div>
+    </section>
+
+    <!-- 1-CLICK INSTALLER & SQLITE CACHE CLEANER SECTION -->
+    <section id="installer" class="installer-section" data-reveal>
+      <div class="installer-rack">
+        <div class="installer-grid">
+          <div class="installer-copy">
+            <h2>Un solo installer .EXE dinamico che aggiorna tutto il bundle e pulisce la cache di Ableton.</h2>
+            <p>
+              Quando aggiorni un plugin VST3 su Windows, spesso Ableton Live continua a caricare la vecchia interfaccia grafica o ignora i nuovi parametri perché mantiene in cache i vecchi metadati nel suo database interno.
+            </p>
+            <p>
+              <strong>OrageAudio-Bundle-Installer.exe</strong> installa automaticamente tutti i moduli del bundle (attualmente <strong>5 plugin</strong>) nella cartella <code>Orage Audio</code>, rimuove eventuali vecchie copie duplicate e ripulisce la cache di Ableton Live così al primo avvio trovi tutto pronto.
+            </p>
+
+            <div class="action-row" style="margin-top: 24px;">
+              <a href="download/OrageAudio-Bundle-Installer.exe" class="btn btn-amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Scarica Installer (.EXE)
+              </a>
+              <a href="download/OrageAudio-Bundle-Windows.zip" class="btn btn-outline">
+                Bundle Portatile (.ZIP)
+              </a>
+            </div>
+          </div>
+
+          <div class="terminal-box" aria-label="Riepilogo operazioni eseguite dall’installer">
+            <div class="terminal-line">
+              <span class="terminal-prompt">01</span>
+              <span>Destinazione unificata: <span class="terminal-path">C:\Program Files\Common Files\VST3\Orage Audio\</span></span>
+            </div>
+            <div class="terminal-line" style="margin-top: 8px;">
+              <span class="terminal-prompt">02</span>
+              <span>Installazione moduli: <span id="terminal-plugin-list"><span class="terminal-ok">Vox2D.vst3</span>, <span class="terminal-ok">PulseForge.vst3</span>, <span class="terminal-ok">DrumForge.vst3</span>, <span class="terminal-ok">LevelGuard.vst3</span>, <span class="terminal-ok">PLF Little Cosm.vst3</span></span></span>
+            </div>
+            <div class="terminal-line" style="margin-top: 8px;">
+              <span class="terminal-prompt">03</span>
+              <span>Rimozione automatica vecchie copie duplicate fuori dalla cartella Orage Audio.</span>
+            </div>
+            <div class="terminal-line" style="margin-top: 8px;">
+              <span class="terminal-prompt">04</span>
+              <span>Reset cache plugin in <span class="terminal-path">Live-plugins-1.db</span>, <span class="terminal-path">Live-files.db</span> e <span class="terminal-path">PluginScanDb.txt</span> per forzare il caricamento immediato su Ableton Live.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="studio-footer">
+    <div>
+      <strong id="footer-bundle-title">Orage Audio: Evolver Studio Bundle v2.0</strong> | Strumenti VST3 &amp; Standalone per jam con sintetizzatori, batterie e voce dal vivo.
+    </div>
+    <div>
+      Codice sorgente e release su <a href="https://github.com/Orage-audio/PluginAudioOrage" target="_blank" rel="noopener">GitHub (Orage-audio/PluginAudioOrage)</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-enabled');
+
+      // 1. Hero Hardware Stage Switcher
+      const tabs = document.querySelectorAll('.stage-tab');
+      const slides = document.querySelectorAll('.stage-slide');
+      const readout = document.getElementById('stage-readout');
+      const jumpLink = document.getElementById('stage-jump');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('data-target');
+          const label = tab.getAttribute('data-label');
+          const link = tab.getAttribute('data-link');
+
+          tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+          tab.setAttribute('aria-selected', 'true');
+
+          slides.forEach((s) => {
+            s.setAttribute('data-active', s.id === targetId ? 'true' : 'false');
+          });
+
+          if (readout && label) {
+            readout.innerHTML = '<strong>Modulo:</strong> ' + label;
+          }
+          if (jumpLink && link) {
+            jumpLink.setAttribute('href', link);
+          }
+        });
+      });
+
+      // 2. Interactive 2-D Morph Simulator (Verse Lo-Fi -> Chorus Wide Harmony)
+      const morphBtn = document.getElementById('btn-2d-morph');
+      const morphBadge = document.getElementById('morph-state-badge');
+      const morphDetails = document.getElementById('morph-details');
+      const morphReadout = document.getElementById('morph-readout-val');
+
+      if (morphBtn && morphBadge && morphDetails && morphReadout) {
+        morphBtn.addEventListener('click', () => {
+          const isChorus = morphBtn.getAttribute('aria-pressed') !== 'true';
+          morphBtn.setAttribute('aria-pressed', isChorus ? 'true' : 'false');
+
+          if (isChorus) {
+            morphBadge.textContent = 'Stato: Ritornello Aperto (Chorus)';
+            morphReadout.textContent = 'Filtro: 12% | Coro 3a+5a: 62% | Stereo: 84%';
+            morphDetails.innerHTML =
+              '<li><strong>Apertura Banda &amp; Coro:</strong> Il filtro si apre su tutto lo spettro e le voci armoniche (+3a / +5a) salgono al 62% nella scala Maggiore/Minore impostata.</li>' +
+              '<li><strong>Esplosione Stereo:</strong> Micro-Pitch Doubler e Tape Slapback si allargano all’84% per avvolgere il ritornello.</li>';
+          } else {
+            morphBadge.textContent = 'Stato: Strofa Compatta';
+            morphReadout.textContent = 'Filtro: 38% | Coro: 10% | Stereo: 32%';
+            morphDetails.innerHTML =
+              '<li><strong>Allinea &amp; Intonazione:</strong> Auto-Tune in tonalità (Key + Maggiore/Minore) con Umanizza al 38% e Sidechain Align attivo sulle doppie voci.</li>' +
+              '<li><strong>Immagine &amp; Carattere:</strong> Voce focalizzata al centro con calore valvolare controllato e filtro pronto ad aprirsi.</li>';
+          }
+        });
+      }
+
+      // 3. Choreographed 3D Hardware Scroll Reveal + Replay on Re-enter + Active Rack Nav
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+
+      if ('IntersectionObserver' in window) {
+        revealEls.forEach((el) => el.setAttribute('data-reveal', 'pending'));
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+              } else {
+                // Re-arm animation when scrolled completely out of view so scrolling back up/down replays the 3D rack mount
+                const rect = entry.boundingClientRect;
+                if (rect.top > window.innerHeight * 0.9 || rect.bottom < 0) {
+                  entry.target.setAttribute('data-reveal', 'pending');
+                }
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -48px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        // Active section tracker for top rack navigation
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.target.id) {
+                navLinks.forEach((link) => {
+                  const isMatch = link.getAttribute('data-section') === entry.target.id;
+                  link.setAttribute('data-current', isMatch ? 'true' : 'false');
+                });
+              }
+            });
+          },
+          { threshold: 0.25, rootMargin: '-20% 0px -55% 0px' }
+        );
+        revealEls.forEach((el) => navObserver.observe(el));
+      }
+
+      // 4. Dynamic Sync with bundle_manifest.json (auto-displays version + any newly added plugins)
+      fetch('bundle_manifest.json')
+        .then((res) => (res.ok ? res.json() : null))
+        .then((manifest) => {
+          if (!manifest || !Array.isArray(manifest.plugins)) return;
+
+          const verPill = document.getElementById('bundle-version-pill');
+          if (verPill && manifest.bundleVersion) {
+            verPill.textContent = 'Bundle v' + manifest.bundleVersion;
+          }
+          const footerTitle = document.getElementById('footer-bundle-title');
+          if (footerTitle && manifest.bundleVersion) {
+            footerTitle.textContent = 'Orage Audio: Evolver Studio Bundle v' + manifest.bundleVersion;
+          }
+
+          const termList = document.getElementById('terminal-plugin-list');
+          if (termList && manifest.plugins.length > 0) {
+            termList.innerHTML = manifest.plugins
+              .map((p) => '<span class="terminal-ok">' + p.vst3Name + '</span>')
+              .join(', ');
+          }
+
+          // Render any future plugins that do not yet have a dedicated static section
+          const staticIds = new Set(['vox2d', 'pulseforge', 'drumforge', 'levelguard', 'littlecosm']);
+          const extras = manifest.plugins.filter((p) => !staticIds.has(p.id));
+          const extraSec = document.getElementById('extra-plugins-section');
+          const extraGrid = document.getElementById('extra-plugins-grid');
+
+          if (extras.length > 0 && extraSec && extraGrid) {
+            extraSec.style.display = '';
+            extraSec.setAttribute('data-reveal', 'visible');
+            extraGrid.innerHTML = extras
+              .map((p) => {
+                const imgHtml = p.previewImage
+                  ? '<div style="margin-bottom:12px;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);"><img src="' + p.previewImage + '" alt="' + p.displayName + '" style="width:100%;height:auto;display:block;"></div>'
+                  : '';
+                return (
+                  '<div class="ctrl-cell">' +
+                    imgHtml +
+                    '<div class="ctrl-head"><strong>' + p.displayName + ' v' + p.version + '</strong><span class="ctrl-range">' + (p.category || 'VST3') + '</span></div>' +
+                    '<p class="ctrl-body">' + (p.description || p.tagline || '') + '</p>' +
+                  '</div>'
+                );
+              })
+              .join('');
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>
