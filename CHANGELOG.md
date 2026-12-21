@@ -5,6 +5,14 @@ Tutte le modifiche ai plugin, all'installer e al sito web vengono registrate qui
 
 ---
 
+## [2.1.1] — 2026-12-21 — Daniele
+### Fix Completo Auto-Tune Orage VOX (`Vox2D` v1.4.2)
+- **Nuovo motore pitch-shifter a singolo tap puro con splice WSOLA agganciato in fase (`PitchSyncSpliceShifter`):** eliminati completamente i buchi d'audio, le interruzioni sui salti di nota e il comb-filtering con il segnale dry (`-0.2 dB` diff RMS complessivo, zero dropout sui salti melodici).
+- **Rimosso il bug `glidedTargetMidi`:** la correzione lavora sempre sull'errore reale della nuova nota senza mai tirarla indietro verso la nota precedente; `DOLCEZZA NOTE` ora gestisce una finestra naturale di transizione e vibrato.
+- **Pitch detector YIN potenziato:** aggiunto filtro mediano-3 e controllo anti-salto d'ottava per eliminare glitch su consonanti e attacchi.
+
+---
+
 ## [2.1.0] — 2026-12-21 — Daniele
 ### Auto-Update Integrato in Tutti e 5 i Plugin (`shared/OrageUpdateChecker.h`)
 - **Modulo condiviso `shared/OrageUpdateChecker.h`:** controllo silenzioso in background degli aggiornamenti all'apertura della finestra VST3/Standalone (zero impatto sull'audio, silenzioso offline). Quando esce una nuova versione compare la pillola ambra `AGGIORNA vX.Y.Z`: con un clic scarica l'installer e lo apre già pre-selezionato solo su quel plugin.

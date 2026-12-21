@@ -240,7 +240,7 @@ private:
     juce::String infoBody   { "Auto-Tune trasparente con DOLCEZZA NOTE, Riverberi Room/Plate/Chamber/Hall, Delay BPM-Sync e Cattura VocAlign salvata nel progetto." };
 
     Vox2DGuideOverlay guideOverlay;
-    OrageUpdate::OrageUpdateBadge updateBadge { "vox2d", "1.4.1", "Vox2D.vst3" };
+    OrageUpdate::OrageUpdateBadge updateBadge { "vox2d", "1.4.2", "Vox2D.vst3" };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Vox2DAudioProcessorEditor)
 };

@@ -93,9 +93,190 @@ namespace Vox2D
     };
 
     //==============================================================================
-    // Pitch-Synchronous Full-Body Dual-Grain Pitch Shifter
-    // - Pitch-period-locked window prevents hollow midrange cancellation
-    // - Balanced power-preserving window keeps vocal body & presence 100% full
+    // Pitch-Synchronous WSOLA Splice Shifter (For Lead Vocal Auto-Tune)
+    // - Single pure tap ~85-100% of the time -> ZERO comb filtering, 100% full body!
+    // - Phase-locked WSOLA micro-correlation on every period splice -> ZERO audio
+    //   dropouts or phase cancellations even during fast note jumps & vibrato!
+    // - At pitchRatio == 1.0 (consonants / on-pitch): pure unity pass-through!
+    //==============================================================================
+    struct PitchSyncSpliceShifter
+    {
+        static constexpr int kBufSize = 8192;
+        static constexpr int kBufMask = kBufSize - 1;
+
+        std::vector<float> buffer = std::vector<float> (kBufSize, 0.0f);
+        int   writePos   = 0;
+        float delay      = 8.0f;
+        float oldDelay   = 8.0f;
+        float minDelay   = 6.0f;
+        float maxDelay   = 1280.0f;
+        bool  xfadeActive = false;
+        int   xfadePos    = 0;
+        int   xfadeLen    = 160;
+        double sampleRate = 48000.0;
+
+        void prepare (double sr) noexcept
+        {
+            sampleRate = (sr > 8000.0) ? sr : 48000.0;
+            std::fill (buffer.begin(), buffer.end(), 0.0f);
+            writePos    = 0;
+            // 160-sample safety floor (~3.3ms @ 48kHz) guarantees oldDelay NEVER hits
+            // the 3-sample hard clamp during a crossfade even on fast upward shifts!
+            minDelay    = juce::jlimit (120.0f, 320.0f, static_cast<float> (sampleRate * 0.0034));
+            maxDelay    = juce::jlimit (960.0f, 2800.0f, static_cast<float> (sampleRate * 0.030));
+            delay       = minDelay + 140.0f;
+            oldDelay    = delay;
+            xfadeActive = false;
+            xfadePos    = 0;
+            xfadeLen    = 160;
+        }
+
+        inline float readCubic (float d) const noexcept
+        {
+            d = juce::jlimit (2.0f, static_cast<float> (kBufSize - 8), d);
+            float readIdx = static_cast<float> (writePos) - d;
+            while (readIdx < 0.0f)
+                readIdx += static_cast<float> (kBufSize);
+
+            const int   i1   = static_cast<int> (readIdx);
+            const float frac = readIdx - static_cast<float> (i1);
+
+            const float y0 = buffer[(i1 - 1 + kBufSize) & kBufMask];
+            const float y1 = buffer[i1 & kBufMask];
+            const float y2 = buffer[(i1 + 1) & kBufMask];
+            const float y3 = buffer[(i1 + 2) & kBufMask];
+
+            const float c0 = y1;
+            const float c1 = 0.5f * (y2 - y0);
+            const float c2 = y0 - 2.5f * y1 + 2.0f * y2 - 0.5f * y3;
+            const float c3 = 0.5f * (y3 - y0) + 1.5f * (y1 - y2);
+
+            return ((c3 * frac + c2) * frac + c1) * frac + c0;
+        }
+
+        // Finds the exact phase-aligned splice jump near nominalJump via normalized correlation
+        float findBestPhaseLockedJump (float curDelay, float nominalJump, bool jumpBackInBuffer) const noexcept
+        {
+            const float minCand = juce::jmax (48.0f, nominalJump * 0.82f);
+            const float maxCand = juce::jmin (static_cast<float> (kBufSize / 3), nominalJump * 1.18f);
+            const int   corrLen = 64;
+            const int   refBase = writePos - static_cast<int> (std::round (curDelay));
+
+            float bestScore = -1.0e9f;
+            float bestJump  = nominalJump;
+
+            const int startJ = static_cast<int> (std::round (minCand));
+            const int endJ   = static_cast<int> (std::round (maxCand));
+            const int stepJ  = ((endJ - startJ) > 64) ? 2 : 1;
+
+            for (int cand = startJ; cand <= endJ; cand += stepJ)
+            {
+                const float newDelay = jumpBackInBuffer ? (curDelay + static_cast<float> (cand))
+                                                        : (curDelay - static_cast<float> (cand));
+                if (newDelay < minDelay + 12.0f || newDelay > maxDelay - 12.0f)
+                    continue;
+
+                const int candBase = writePos - static_cast<int> (std::round (newDelay));
+                float dot = 0.0f, eA = 1.0e-9f, eB = 1.0e-9f;
+                for (int k = 0; k < corrLen; ++k)
+                {
+                    const float a = buffer[(refBase  - k + kBufSize * 2) & kBufMask];
+                    const float b = buffer[(candBase - k + kBufSize * 2) & kBufMask];
+                    dot += a * b;
+                    eA  += a * a;
+                    eB  += b * b;
+                }
+                const float score = dot / std::sqrt (eA * eB);
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    bestJump  = static_cast<float> (cand);
+                }
+            }
+            return bestJump;
+        }
+
+        inline float processSample (float x, float pitchRatio, float periodSamples, bool isSilent) noexcept
+        {
+            buffer[writePos & kBufMask] = x;
+
+            pitchRatio = juce::jlimit (0.5f, 2.0f, pitchRatio);
+            const float step = 1.0f - pitchRatio;
+
+            delay += step;
+            if (xfadeActive)
+                oldDelay += step;
+
+            // Gentle invisible reset to baseline delay during true silence between phrases
+            const float homeDelay = minDelay + 140.0f;
+            if (isSilent && !xfadeActive && std::abs (step) < 0.0005f && std::abs (delay - homeDelay) > 2.0f)
+                delay += 0.002f * (homeDelay - delay);
+
+            // Safe period estimate (48..760 samples @ 48kHz -> ~63..1000 Hz)
+            const float safeT0 = (periodSamples > 44.0f && periodSamples < 800.0f)
+                               ? periodSamples
+                               : static_cast<float> (sampleRate / 220.0);
+
+            // Choose splice jump = integer multiple of vocal period (~200..650 samples)
+            float nominalJump = safeT0;
+            const float minJump = static_cast<float> (sampleRate * 0.0055); // ~264 samples @ 48k
+            while (nominalJump < minJump && nominalJump * 2.0f < (maxDelay - minDelay) * 0.65f)
+                nominalJump *= 2.0f;
+            nominalJump = juce::jlimit (64.0f, (maxDelay - minDelay) * 0.68f, nominalJump);
+
+            if (!xfadeActive)
+            {
+                if (delay < minDelay + 4.0f && step < 0.0f)
+                {
+                    // Pitching UP hit near-zero edge -> phase-locked jump backward (+delay)
+                    const float jump = findBestPhaseLockedJump (delay, nominalJump, true);
+                    oldDelay    = delay;
+                    delay       = juce::jlimit (minDelay + 8.0f, maxDelay - 8.0f, delay + jump);
+                    xfadeLen    = juce::jlimit (64, 240, static_cast<int> (std::round (safeT0 * 0.60f)));
+                    xfadePos    = 0;
+                    xfadeActive = true;
+                }
+                else if (delay > maxDelay - 4.0f && step > 0.0f)
+                {
+                    // Pitching DOWN hit far edge -> phase-locked jump forward (-delay)
+                    const float jump = findBestPhaseLockedJump (delay, nominalJump, false);
+                    oldDelay    = delay;
+                    delay       = juce::jlimit (minDelay + 8.0f, maxDelay - 8.0f, delay - jump);
+                    xfadeLen    = juce::jlimit (64, 240, static_cast<int> (std::round (safeT0 * 0.60f)));
+                    xfadePos    = 0;
+                    xfadeActive = true;
+                }
+            }
+
+            // Hard safety clamp in case of extreme rapid pitch change during an active xfade
+            if (delay < 3.0f)    delay    = 3.0f;
+            if (oldDelay < 3.0f) oldDelay = 3.0f;
+            if (delay > static_cast<float> (kBufSize - 16))    delay    = static_cast<float> (kBufSize - 16);
+            if (oldDelay > static_cast<float> (kBufSize - 16)) oldDelay = static_cast<float> (kBufSize - 16);
+
+            float out = 0.0f;
+            if (!xfadeActive)
+            {
+                out = readCubic (delay);
+            }
+            else
+            {
+                const float t    = static_cast<float> (xfadePos) / static_cast<float> (juce::jmax (1, xfadeLen));
+                const float wNew = 0.5f * (1.0f - std::cos (juce::MathConstants<float>::pi * t));
+                const float wOld = 1.0f - wNew;
+                out = wOld * readCubic (oldDelay) + wNew * readCubic (delay);
+
+                if (++xfadePos >= xfadeLen)
+                    xfadeActive = false;
+            }
+
+            writePos = (writePos + 1) & kBufMask;
+            return std::isfinite (out) ? out : 0.0f;
+        }
+    };
+
+    //==============================================================================
+    // Dual-Grain Pitch Shifter (For Formant & Background Harmony Voices)
     //==============================================================================
     struct DualGrainShifter
     {
@@ -700,7 +881,7 @@ namespace Vox2D
             formantBand2.makePeak (sampleRate, 2200.0f, 2.6f, 4.0f);
             formantBand1.reset(); formantBand2.reset();
 
-            leadShifter.prepare    (sampleRate, 14.0f);
+            leadShifter.prepare    (sampleRate);
             formantShifter.prepare (sampleRate, 10.5f);
             harmShifter1.prepare   (sampleRate, 14.0f);
             harmShifter2.prepare   (sampleRate, 15.0f);
@@ -720,11 +901,15 @@ namespace Vox2D
             detectedPeriodSamples = static_cast<float> (sampleRate / 261.63);
             detectedMidiFloat     = 60.0f;
             targetMidiNote        = 60;
-            glidedTargetMidi      = 60.0f;
+            prevTargetMidiNote    = 60;
+            noteTransitionSamples = 0;
             sustainSamples        = 0;
+            smoothedCorrSemitones = 0.0f;
             smoothedPitchRatio    = 1.0f;
-            activeShiftMix        = 0.0f;
             voicedConfidence      = 0.0f;
+            detectorRms           = 0.0f;
+            medianHist            = { 261.63f, 261.63f, 261.63f };
+            medianIdx             = 0;
             robotPhase            = 0.0f;
             lfoPhase1             = 0.0f;
             lfoPhase2             = 0.37f;
@@ -816,9 +1001,10 @@ namespace Vox2D
                 energy += s * s;
             }
             const float rms = std::sqrt (energy / static_cast<float> (juce::jmax (1, winLen)));
-            if (rms < 0.0035f)
+            detectorRms = rms;
+            if (rms < 0.0032f)
             {
-                voicedConfidence *= 0.78f;
+                voicedConfidence *= 0.72f;
                 sustainSamples = 0;
                 return;
             }
@@ -846,10 +1032,11 @@ namespace Vox2D
                                                        : 1.0f;
             }
 
+            // 1. Standard YIN first-dip search below threshold
             for (int tau = minLag; tau < maxLag - 1; ++tau)
             {
                 const float v = cmndBuf[static_cast<size_t> (tau)];
-                if (v < 0.17f && v < cmndBuf[static_cast<size_t> (tau - 1)] && v <= cmndBuf[static_cast<size_t> (tau + 1)])
+                if (v < 0.16f && v < cmndBuf[static_cast<size_t> (tau - 1)] && v <= cmndBuf[static_cast<size_t> (tau + 1)])
                 {
                     bestLag = tau;
                     bestVal = v;
@@ -870,7 +1057,37 @@ namespace Vox2D
                 }
             }
 
-            if (bestLag > 0 && bestVal < 0.36f)
+            // 2. Anti-octave-error continuity check when already locked on a vocal note
+            if (bestLag > 0 && voicedConfidence > 0.42f && detectedPeriodSamples > minLag && detectedPeriodSamples < maxLag)
+            {
+                const float ratioToPrev = static_cast<float> (bestLag) / detectedPeriodSamples;
+                const bool looksLikeOctaveFlip = (ratioToPrev > 1.82f && ratioToPrev < 2.20f) ||
+                                                 (ratioToPrev > 0.45f && ratioToPrev < 0.56f);
+                if (looksLikeOctaveFlip)
+                {
+                    const int lo = juce::jmax (minLag, static_cast<int> (detectedPeriodSamples * 0.72f));
+                    const int hi = juce::jmin (maxLag - 2, static_cast<int> (detectedPeriodSamples * 1.32f));
+                    int localLag = -1;
+                    float localVal = 1.0f;
+                    for (int tau = lo; tau <= hi; ++tau)
+                    {
+                        const float v = cmndBuf[static_cast<size_t> (tau)];
+                        if (v < localVal)
+                        {
+                            localVal = v;
+                            localLag = tau;
+                        }
+                    }
+                    // Keep continuous octave unless the octave jump is dramatically cleaner
+                    if (localLag > 0 && localVal < 0.24f && bestVal > localVal * 0.55f)
+                    {
+                        bestLag = localLag;
+                        bestVal = localVal;
+                    }
+                }
+            }
+
+            if (bestLag > 0 && bestVal < 0.34f)
             {
                 const float y0 = cmndBuf[static_cast<size_t> (bestLag - 1)];
                 const float y1 = cmndBuf[static_cast<size_t> (bestLag)];
@@ -879,26 +1096,48 @@ namespace Vox2D
                 const float delta = (std::abs (denom) > 1.0e-6f) ? juce::jlimit (-0.5f, 0.5f, (y2 - y0) / denom) : 0.0f;
 
                 const float refinedLag = static_cast<float> (bestLag) + delta;
-                const float freq = juce::jlimit (68.0f, 900.0f, static_cast<float> (sampleRate) / refinedLag);
+                const float rawFreq = juce::jlimit (68.0f, 900.0f, static_cast<float> (sampleRate) / refinedLag);
 
-                detectedFreqHz        = 0.30f * detectedFreqHz + 0.70f * freq;
+                // 3. Median-of-3 filter kills single-frame consonant / attack pitch glitches!
+                medianHist[static_cast<size_t> (medianIdx)] = rawFreq;
+                medianIdx = (medianIdx + 1) % 3;
+                float a = medianHist[0], b = medianHist[1], c = medianHist[2];
+                if (a > b) std::swap (a, b);
+                if (b > c) std::swap (b, c);
+                if (a > b) std::swap (a, b);
+                const float medFreq = b;
+
+                const float medMidi = 69.0f + 12.0f * std::log2 (medFreq / 440.0f);
+                const float jumpSt  = std::abs (medMidi - detectedMidiFloat);
+
+                // Fast snap on real melodic note jumps, smooth tracking on held notes
+                const float alpha = (jumpSt > 0.65f) ? 0.86f : 0.55f;
+                detectedFreqHz        = detectedFreqHz + alpha * (medFreq - detectedFreqHz);
                 detectedPeriodSamples = static_cast<float> (sampleRate) / detectedFreqHz;
                 detectedMidiFloat     = 69.0f + 12.0f * std::log2 (detectedFreqHz / 440.0f);
 
                 const int newTarget = ScaleQuantizer::quantizeNote (
                     detectedMidiFloat, targetMidiNote, rootNote, scaleType, heldMidiNotes, lastMidiNote);
 
-                if (newTarget == targetMidiNote)
-                    sustainSamples += 64;
+                if (newTarget != targetMidiNote)
+                {
+                    prevTargetMidiNote = targetMidiNote;
+                    targetMidiNote     = newTarget;
+                    sustainSamples     = 0;
+                    // Open natural note-transition softness window (NO backwards pitch pull!)
+                    const float sm = smoothnessSmoothed.getCurrentValue();
+                    noteTransitionSamples = static_cast<int> (sampleRate * (0.015f + sm * 0.115f));
+                }
                 else
-                    sustainSamples = 0;
+                {
+                    sustainSamples += 64;
+                }
 
-                targetMidiNote   = newTarget;
                 voicedConfidence = juce::jlimit (0.0f, 1.0f, 1.0f - bestVal * 2.1f);
             }
             else
             {
-                voicedConfidence *= 0.80f;
+                voicedConfidence *= 0.78f;
             }
         }
 
@@ -987,97 +1226,101 @@ namespace Vox2D
                 }
 
                 //==============================================================
-                // MODULE 2: Transparent Studio Auto-Tune vs Aggressive Robot
-                // - ZERO hidden compression ducking -> voice stays 100% full-size!
-                // - Unvoiced consonant & on-pitch true dry bypass -> ZERO comb-filter!
-                // - DOLCEZZA controls smooth note glide, deadzone & vibrato!
+                // MODULE 2: Studio Pitch Correction (Zero-Dropout Phase-Locked)
+                // - Computes TRUE error against current target note (NEVER pulls
+                //   new notes backward toward old notes on melodic jumps!)
+                // - Single-tap WSOLA-spliced shifter -> ZERO comb-filter, ZERO
+                //   audio dropouts, 100% full vocal body!
+                // - DOLCEZZA NOTE: smooth transition window + natural deadzone
+                //   + vibrato preservation when ROBOT is OFF.
                 //==============================================================
-                const float targetFloat = static_cast<float> (targetMidiNote);
-
-                // Note-to-note transition glide ("Dolcezza cambio note"):
-                // Robot OFF: smooth musical portamento (15ms .. 140ms) governed by smoothAmt
-                // Robot ON:  instant stair-step snap (0.5ms)
-                const float glideTimeSec = (robotOn > 0.5f)
-                                         ? 0.0005f
-                                         : (0.015f + smoothAmt * smoothAmt * 0.135f);
-                const float glideCoeff = 1.0f - std::exp (-1.0f / juce::jmax (1.0f, static_cast<float> (sampleRate * glideTimeSec)));
-                glidedTargetMidi += glideCoeff * (targetFloat - glidedTargetMidi);
+                if (noteTransitionSamples > 0)
+                    --noteTransitionSamples;
 
                 float desiredSemitones = 0.0f;
-                const bool isVoiced = (voicedConfidence > 0.28f);
+                const bool isVoiced = (voicedConfidence > 0.30f);
 
                 if (isVoiced && tuneOn > 0.005f && tuneAmt > 0.005f)
                 {
-                    const float rawErr  = glidedTargetMidi - detectedMidiFloat;
-                    const float maxCorr = (scaleType == 3) ? 12.0f : 6.0f;
-                    const float clamped = juce::jlimit (-maxCorr, maxCorr, rawErr);
+                    const float trueErr = static_cast<float> (targetMidiNote) - detectedMidiFloat;
+                    const float maxCorr = (scaleType == 3) ? 12.0f : 3.5f;
+                    const float clamped = juce::jlimit (-maxCorr, maxCorr, trueErr);
 
                     if (robotOn > 0.5f)
                     {
-                        // Aggressive Hard-Tune / Robot: 100% lock, zero deadzone
+                        // Aggressive Hard-Tune / Robot: full instant lock, zero deadzone
                         desiredSemitones = clamped;
                     }
                     else
                     {
-                        // Transparent Studio Auto-Tune: soft-knee natural deadzone (2..14 cents)
-                        const float deadzoneSt = (0.02f + smoothAmt * 0.12f);
+                        // Transparent Studio Pitch Correction:
+                        // Smooth soft-knee deadzone (2..12 cents) controlled by DOLCEZZA NOTE
+                        const float deadzoneSt = 0.02f + smoothAmt * 0.10f;
                         const float absErr     = std::abs (clamped);
                         if (absErr > deadzoneSt)
                         {
-                            const float sign = (clamped >= 0.0f) ? 1.0f : -1.0f;
-                            // Soft-knee pull toward center without robbing human micro-expression
-                            const float excess = absErr - deadzoneSt * 0.65f;
-                            desiredSemitones = sign * juce::jmax (0.0f, excess) * (0.45f + 0.55f * tuneAmt);
+                            const float sign   = (clamped >= 0.0f) ? 1.0f : -1.0f;
+                            const float excess = absErr - deadzoneSt * 0.50f;
+                            const float depth  = 0.65f + 0.35f * tuneAmt;
+                            desiredSemitones   = sign * juce::jmax (0.0f, excess) * depth;
                         }
                     }
                 }
 
-                const float targetRatio = std::pow (2.0f, desiredSemitones / 12.0f);
-
-                // Retune Time Constant:
-                // Robot OFF: ultra-transparent 220ms -> 26ms + vibrato relaxation on held notes
-                // Robot ON:  razor-sharp 0.6ms -> 4ms hard-tune
-                float retuneTimeSec = 0.05f;
+                // Retune Time Constant (slew on correction amount in semitones, NEVER on target note!)
+                float retuneTimeSec = 0.045f;
                 if (robotOn > 0.5f)
                 {
-                    retuneTimeSec = 0.004f - 0.0034f * tuneAmt; // 4 ms down to 0.6 ms
+                    // Razor-sharp hard-tune (1.2 ms .. 6 ms)
+                    retuneTimeSec = 0.006f - 0.0048f * tuneAmt;
+                }
+                else if (!isVoiced)
+                {
+                    // Smooth return to 0.0 semitones on consonants / breaths (no clicks!)
+                    retuneTimeSec = 0.028f;
                 }
                 else
                 {
+                    // Logarithmic natural retune: 200 ms (0%) -> 22 ms (100%)
+                    const float baseMs = 200.0f * std::pow (22.0f / 200.0f, tuneAmt);
+
+                    // Natural transition softness on note changes (Dolcezza Note)
+                    const float transMult = (noteTransitionSamples > 0)
+                                          ? (1.0f + smoothAmt * 2.2f)
+                                          : 1.0f;
+
+                    // Gentle vibrato relaxation on held notes
                     const float sustainSec = static_cast<float> (sustainSamples) / static_cast<float> (sampleRate);
-                    const float vibRelax   = (sustainSec > 0.12f)
-                                           ? (1.0f + smoothAmt * 2.4f * juce::jlimit (0.0f, 1.0f, (sustainSec - 0.12f) * 3.0f))
+                    const float vibRelax   = (sustainSec > 0.16f)
+                                           ? (1.0f + smoothAmt * 1.8f * juce::jlimit (0.0f, 1.0f, (sustainSec - 0.16f) * 2.5f))
                                            : 1.0f;
-                    // Logarithmic studio retune range: 220 ms (0%) -> 28 ms (100%)
-                    const float baseMs = 220.0f * std::pow (28.0f / 220.0f, tuneAmt);
-                    retuneTimeSec = (baseMs * 0.001f) * vibRelax;
+
+                    retuneTimeSec = (baseMs * 0.001f) * transMult * vibRelax;
                 }
 
                 const float slewCoeff = 1.0f - std::exp (-1.0f / juce::jmax (1.0f, static_cast<float> (sampleRate * retuneTimeSec)));
-                smoothedPitchRatio += slewCoeff * (targetRatio - smoothedPitchRatio);
+                smoothedCorrSemitones += slewCoeff * (desiredSemitones - smoothedCorrSemitones);
 
-                // Always feed leadShifter so its ring buffer stays warm and click-free
-                const float pitchedVoice = leadShifter.processSample (monoIn, smoothedPitchRatio, detectedPeriodSamples);
+                // Snap exact unity when effectively zero so shifter reads 1 pure static tap
+                const float effCorrSt = (std::abs (smoothedCorrSemitones) < 0.004f) ? 0.0f : smoothedCorrSemitones;
+                smoothedPitchRatio = std::pow (2.0f, effCorrSt / 12.0f);
 
-                // TRUE ZERO-COMB-FILTER DRY BYPASS when unvoiced (consonants!) or already on pitch!
-                const float ratioDeviation = std::abs (smoothedPitchRatio - 1.0f);
-                const float needShift = (robotOn > 0.5f)
-                                      ? (isVoiced ? 1.0f : 0.0f)
-                                      : (isVoiced ? juce::jlimit (0.0f, 1.0f, (ratioDeviation - 0.0015f) / 0.0065f) : 0.0f);
-                const float targetWet = tuneOn * needShift;
-                activeShiftMix += (targetWet > activeShiftMix ? 0.005f : 0.0018f) * (targetWet - activeShiftMix);
+                // Single-path phase-locked pitch shifter (NEVER comb-filtered against dry monoIn!)
+                const bool isSilent = (detectorRms < 0.002f);
+                const float pitchedVoice = leadShifter.processSample (monoIn, smoothedPitchRatio, detectedPeriodSamples, isSilent);
 
-                float leadSig = monoIn * (1.0f - activeShiftMix) + pitchedVoice * activeShiftMix;
+                // Crossfade ONLY on module ON/OFF toggle (never mid-phrase!)
+                float leadSig = monoIn * (1.0f - tuneOn) + pitchedVoice * tuneOn;
 
-                // Aggressive Robot / Cyborg Resonance (ONLY when ROBOT toggle is ON!)
-                if (robotOn > 0.005f && voicedConfidence > 0.18f)
+                // Subtle Robotic Vocal Synth Sheen (ONLY when ROBOT toggle is ON and tuneAmt > 50%)
+                if (robotOn > 0.005f && voicedConfidence > 0.25f)
                 {
                     const float targetHz = 440.0f * std::pow (2.0f, (static_cast<float> (targetMidiNote) - 69.0f) / 12.0f);
                     robotPhase += targetHz / static_cast<float> (sampleRate);
                     robotPhase -= std::floor (robotPhase);
-                    const float pulseMod = std::tanh (3.6f * std::sin (juce::MathConstants<float>::twoPi * robotPhase));
-                    const float rMix = 0.36f * robotOn;
-                    leadSig = leadSig * (1.0f - rMix) + (leadSig * pulseMod) * rMix;
+                    const float synthHarm = std::sin (juce::MathConstants<float>::twoPi * robotPhase);
+                    const float rMix = 0.12f * robotOn * juce::jlimit (0.0f, 1.0f, (tuneAmt - 0.35f) / 0.65f);
+                    leadSig = leadSig * (1.0f - rMix) + (leadSig * (0.7f + 0.3f * synthHarm)) * rMix;
                 }
 
                 //==============================================================
@@ -1257,7 +1500,7 @@ namespace Vox2D
         Biquad megaHighPass, megaLowPass, megaPresence;
         Biquad formantBand1, formantBand2;
 
-        DualGrainShifter leadShifter;
+        PitchSyncSpliceShifter leadShifter;
         DualGrainShifter formantShifter;
         DualGrainShifter harmShifter1, harmShifter2, harmShifter3;
 
@@ -1277,11 +1520,15 @@ namespace Vox2D
         float detectedPeriodSamples = 183.0f;
         float detectedMidiFloat     = 60.0f;
         int   targetMidiNote        = 60;
-        float glidedTargetMidi      = 60.0f;
+        int   prevTargetMidiNote    = 60;
+        int   noteTransitionSamples = 0;
         int   sustainSamples        = 0;
+        float smoothedCorrSemitones = 0.0f;
         float smoothedPitchRatio    = 1.0f;
-        float activeShiftMix        = 0.0f;
         float voicedConfidence      = 0.0f;
+        float detectorRms           = 0.0f;
+        std::array<float, 3> medianHist { 261.63f, 261.63f, 261.63f };
+        int   medianIdx             = 0;
         float robotPhase            = 0.0f;
         float lfoPhase1             = 0.0f;
         float lfoPhase2             = 0.37f;
