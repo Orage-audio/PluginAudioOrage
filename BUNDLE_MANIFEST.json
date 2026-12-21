@@ -18,14 +18,14 @@
       "category": "Vocal Suite",
       "shortRole": "VOCAL FX & ALIGN",
       "tagline": "Suite vocale modulare a 9 stadi a latenza zero",
-      "description": "Suite completa tutto-fare per la voce con 9 moduli indipendenti attivabili singolarmente: Vocal Align con cattura sidechain e salvataggio nel progetto DAW, Auto-Tune trasparente o Robot con selezione tonalita Maggiore/Minore, Formant Shifter, Filtro Voce (Telefono/Megafono/Radio), Saturazione analogica, Armonie a 4 voci, Stereo Widener, Delay BPM-sync e Riverbero vocale Room/Plate/Chamber/Hall.",
+      "description": "Suite completa per la voce con 9 moduli indipendenti attivabili singolarmente: allineamento automatico delle doppie voci su sidechain salvato nel progetto, intonazione trasparente o robotica con selezione tonalita Maggiore/Minore, Formant Shifter, Filtro Voce, Saturazione analogica, Armonie a 4 voci, Stereo Widener, Delay a tempo e Riverbero vocale Room/Plate/Chamber/Hall.",
       "vst3Name": "Vox2D.vst3",
       "exeName": "Vox2D.exe",
       "previewImage": "vox2d_preview.png",
       "highlights": [
         "9 moduli ON/OFF indipendenti a 0.0 ms di latenza",
-        "Vocal Align stile VocAlign con cattura sidechain persistente",
-        "Auto-Tune trasparente (Dolcezza Note) + modalita Robot",
+        "Allineamento automatico doppie voci su sidechain salvato nel progetto",
+        "Intonazione trasparente (Dolcezza Note) + modalita Robot",
         "Delay vocale sync BPM e Riverbero Room/Plate/Chamber/Hall"
       ],
       "lastUpdated": "2026-12-21"

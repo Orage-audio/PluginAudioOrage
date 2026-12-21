@@ -69,6 +69,7 @@ Ogni plugin (nuovo o aggiornato) e ogni modifica al sito `docs/index.html` DEVE 
 - **LED solo funzionali:** `#22C55E` (attivo/OK), `#D99B32` (attivo ambra/warning), `#EF4444` (clip/REC/pericolo), `#3B82F6` (sync/sidechain).
 - **Tipografia:** `Fugaz One` riservato SOLO al wordmark `Orage` / titolo prodotto; `Montserrat` (con `tabular-nums` per i numeri) su tutta la UI.
 - **Etichette umane in italiano:** chiare e concrete per musicisti (niente gergo tecnico da programmatore).
+- **Regola editoriale OBBLIGATORIA per il sito web (`docs/index.html` e `BUNDLE_MANIFEST.json`):** scrivi sempre testi puliti, diretti e scorrevoli che spieghino semplicemente *cosa fa lo strumento*. **NON inserire MAI sul sito nomi di plugin/prodotti/hardware di terzi usati solo come esempio in chat** (es. "VocAlign", "EMT 140", "Lexicon", "LA-2A", "Abbey Road", ecc.) né frasi estetiche/tecniche inutili (es. "Anodized Aluminum", "DTW+WSOLA", "8-FDN", "SQLite", "16-bit GZIP").
 - **Audio anti-glitch:** zero allocazioni dinamiche o mutex in `processBlock()`, buffer grandi sullo heap (`std::vector` pre-allocati in `prepareToPlay()`), smoothing sui parametri per evitare click/zipper noise, stato salvato/ripristinato correttamente in `getStateInformation` / `setStateInformation`.
 
 ---
