@@ -5,6 +5,16 @@ Tutte le modifiche ai plugin, all'installer e al sito web vengono registrate qui
 
 ---
 
+## [2.2.0] — 2026-12-21 — Daniele
+### Nuovo Plugin nel Bundle: **Orage Corda** (`v1.0.0`) — Guitar Channel Strip
+- **Doppia sezione dedicata `ACUSTICA` / `ELETTRICA`:** voicing, frequenze EQ, saturazione preamp, compressore e spazi dedicati sia alla chitarra acustica/classica cantautoriale sia all'elettrica clean calda e blues-jazz.
+- **Preamp, EQ a 4 bande & Dinamica:** calore a trasformatori o saturazione valvolare progressiva, Taglia Bassi, controllo Cassa/Corpo, Presenza/Morso, Aria/Brillantezza, **Seta Corde** dinamica anti-stridio (Acustica) o **Tono Cab** (Elettrica), più compressore **Ottico Morbido** / **Studio FET** con Auto-Gain, Mix parallelo e grafico GR live.
+- **Modulo Timing & Human Warp trasparente:** Groove Meter sempre attivo a `0.0 ms` + cattura sincronizzata alla DAW con Human Warp continuo a fase agganciata e zone 1:1 attorno a ogni attacco (lascia intatti gli attacchi già dentro la finestra `Umanità` e salva la traccia nel progetto DAW).
+- **Spazio dedicato:** Delay sincronizzato al BPM con Ducking e Riverbero a 4 ambienti (`Stanza Legno` / `Molla Vintage`, `Plate Caldo`, `Camera Studio`, `Sala Intima`), più 8 preset pronti e Auto-Update integrato (`OrageUpdateBadge`).
+- **Bundle & Sito Web:** aggiunto `Orage Corda` nell'installer `.exe`, nell'archivio `.zip`, in `BUNDLE_MANIFEST.json` e nella pagina ufficiale del sito.
+
+---
+
 ## [2.1.1] — 2026-12-21 — Daniele
 ### Fix Completo Auto-Tune Orage VOX (`Vox2D` v1.4.2)
 - **Nuovo motore pitch-shifter a singolo tap puro con splice WSOLA agganciato in fase (`PitchSyncSpliceShifter`):** eliminati completamente i buchi d'audio, le interruzioni sui salti di nota e il comb-filtering con il segnale dry (`-0.2 dB` diff RMS complessivo, zero dropout sui salti melodici).

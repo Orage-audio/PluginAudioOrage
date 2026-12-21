@@ -1,6 +1,6 @@
 {
   "bundleName": "Orage Audio Studio Bundle",
-  "bundleVersion": "2.1.1",
+  "bundleVersion": "2.2.0",
   "lastUpdated": "2026-12-21",
   "lastUpdatedBy": "Daniele",
   "repoUrl": "https://github.com/Orage-audio/PluginAudioOrage",
@@ -8,6 +8,28 @@
   "installerDownloadUrl": "download/OrageAudio-Bundle-Installer.exe",
   "zipDownloadUrl": "download/OrageAudio-Bundle-Windows.zip",
   "plugins": [
+    {
+      "id": "corda",
+      "folder": "plugins/OrageCorda",
+      "productName": "Orage Corda",
+      "displayName": "Orage Corda",
+      "version": "1.0.0",
+      "author": "Daniele",
+      "category": "Guitar Channel",
+      "shortRole": "GUITAR CHANNEL",
+      "tagline": "Channel strip per chitarra Acustica ed Elettrica con Human Warp, EQ, compressore, delay e riverbero",
+      "description": "Channel strip completo pensato per chitarre acustiche, classiche ed elettriche pulite: doppia sezione Acustica ed Elettrica con preamp caldo a trasformatori o valvolare, EQ a 4 bande con seta dinamica sulle corde o tono cabinet, compressore ottico morbido o FET da studio, analizzatore di timing live con Human Warp trasparente salvato nel progetto, delay sincronizzato al BPM con ducking e riverbero dedicato da stanza in legno o molla vintage.",
+      "vst3Name": "Orage Corda.vst3",
+      "exeName": "Orage Corda.exe",
+      "previewImage": "corda_preview.png",
+      "highlights": [
+        "Doppia sezione dedicata: Chitarra Acustica (nylon/steel) ed Elettrica (clean caldo/blues-jazz)",
+        "Groove meter live a 0.0 ms + Human Warp trasparente con protezione attacchi salvato nel progetto",
+        "Preamp analogico, EQ a 4 bande, Seta Corde / Tono Cab e compressore Ottico o FET",
+        "Delay sincronizzato con ducking e riverbero Stanza Legno, Molla Vintage, Plate, Camera e Sala"
+      ],
+      "lastUpdated": "2026-12-21"
+    },
     {
       "id": "vox2d",
       "folder": "plugins/Vox2D",

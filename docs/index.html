@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <title>Orage Audio — Studio Bundle v2.0 (Orage VOX, PulseForge, DrumForge, LevelGuard, PLF Little Cosm)</title>
-  <meta name="description" content="Cinque plugin VST3 e Standalone a latenza zero per Ableton Live: voce, batterie, sintetizzatori, controllo volume e colore analogico.">
+  <title>Orage Audio — Studio Bundle v2.2 (Orage Corda, Orage VOX, PulseForge, DrumForge, LevelGuard, PLF Little Cosm)</title>
+  <meta name="description" content="Sei plugin VST3 e Standalone a latenza zero per Ableton Live: chitarra acustica ed elettrica, voce, batterie, sintetizzatori, controllo volume e colore analogico.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -514,7 +514,7 @@
 
     .stage-selector {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       margin-bottom: 12px;
       background-color: var(--bg-oled);
@@ -687,7 +687,7 @@
 
     .chain-flow-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -1470,11 +1470,12 @@
       <a href="#top" class="brand-link">
         <span class="jewel-led" aria-hidden="true"></span>
         <span class="brand-wordmark">Orage</span>
-        <span class="brand-model" id="bundle-version-pill">Bundle v2.0</span>
+        <span class="brand-model" id="bundle-version-pill">Bundle v2.2</span>
       </a>
 
       <nav class="nav-links" aria-label="Strumenti del bundle">
         <a href="#catena" data-section="catena">Catena Live</a>
+        <a href="#corda" data-section="corda">Orage Corda</a>
         <a href="#vox2d" data-section="vox2d">Orage VOX</a>
         <a href="#pulseforge" data-section="pulseforge">PulseForge</a>
         <a href="#drumforge" data-section="drumforge">DrumForge</a>
@@ -1507,12 +1508,12 @@
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1>Suona synth, beat e voce dal vivo.</h1>
+          <h1>Suona chitarra, synth, beat e voce dal vivo.</h1>
           <p class="hero-lead">
-            Cinque macchine VST3 e Standalone a latenza zero per Ableton Live.
+            Sei macchine VST3 e Standalone a latenza zero per Ableton Live.
           </p>
           <p class="hero-sublead">
-            Cinque strumenti pensati per produrre e suonare dal vivo senza interrompere il flusso: <strong>sequencer polifonici</strong>, <strong>batterie evolutive da 8 battute</strong>, una <strong>suite completa per la voce</strong> con allineamento automatico, intonazione, delay e riverbero, controllo del volume percepito e colore analogico.
+            Sei strumenti pensati per produrre e suonare dal vivo senza interrompere il flusso: un <strong>channel strip per chitarre acustiche ed elettriche</strong> con Human Warp trasparente, una <strong>suite completa per la voce</strong>, <strong>sequencer polifonici</strong>, <strong>batterie evolutive da 8 battute</strong>, controllo del volume percepito e colore analogico.
           </p>
 
           <div class="action-row">
@@ -1535,7 +1536,11 @@
         <!-- Interactive Hardware Stage Switcher -->
         <div class="hero-rack-stage" aria-label="Selettore interfaccia plugin">
           <div class="stage-selector" role="tablist">
-            <button type="button" class="stage-tab" role="tab" aria-selected="true" data-target="slide-vox2d" data-label="Orage VOX: Suite Vocale a 9 Moduli (Allineamento, Intonazione, Armonie, Delay e Riverbero)" data-link="#vox2d">
+            <button type="button" class="stage-tab" role="tab" aria-selected="true" data-target="slide-corda" data-label="Orage Corda: Channel Strip Chitarra Acustica &amp; Elettrica con Human Warp, EQ, Compressore, Delay e Riverbero" data-link="#corda">
+              <span class="jewel-led" aria-hidden="true"></span>
+              Orage Corda
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-target="slide-vox2d" data-label="Orage VOX: Suite Vocale a 9 Moduli (Allineamento, Intonazione, Armonie, Delay e Riverbero)" data-link="#vox2d">
               <span class="jewel-led" aria-hidden="true"></span>
               Orage VOX
             </button>
@@ -1558,7 +1563,10 @@
           </div>
 
           <div class="stage-viewport">
-            <div class="stage-slide" id="slide-vox2d" data-active="true" role="tabpanel">
+            <div class="stage-slide" id="slide-corda" data-active="true" role="tabpanel">
+              <img src="corda_preview.png" alt="Interfaccia Orage Corda Channel Strip per Chitarra Acustica ed Elettrica">
+            </div>
+            <div class="stage-slide" id="slide-vox2d" data-active="false" role="tabpanel">
               <img src="vox2d_preview.png" alt="Interfaccia Orage VOX Suite Vocale Modulare">
             </div>
             <div class="stage-slide" id="slide-pulseforge" data-active="false" role="tabpanel">
@@ -1577,9 +1585,9 @@
 
           <div class="stage-footer-bar">
             <span class="stage-status-text" id="stage-readout">
-              <strong>Modulo:</strong> Orage VOX: Suite Vocale a 9 Moduli (Allineamento, Intonazione, Armonie, Delay e Riverbero)
+              <strong>Modulo:</strong> Orage Corda: Channel Strip Chitarra Acustica &amp; Elettrica con Human Warp, EQ, Compressore, Delay e Riverbero
             </span>
-            <a href="#vox2d" class="stage-jump-link" id="stage-jump">Vai ai controlli</a>
+            <a href="#corda" class="stage-jump-link" id="stage-jump">Vai ai controlli</a>
           </div>
         </div>
       </div>
@@ -1598,6 +1606,22 @@
 
       <div class="signal-chain-rack">
         <div class="chain-flow-grid">
+          <a href="#corda" class="chain-node" data-led="amber">
+            <div>
+              <div class="node-top">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span class="node-routing-io">Guitar Channel / Warp</span>
+              </div>
+              <h3 style="margin-top: 12px;">Orage Corda</h3>
+              <p>
+                Channel strip a doppia sezione <strong>Acustica ed Elettrica</strong>: preamp analogico, EQ a 4 bande, compressore ottico o FET, analizzatore di groove live con <strong>Human Warp</strong> trasparente, delay e riverbero dedicati.
+              </p>
+            </div>
+            <div class="node-problem-solved">
+              Suono chitarra da disco e groove naturale
+            </div>
+          </a>
+
           <a href="#pulseforge" class="chain-node" data-led="amber">
             <div>
               <div class="node-top">
@@ -1677,6 +1701,129 @@
               Addio fader da abbassare in fretta
             </div>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUMENT 0: ORAGE CORDA (DUAL-SECTION GUITAR CHANNEL & HUMAN WARP) -->
+    <section id="corda" class="instrument-section" data-reveal>
+      <div class="hardware-unit-3d">
+        <div class="instrument-faceplate">
+          <div class="instrument-id">
+            <span class="rack-screw" aria-hidden="true"></span>
+            <span class="jewel-led" aria-hidden="true"></span>
+            <span class="instrument-brand">Orage</span>
+            <h2 class="instrument-name">CORDA v1.0</h2>
+            <span class="instrument-tagline">Channel Strip Chitarra Acustica &amp; Elettrica con Human Warp</span>
+          </div>
+          <div class="instrument-specs">
+            <span class="spec-pill">Acustica &amp; Elettrica</span>
+            <span class="spec-pill">Timing Live &amp; Human Warp</span>
+            <span class="spec-pill">Delay &amp; Riverbero</span>
+            <span class="rack-screw" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="instrument-chassis">
+          <div class="workbench-top reverse">
+            <div class="why-it-exists">
+              <h3>Calore cantautoriale per chitarre acustiche ed elettriche pulite, con controllo del tempo che non snatura il tocco.</h3>
+              <p>
+                <strong>Orage Corda</strong> unisce in un solo pannello tutta la catena da studio per la chitarra: passi con un clic tra la sezione <strong>Acustica</strong> (pensata per nylon, steel e fingerpicking intimo) e la sezione <strong>Elettrica</strong> (calore valvolare da clean cremoso a leggero breakup). Ogni sezione adatta automaticamente preamp, frequenze EQ, risposta del compressore e carattere degli ambienti.
+              </p>
+              <p>
+                Il modulo <strong>Timing &amp; Human Warp</strong> misura in tempo reale se stai suonando in anticipo, nel pocket o in ritardo rispetto al BPM. Quando vuoi riallineare una frase registrata, premi <strong>Cattura</strong> e poi Play: gli attacchi già dentro la finestra <strong>Umanità</strong> restano intatti, le pizzicate vengono protette 1:1 e la modifica si salva automaticamente dentro il progetto.
+              </p>
+
+              <div class="oled-telemetry-box">
+                <div class="oled-header">
+                  <span>Selettore Doppia Sezione: Acustica / Elettrica</span>
+                  <span id="corda-sec-badge">Sezione: Chitarra Acustica</span>
+                </div>
+                <ul class="scenario-list" id="corda-sec-details">
+                  <li><strong>Preamp &amp; EQ Acustica:</strong> Calore a trasformatori, controllo risonanza Cassa a 195 Hz, Presenza dita/plettro, Aria setosa e Seta Corde dinamica contro gli stridii.</li>
+                  <li><strong>Dinamica &amp; Spazio:</strong> Compressore ottico morbido con mix parallelo, Stanza in Legno intima e Delay sincronizzato con ducking.</li>
+                </ul>
+                <div class="interactive-oled-bar">
+                  <button type="button" class="morph-toggle-btn" id="btn-corda-sec" aria-pressed="false">
+                    <span class="jewel-led" aria-hidden="true"></span>
+                    Passa a Chitarra Elettrica
+                  </button>
+                  <span class="morph-readout" id="corda-sec-readout">Opto Comp | Seta Corde | Stanza Legno</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="gui-display-bay">
+              <img src="corda_preview.png" alt="Pannello Orage Corda Channel Strip per Chitarra Acustica ed Elettrica">
+            </div>
+          </div>
+
+          <div class="silkscreen-divider">
+            <span>I 5 Moduli del Canale: Preamp &amp; EQ, Compressore, Timing &amp; Human Warp, Delay &amp; Riverbero</span>
+          </div>
+
+          <div class="controls-matrix">
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>01. Preamp &amp; EQ Acustica</strong>
+                <span class="ctrl-range">Legno, Aria &amp; Seta</span>
+              </div>
+              <p class="ctrl-body">
+                Calore analogico discreto, <code>Taglia Bassi</code> pulito, controllo mirato della risonanza di <code>Cassa (195 Hz)</code>, <code>Presenza</code>, <code>Aria (10 kHz)</code> e <code>Seta Corde</code> dinamica che addolcisce gli stridii senza scurire la chitarra.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>02. Preamp &amp; EQ Elettrica</strong>
+                <span class="ctrl-range">Valvola &amp; Tono Cab</span>
+              </div>
+              <p class="ctrl-body">
+                Stadio <code>Valvola</code> dal clean caldo fino a una saturazione cremosa blues-jazz, <code>Corpo (280 Hz)</code> per i pickup al manico, <code>Morso (1.7 kHz)</code>, <code>Brillantezza</code> e filtro morbido <code>Tono Cab</code> per smussare le registrazioni dirette.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>03. Compressore Ottico / FET</strong>
+                <span class="ctrl-range">Auto-Gain &amp; Parallelo</span>
+              </div>
+              <p class="ctrl-body">
+                Ottico morbido sull’acustica per tenere insieme il fingerpicking senza schiacciare il tocco; Studio FET più scattante sull’elettrica per sustain cantabile e compattezza ritmica, sempre con <code>Mix Parallelo</code> e grafico di riduzione live.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>04. Timing Live &amp; Human Warp</strong>
+                <span class="ctrl-range">Naturale &amp; Salvato</span>
+              </div>
+              <p class="ctrl-body">
+                Mostra dal vivo anticipi e ritardi sulla griglia (<code>1/4</code>, <code>1/8</code>, <code>1/16</code>, <code>Terzine</code> + <code>Swing</code>). Con <code>Cattura</code> riallinea solo gli attacchi fuori dalla finestra <code>Umanità</code> preservando intatte le pizzicate, con <code>A/B Orig</code> istantaneo.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>05. Delay Dedicato</strong>
+                <span class="ctrl-range">Sync BPM + Ducking</span>
+              </div>
+              <p class="ctrl-body">
+                <code>Nastro Slap</code>, <code>1/8 Morbido / Puntato</code>, <code>1/4 Cantautore / Blues-Jazz</code> e <code>Stereo Aria</code>: ripetizioni calde filtrate che si abbassano da sole mentre suoni grazie al controllo <code>Ducking</code>.
+              </p>
+            </div>
+
+            <div class="ctrl-cell">
+              <div class="ctrl-head">
+                <strong>06. Riverbero Dedicato</strong>
+                <span class="ctrl-range">Legno, Molla &amp; Plate</span>
+              </div>
+              <p class="ctrl-body">
+                <code>Stanza Legno</code> intima in modalità Acustica e <code>Molla Vintage</code> elastica in modalità Elettrica, affiancate da <code>Plate Caldo</code>, <code>Camera Studio</code> e <code>Sala Intima</code> con <code>Pre-Delay</code> e filtro <code>Tono</code>.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2310,7 +2457,7 @@
             </div>
             <div class="terminal-line" style="margin-top: 8px;">
               <span class="terminal-prompt">02</span>
-              <span>Plugin inclusi: <span id="terminal-plugin-list"><span class="terminal-ok">Vox2D.vst3</span>, <span class="terminal-ok">PulseForge.vst3</span>, <span class="terminal-ok">DrumForge.vst3</span>, <span class="terminal-ok">LevelGuard.vst3</span>, <span class="terminal-ok">PLF Little Cosm.vst3</span></span></span>
+              <span>Plugin inclusi: <span id="terminal-plugin-list"><span class="terminal-ok">Orage Corda.vst3</span>, <span class="terminal-ok">Vox2D.vst3</span>, <span class="terminal-ok">PulseForge.vst3</span>, <span class="terminal-ok">DrumForge.vst3</span>, <span class="terminal-ok">LevelGuard.vst3</span>, <span class="terminal-ok">PLF Little Cosm.vst3</span></span></span>
             </div>
             <div class="terminal-line" style="margin-top: 8px;">
               <span class="terminal-prompt">03</span>
@@ -2329,7 +2476,7 @@
 
   <footer class="studio-footer">
     <div>
-      <strong id="footer-bundle-title">Orage Audio — Studio Bundle v2.0</strong> | Plugin VST3 &amp; Standalone per sintetizzatori, batterie e voce dal vivo.
+      <strong id="footer-bundle-title">Orage Audio — Studio Bundle v2.2</strong> | Plugin VST3 &amp; Standalone per chitarra, sintetizzatori, batterie e voce dal vivo.
     </div>
     <div>
       Repository e aggiornamenti su <a href="https://github.com/Orage-audio/PluginAudioOrage" target="_blank" rel="noopener">GitHub (Orage-audio/PluginAudioOrage)</a>
@@ -2391,6 +2538,35 @@
             morphDetails.innerHTML =
               '<li><strong>Allinea &amp; Intonazione:</strong> Intonazione in tonalità (Key + Maggiore/Minore) con Dolcezza Note al 38% e allineamento sidechain attivo sulle doppie voci.</li>' +
               '<li><strong>Immagine &amp; Carattere:</strong> Voce focalizzata al centro con calore valvolare controllato e filtro pronto ad aprirsi.</li>';
+          }
+        });
+      }
+
+      // 2B. Interactive Orage Corda Section Toggle (Acustica <-> Elettrica)
+      const cordaBtn = document.getElementById('btn-corda-sec');
+      const cordaBadge = document.getElementById('corda-sec-badge');
+      const cordaDetails = document.getElementById('corda-sec-details');
+      const cordaReadout = document.getElementById('corda-sec-readout');
+
+      if (cordaBtn && cordaBadge && cordaDetails && cordaReadout) {
+        cordaBtn.addEventListener('click', () => {
+          const isElec = cordaBtn.getAttribute('aria-pressed') !== 'true';
+          cordaBtn.setAttribute('aria-pressed', isElec ? 'true' : 'false');
+
+          if (isElec) {
+            cordaBadge.textContent = 'Sezione: Chitarra Elettrica';
+            cordaBtn.innerHTML = '<span class="jewel-led" aria-hidden="true"></span> Torna a Chitarra Acustica';
+            cordaReadout.textContent = 'FET Comp | Valvola & Tono Cab | Molla Vintage';
+            cordaDetails.innerHTML =
+              '<li><strong>Preamp &amp; EQ Elettrica:</strong> Saturazione valvolare progressiva (da clean a leggero breakup), Corpo pickup al manico (280 Hz), Morso cantabile (1.7 kHz) e Tono Cab morbido.</li>' +
+              '<li><strong>Dinamica &amp; Spazio:</strong> Compressore Studio FET scattante per sustain e compattezza ritmica, riverbero Molla Vintage e Delay 1/8 Puntato o 1/4 Blues-Jazz.</li>';
+          } else {
+            cordaBadge.textContent = 'Sezione: Chitarra Acustica';
+            cordaBtn.innerHTML = '<span class="jewel-led" aria-hidden="true"></span> Passa a Chitarra Elettrica';
+            cordaReadout.textContent = 'Opto Comp | Seta Corde | Stanza Legno';
+            cordaDetails.innerHTML =
+              '<li><strong>Preamp &amp; EQ Acustica:</strong> Calore a trasformatori, controllo risonanza Cassa a 195 Hz, Presenza dita/plettro, Aria setosa e Seta Corde dinamica contro gli stridii.</li>' +
+              '<li><strong>Dinamica &amp; Spazio:</strong> Compressore ottico morbido con mix parallelo, Stanza in Legno intima e Delay sincronizzato con ducking.</li>';
           }
         });
       }
@@ -2460,7 +2636,7 @@
           }
 
           // Render any future plugins that do not yet have a dedicated static section
-          const staticIds = new Set(['vox2d', 'pulseforge', 'drumforge', 'levelguard', 'littlecosm']);
+          const staticIds = new Set(['corda', 'vox2d', 'pulseforge', 'drumforge', 'levelguard', 'littlecosm']);
           const extras = manifest.plugins.filter((p) => !staticIds.has(p.id));
           const extraSec = document.getElementById('extra-plugins-section');
           const extraGrid = document.getElementById('extra-plugins-grid');
