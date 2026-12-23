@@ -5,6 +5,17 @@ Tutte le modifiche ai plugin, all'installer e al sito web vengono registrate qui
 
 ---
 
+## [2.3.1] — 2026-12-23 — Daniele
+### Aggiornamento **DrumForge** (`v1.1.0`): Supporto Nativo Campionatore Hardware 10-Part (Multi-Ch 1–10 con Dinamica CC 7 & Single-Ch 48–57)
+- **Due nuove modalità nel selettore `MIDI DRUM MAP` di DrumForge (`v1.1.0`):**
+  - **Multi-Canale 1–10 (`Volca Sample 2 (Multi)`):** mappa automaticamente le 4 corsie e le articolazioni sulle 10 Parti (`Ch 1..10`) sfruttando il Choke Group hardware nativo su **Part 9 (Closed/Pedal Hat)** e **Part 10 (Open Hat)**, con invio automatico di **`CC 7 (Level)`** prima di ogni colpo per preservare ghost notes, accenti, flam e ratchet rolls anche su hardware che ignora la MIDI velocity.
+  - **Single-Channel (`Volca Sample 2 (Single)`):** invia tutte e 10 le Parti su un unico canale MIDI scelto dall'utente tramite le note `48..57`, ideale in catene MIDI-DIN condivise con altri synth senza conflitti di canale.
+- **UI & Routing USB rapido:** i pad e la 4ª manopola mostrano direttamente `Part 1..10` (`VOLCA PART`) nelle modalità dedicate; rilevamento automatico della porta USB MIDI hardware e propagazione rapida del routing dalla Lane 1 alle altre corsie.
+- **Export MIDI aggiornato:** il Drag & Drop `.mid` su 8 battute include i canali `1..10` e gli eventi `CC 7` per mantenere le dinamiche anche in DAW.
+- **Bundle & Sito Web:** aggiornati installer `OrageAudio-Bundle-Installer.exe`, archivio `.zip`, `BUNDLE_MANIFEST.json` e scheda `DrumForge v1.1` su `docs/index.html`.
+
+---
+
 ## [2.3.0] — 2026-12-21 — Daniele
 ### Due Nuovi Plugin nel Bundle: **Orage Balancer** (`v1.1.0`) e **Orage Unmask** (`v1.0.0`) + Revisione Sito Web
 - **Nuovo Plugin: Orage Balancer (`v1.1.0`) — Bilanciamento Tonale, Analisi Master/Mix & EQ Adattivo:**

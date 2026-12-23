@@ -117,9 +117,11 @@ juce::AudioProcessorValueTreeState::ParameterLayout DrumForgeAudioProcessor::cre
     };
 
     const juce::StringArray mapModeNames {
-        "Ableton Drum Rack (C1..D#2)",
-        "General MIDI (GM Kit)",
-        "4-Pad Direct (Lane Note)"
+        "Ableton Drum Rack",
+        "General MIDI Kit",
+        "4-Pad Direct Note",
+        "Volca Sample 2 (Multi)",
+        "Volca Sample 2 (Single)"
     };
 
     const juce::StringArray roleNames {
@@ -192,7 +194,8 @@ void DrumForgeAudioProcessor::updatePlaybackSnapshot() noexcept
     auto& snap = audioSnapshots[static_cast<size_t>(nextIdx)];
 
     if (auto* pMap = apvts.getRawParameterValue ("drumMapMode"))
-        snap.drumMapMode = static_cast<DrumForge::DrumMapMode> (juce::jlimit (0, 2, static_cast<int> (pMap->load())));
+        snap.drumMapMode = static_cast<DrumForge::DrumMapMode> (
+            juce::jlimit (0, static_cast<int> (DrumForge::DrumMapMode::Count) - 1, static_cast<int> (pMap->load())));
     else
         snap.drumMapMode = DrumForge::DrumMapMode::AbletonDrumRack;
 
@@ -571,8 +574,25 @@ bool DrumForgeAudioProcessor::hasTrackSnapshot (int trackIdx) const
 juce::String DrumForgeAudioProcessor::getLastTriggeredDrumLabel() const
 {
     const int n = lastTriggeredNote.load();
+    const int ch = lastTriggeredChannel.load();
     const auto r = static_cast<DrumForge::DrumRole> (juce::jlimit (0, 3, lastTriggeredRole.load()));
     const int a = juce::jlimit (0, 3, lastTriggeredArtic.load());
+
+    const auto mapMode = (apvts.getRawParameterValue ("drumMapMode") != nullptr)
+        ? static_cast<DrumForge::DrumMapMode> (
+              juce::jlimit (0, static_cast<int> (DrumForge::DrumMapMode::Count) - 1,
+                            static_cast<int> (apvts.getRawParameterValue ("drumMapMode")->load())))
+        : DrumForge::DrumMapMode::AbletonDrumRack;
+
+    if (DrumForge::isVolcaMultiChannelMode (mapMode))
+        return DrumForge::getArticulationBadge (r, a) + " Part " + juce::String (ch) + " (Ch" + juce::String (ch) + ")";
+
+    if (mapMode == DrumForge::DrumMapMode::VolcaSample2Single)
+    {
+        const int part = juce::jlimit (1, 10, n - 47);
+        return DrumForge::getArticulationBadge (r, a) + " Part " + juce::String (part) + " (#" + juce::String (n) + ")";
+    }
+
     return DrumForge::getArticulationBadge (r, a) + " " + DrumForge::getMidiNoteName (n) + " (#" + juce::String (n) + ")";
 }
 
@@ -642,9 +662,12 @@ void DrumForgeAudioProcessor::triggerStepEventsForTrack (int trackIdx, int stepI
 
     hardwareSerial.sendStepFlash (trackIdx, stepIdx, step.accent);
 
-    const int midiChan = juce::jlimit (1, 16, trackSnap.midiChannel);
+    const int midiChan = DrumForge::computeDrumMidiChannel (trackSnap.role, step.articulation,
+                                                            trackSnap.baseMidiNote, trackSnap.midiChannel,
+                                                            snap.drumMapMode);
     const int midiNote = DrumForge::computeDrumMidiNote (trackSnap.role, step.articulation,
                                                          trackSnap.baseMidiNote, snap.drumMapMode);
+    const bool sendVolcaCC = DrumForge::isVolcaMultiChannelMode (snap.drumMapMode);
 
     const float humanNorm = juce::jlimit (0.0f, 1.0f, trackSnap.humanize * 0.01f);
 
@@ -667,8 +690,21 @@ void DrumForgeAudioProcessor::triggerStepEventsForTrack (int trackIdx, int stepI
     const int ratchets = juce::jlimit (1, 4, step.ratchet);
 
     lastTriggeredNote.store (midiNote);
+    lastTriggeredChannel.store (midiChan);
     lastTriggeredRole.store (static_cast<int> (trackSnap.role));
     lastTriggeredArtic.store (step.articulation);
+
+    auto fireNoteNow = [&] (int velToSend, double durSamples)
+    {
+        // Korg Volca Sample 2 ignores Note Velocity natively: send CC 7 (Level) per-Part channel first!
+        if (sendVolcaCC)
+            sendMidiOut (trackIdx, juce::MidiMessage::controllerEvent (midiChan, 7, velToSend), midiOut, sampleOffset);
+
+        sendMidiOut (trackIdx, juce::MidiMessage::noteOn (midiChan, midiNote, static_cast<juce::uint8> (velToSend)),
+                     midiOut, sampleOffset);
+        previewSynth.triggerDrum (trackSnap.role, step.articulation, velToSend, trackSnap.artist);
+        activeNotes.push_back ({ midiNote, midiChan, durSamples, trackIdx });
+    };
 
     if (ratchets > 1)
     {
@@ -685,23 +721,20 @@ void DrumForgeAudioProcessor::triggerStepEventsForTrack (int trackIdx, int stepI
 
             if (delaySamp < 1.0)
             {
-                sendMidiOut (trackIdx, juce::MidiMessage::noteOn (midiChan, midiNote, static_cast<juce::uint8> (subVel)),
-                             midiOut, sampleOffset);
-                previewSynth.triggerDrum (trackSnap.role, step.articulation, subVel, trackSnap.artist);
-                activeNotes.push_back ({ midiNote, midiChan, subGateSamples, trackIdx });
+                fireNoteNow (subVel, subGateSamples);
             }
             else
             {
                 pendingSubTriggers.push_back ({
                     midiNote, midiChan, subVel, delaySamp, subGateSamples,
-                    trackIdx, trackSnap.role, step.articulation, trackSnap.artist
+                    trackIdx, trackSnap.role, step.articulation, trackSnap.artist, sendVolcaCC
                 });
             }
         }
     }
     else if (step.flam)
     {
-        // Authentic Drummer Flam: Grace note first (55% vel), followed 22ms later by main hit (100% vel)
+        // Authentic Drummer Flam: Grace note first (54% vel), followed 22ms later by main hit (100% vel)
         const int graceVel = juce::jlimit (18, 100, static_cast<int> (finalVel * 0.54f));
         const double flamGapSamples = 0.022 * currentSampleRate;
         const double graceDur = juce::jmax (64.0, flamGapSamples * 0.80);
@@ -709,23 +742,20 @@ void DrumForgeAudioProcessor::triggerStepEventsForTrack (int trackIdx, int stepI
         // 1. Grace note at nudgeSamples
         if (nudgeSamples < 1.0)
         {
-            sendMidiOut (trackIdx, juce::MidiMessage::noteOn (midiChan, midiNote, static_cast<juce::uint8> (graceVel)),
-                         midiOut, sampleOffset);
-            previewSynth.triggerDrum (trackSnap.role, step.articulation, graceVel, trackSnap.artist);
-            activeNotes.push_back ({ midiNote, midiChan, graceDur, trackIdx });
+            fireNoteNow (graceVel, graceDur);
         }
         else
         {
             pendingSubTriggers.push_back ({
                 midiNote, midiChan, graceVel, nudgeSamples, graceDur,
-                trackIdx, trackSnap.role, step.articulation, trackSnap.artist
+                trackIdx, trackSnap.role, step.articulation, trackSnap.artist, sendVolcaCC
             });
         }
 
         // 2. Main hit at nudgeSamples + flamGapSamples
         pendingSubTriggers.push_back ({
             midiNote, midiChan, finalVel, nudgeSamples + flamGapSamples, noteLenSamples,
-            trackIdx, trackSnap.role, step.articulation, trackSnap.artist
+            trackIdx, trackSnap.role, step.articulation, trackSnap.artist, sendVolcaCC
         });
     }
     else
@@ -733,16 +763,13 @@ void DrumForgeAudioProcessor::triggerStepEventsForTrack (int trackIdx, int stepI
         // Standard Single Drum Hit (with optional artist pocket micro-delay)
         if (nudgeSamples < 1.0)
         {
-            sendMidiOut (trackIdx, juce::MidiMessage::noteOn (midiChan, midiNote, static_cast<juce::uint8> (finalVel)),
-                         midiOut, sampleOffset);
-            previewSynth.triggerDrum (trackSnap.role, step.articulation, finalVel, trackSnap.artist);
-            activeNotes.push_back ({ midiNote, midiChan, noteLenSamples, trackIdx });
+            fireNoteNow (finalVel, noteLenSamples);
         }
         else
         {
             pendingSubTriggers.push_back ({
                 midiNote, midiChan, finalVel, nudgeSamples, noteLenSamples,
-                trackIdx, trackSnap.role, step.articulation, trackSnap.artist
+                trackIdx, trackSnap.role, step.articulation, trackSnap.artist, sendVolcaCC
             });
         }
     }
@@ -863,6 +890,9 @@ void DrumForgeAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, ju
                     }
                 }
 
+                if (sub.sendVolcaLevelCC)
+                    sendMidiOut (sub.trackIndex, juce::MidiMessage::controllerEvent (sub.channel, 7, sub.velocity), midiMessages, s);
+
                 sendMidiOut (sub.trackIndex,
                              juce::MidiMessage::noteOn (sub.channel, sub.midiNote, static_cast<juce::uint8> (sub.velocity)),
                              midiMessages, s);
@@ -971,12 +1001,12 @@ juce::File DrumForgeAudioProcessor::exportKitToTempMidiFile (int singleTrackOnly
         if (trk.muted && singleTrackOnly < 0)
             continue;
 
-        const int midiChan      = juce::jlimit (1, 16, trk.midiChannel);
         const double tempoMult  = DrumForge::getTempoRatioMultiplier (trk.tempoRatioIdx);
         const double stepTicks  = (ticksPerQuarter * 0.25) / tempoMult;
         const double swingPct   = static_cast<double> (trk.swing) * 0.01 * 0.42;
         const double humanNorm  = static_cast<double> (trk.humanize) * 0.01;
         const int laneStepLen   = juce::jmax (4, trk.numSteps);
+        const bool sendVolcaCC  = DrumForge::isVolcaMultiChannelMode (snap.drumMapMode);
 
         for (int gStep = 0; gStep < totalSteps16; ++gStep)
         {
@@ -990,6 +1020,9 @@ juce::File DrumForgeAudioProcessor::exportKitToTempMidiFile (int singleTrackOnly
             if (!step.active)
                 continue;
 
+            const int midiChan = DrumForge::computeDrumMidiChannel (trk.role, step.articulation,
+                                                                    trk.baseMidiNote, trk.midiChannel,
+                                                                    snap.drumMapMode);
             const int midiNote = DrumForge::computeDrumMidiNote (trk.role, step.articulation,
                                                                  trk.baseMidiNote, snap.drumMapMode);
 
@@ -1002,6 +1035,14 @@ juce::File DrumForgeAudioProcessor::exportKitToTempMidiFile (int singleTrackOnly
             const int finalVel = juce::jlimit (1, 127, baseVel + (step.accent ? 8 : 0));
             const int ratchets = juce::jlimit (1, 4, step.ratchet);
 
+            auto addMidiHit = [&] (int velVal, double tOn, double tOff)
+            {
+                if (sendVolcaCC)
+                    seq.addEvent (juce::MidiMessage::controllerEvent (midiChan, 7, velVal), juce::jmax (0.0, tOn - 1.0));
+                seq.addEvent (juce::MidiMessage::noteOn (midiChan, midiNote, static_cast<juce::uint8> (velVal)), tOn);
+                seq.addEvent (juce::MidiMessage::noteOff (midiChan, midiNote), tOff);
+            };
+
             if (ratchets > 1)
             {
                 const double subLen = stepTicks / static_cast<double> (ratchets);
@@ -1011,8 +1052,7 @@ juce::File DrumForgeAudioProcessor::exportKitToTempMidiFile (int singleTrackOnly
                     const double tOff = tOn + subLen * 0.62;
                     const float rollScale = (r == 0) ? 1.0f : (0.74f + 0.08f * static_cast<float> (r));
                     const int subVel = juce::jlimit (1, 127, static_cast<int> (std::round (static_cast<float> (finalVel) * rollScale)));
-                    seq.addEvent (juce::MidiMessage::noteOn (midiChan, midiNote, static_cast<juce::uint8> (subVel)), tOn);
-                    seq.addEvent (juce::MidiMessage::noteOff (midiChan, midiNote), tOff);
+                    addMidiHit (subVel, tOn, tOff);
                 }
             }
             else if (step.flam)
@@ -1024,16 +1064,13 @@ juce::File DrumForgeAudioProcessor::exportKitToTempMidiFile (int singleTrackOnly
                 const double mainOn = graceOn + flamGapTicks * 0.5;
                 const double mainOff = mainOn + stepTicks * juce::jlimit (0.20, 0.85, static_cast<double> (step.gate));
 
-                seq.addEvent (juce::MidiMessage::noteOn (midiChan, midiNote, static_cast<juce::uint8> (graceVel)), graceOn);
-                seq.addEvent (juce::MidiMessage::noteOff (midiChan, midiNote), graceOff);
-                seq.addEvent (juce::MidiMessage::noteOn (midiChan, midiNote, static_cast<juce::uint8> (finalVel)), mainOn);
-                seq.addEvent (juce::MidiMessage::noteOff (midiChan, midiNote), mainOff);
+                addMidiHit (graceVel, graceOn, graceOff);
+                addMidiHit (finalVel, mainOn, mainOff);
             }
             else
             {
                 const double gateLen = stepTicks * juce::jlimit (0.20, 0.85, static_cast<double> (step.gate));
-                seq.addEvent (juce::MidiMessage::noteOn (midiChan, midiNote, static_cast<juce::uint8> (finalVel)), startTick);
-                seq.addEvent (juce::MidiMessage::noteOff (midiChan, midiNote), startTick + gateLen);
+                addMidiHit (finalVel, startTick, startTick + gateLen);
             }
         }
     }
@@ -1050,10 +1087,11 @@ juce::File DrumForgeAudioProcessor::exportKitToTempMidiFile (int singleTrackOnly
         masterIdx = juce::jlimit (0, 7, static_cast<int> (pMaster->load()));
     const juce::String artistTag = DrumForge::getArtistName (static_cast<DrumForge::ArtistStyle> (masterIdx))
                                        .upToFirstOccurrenceOf (" ", false, false);
+    const juce::String mapSuffix = DrumForge::isVolcaMapMode (snap.drumMapMode) ? "_Volca2" : "";
 
     const juce::String fileName = (singleTrackOnly >= 0)
-        ? ("DrumForge_" + artistTag + "_Lane" + juce::String (singleTrackOnly + 1) + ".mid")
-        : ("DrumForge_" + artistTag + "_FullKit_8Bars.mid");
+        ? ("DrumForge_" + artistTag + mapSuffix + "_Lane" + juce::String (singleTrackOnly + 1) + ".mid")
+        : ("DrumForge_" + artistTag + mapSuffix + "_FullKit_8Bars.mid");
 
     juce::File tempFile = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile (fileName);
     tempFile.deleteFile();
@@ -1098,6 +1136,25 @@ void DrumForgeAudioProcessor::setTrackTargetHardwareMidi (int trackIdx, const ju
     {
         ensureHardwareMidiOutOpen (devName);
     }
+}
+
+void DrumForgeAudioProcessor::setAllTracksTargetHardwareMidi (const juce::String& devName)
+{
+    for (int t = 0; t < DrumForge::kNumTracks; ++t)
+        setTrackTargetHardwareMidi (t, devName);
+}
+
+bool DrumForgeAudioProcessor::autoRouteVolcaUsbIfDetected()
+{
+    for (const auto& dev : juce::MidiOutput::getAvailableDevices())
+    {
+        if (dev.name.containsIgnoreCase ("volca"))
+        {
+            setAllTracksTargetHardwareMidi (dev.name);
+            return true;
+        }
+    }
+    return false;
 }
 
 void DrumForgeAudioProcessor::ensureHardwareMidiOutOpen (const juce::String& deviceName)

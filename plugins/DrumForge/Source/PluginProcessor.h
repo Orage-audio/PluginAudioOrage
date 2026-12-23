@@ -79,6 +79,8 @@ public:
     juce::StringArray getAvailableHardwareMidiOuts() const;
     juce::String getTrackTargetHardwareMidi (int trackIdx) const;
     void setTrackTargetHardwareMidi (int trackIdx, const juce::String& devName);
+    void setAllTracksTargetHardwareMidi (const juce::String& devName);
+    bool autoRouteVolcaUsbIfDetected();
     void ensureHardwareMidiOutOpen (const juce::String& deviceName);
     void syncAllTracksToHardware();
 
@@ -168,6 +170,7 @@ private:
         DrumForge::DrumRole role = DrumForge::DrumRole::KickSub;
         int articulation = 0;
         DrumForge::ArtistStyle artist = DrumForge::ArtistStyle::Masego;
+        bool sendVolcaLevelCC = false;
     };
     std::vector<PendingSubTrigger> pendingSubTriggers;
 
@@ -183,6 +186,7 @@ private:
     std::atomic<int> trackPlaySteps[DrumForge::kNumTracks] = { { 0 }, { 0 }, { 0 }, { 0 } };
     std::atomic<int> currentTransportBar { 0 };
     std::atomic<int> lastTriggeredNote { 36 };
+    std::atomic<int> lastTriggeredChannel { 1 };
     std::atomic<int> lastTriggeredRole { 0 };
     std::atomic<int> lastTriggeredArtic { 0 };
     std::atomic<bool> transportRunning { false };

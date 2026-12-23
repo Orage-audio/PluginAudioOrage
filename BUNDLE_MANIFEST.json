@@ -1,7 +1,7 @@
 {
   "bundleName": "Orage Audio Studio Bundle",
-  "bundleVersion": "2.3.0",
-  "lastUpdated": "2026-12-21",
+  "bundleVersion": "2.3.1",
+  "lastUpdated": "2026-12-23",
   "lastUpdatedBy": "Daniele",
   "repoUrl": "https://github.com/Orage-audio/PluginAudioOrage",
   "siteUrl": "https://orage-audio.github.io/PluginAudioOrage/",
@@ -122,21 +122,22 @@
       "folder": "plugins/DrumForge",
       "productName": "DrumForge",
       "displayName": "DrumForge",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "author": "Daniele",
       "category": "Drum Generator",
       "shortRole": "DRUM GEN",
-      "tagline": "Generatore di batterie organiche a 4 corsie su frasi da 8 battute",
-      "description": "Generatore ritmico MIDI a 4 corsie indipendenti (Kick/Sub, Snare/Rim, Hats/Cymbal, Perc/Foley) con motore evolutivo a 8 battute (128 step), 8 stili ispirati a grandi producer (Masego, FKJ, Bonobo, Kiasmos, Fisher, Burial, Classic 909, UK Garage), ghost notes, flam, ratchet, micro-timing pocket e mapping immediato per Ableton Drum Rack 16-Pad o GM.",
+      "tagline": "Generatore di batterie organiche a 4 corsie su 8 battute, con uscita diretta per drum sampler hardware a 10 parti",
+      "description": "Generatore ritmico MIDI a 4 corsie indipendenti (Kick/Sub, Snare/Rim, Hats/Cymbal, Perc/Foley) con motore evolutivo a 8 battute (128 step), 8 stili ispirati a grandi producer (Masego, FKJ, Bonobo, Kiasmos, Fisher, Burial, Classic 909, UK Garage), ghost notes, flam, ratchet, micro-timing pocket e 5 mappe MIDI: Ableton Drum Rack 16-Pad, General MIDI, 4-Pad diretto e doppia modalita per campionatore hardware a 10 parti (Multi-Canale 1-10 con conversione automatica Velocity -> CC 7 Level e Choke Group Hi-Hat su Parti 9-10, oppure Single-Channel su note 48-57 con auto-routing USB).",
       "vst3Name": "DrumForge.vst3",
       "exeName": "DrumForge.exe",
       "previewImage": "drumforge_preview.png",
       "highlights": [
-        "4 corsie indipendenti su 8 battute evolutive con fill",
-        "8 stili ritmici (Masego, FKJ, Bonobo, Kiasmos, Burial...)",
-        "Mapping nativo Ableton Drum Rack 16-Pad + synth preview interno"
+        "4 corsie indipendenti su 8 battute evolutive con ghost notes, flam, ratchet e fill automatici",
+        "8 stili ritmici (Masego, FKJ, Bonobo, Kiasmos, Fisher, Burial, Classic 909, UK Garage)",
+        "5 mappe MIDI: Ableton 16-Pad, GM, 4-Pad e Sampler Hardware 10-Part (Multi-Ch 1-10 con CC 7 Level + Choke 9/10 e Single-Ch 48-57)",
+        "Synth batteria preview interno a 12 voci, uscita MIDI USB diretta per corsia e Drag & Drop MIDI 8 battute"
       ],
-      "lastUpdated": "2026-12-21"
+      "lastUpdated": "2026-12-23"
     },
     {
       "id": "levelguard",

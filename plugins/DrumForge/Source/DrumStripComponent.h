@@ -219,12 +219,40 @@ public:
         outputBox.onChange = [this]()
         {
             const int id = outputBox.getSelectedId();
+            juce::String selectedTarget = "DAW Only";
             if (id == 1)
-                processor.setTrackTargetHardwareMidi (trackIndex, "DAW Only");
+                selectedTarget = "DAW Only";
             else if (id == 2)
-                processor.setTrackTargetHardwareMidi (trackIndex, "All USB Synths");
+                selectedTarget = "All USB Synths";
             else if (id >= 3)
-                processor.setTrackTargetHardwareMidi (trackIndex, outputBox.getText());
+                selectedTarget = outputBox.getText();
+
+            processor.setTrackTargetHardwareMidi (trackIndex, selectedTarget);
+
+            // Convenience for Korg Volca Sample 2 (via USB or MIDI-DIN):
+            // When routing Lane 1 to a hardware MIDI port while in Volca mode (or selecting a "volca" device),
+            // automatically route any other lanes still on "DAW Only" so the full 4-lane kit plays immediately!
+            const auto mapMode = (processor.apvts.getRawParameterValue ("drumMapMode") != nullptr)
+                ? static_cast<DrumForge::DrumMapMode> (
+                      juce::jlimit (0, static_cast<int> (DrumForge::DrumMapMode::Count) - 1,
+                                    static_cast<int> (processor.apvts.getRawParameterValue ("drumMapMode")->load())))
+                : DrumForge::DrumMapMode::AbletonDrumRack;
+
+            if (trackIndex == 0 && selectedTarget != "DAW Only"
+                && (DrumForge::isVolcaMapMode (mapMode) || selectedTarget.containsIgnoreCase ("volca")))
+            {
+                bool routedOthers = false;
+                for (int t = 1; t < DrumForge::kNumTracks; ++t)
+                {
+                    if (processor.getTrackTargetHardwareMidi (t) == "DAW Only")
+                    {
+                        processor.setTrackTargetHardwareMidi (t, selectedTarget);
+                        routedOthers = true;
+                    }
+                }
+                if (routedOthers && onOutputDevicesChanged)
+                    onOutputDevicesChanged();
+            }
         };
         addAndMakeVisible (outputBox);
         updateOutputDeviceList();
@@ -258,10 +286,22 @@ public:
         stepsAttach      = std::make_unique<ComboBoxAttachment> (processor.apvts, prefix + "numSteps",    stepsBox);
         muteAttach       = std::make_unique<ButtonAttachment>   (processor.apvts, prefix + "muted",       muteBtn);
 
-        // Display MIDI Note name (e.g. "C1:36") in the MIDI NOTE knob badge!
-        baseNoteSlider.textFromValueFunction = [](double val)
+        // Display MIDI Note name (e.g. "C1:36") or Volca Sample 2 Part ("Part 1") in the knob badge!
+        baseNoteSlider.textFromValueFunction = [this](double val)
         {
             const int n = static_cast<int> (std::round (val));
+            const auto mapMode = (processor.apvts.getRawParameterValue ("drumMapMode") != nullptr)
+                ? static_cast<DrumForge::DrumMapMode> (
+                      juce::jlimit (0, static_cast<int> (DrumForge::DrumMapMode::Count) - 1,
+                                    static_cast<int> (processor.apvts.getRawParameterValue ("drumMapMode")->load())))
+                : DrumForge::DrumMapMode::AbletonDrumRack;
+
+            if (DrumForge::isVolcaMapMode (mapMode))
+            {
+                const auto role = processor.getTrack (trackIndex).role;
+                const int part = DrumForge::computeVolcaPartNumber (role, 0, n);
+                return "Part " + juce::String (part);
+            }
             return DrumForge::getMidiNoteName (n) + ":" + juce::String (n);
         };
         tempoRatioSlider.textFromValueFunction = [](double val)
@@ -291,6 +331,7 @@ public:
 
     std::function<void()> onExpandToggled;
     std::function<void(int)> onRequestDragLaneMidi;
+    std::function<void()> onOutputDevicesChanged;
 
     int getStripHeight() const noexcept { return isExpanded ? 216 : 128; }
 
@@ -443,7 +484,18 @@ public:
         g.setColour (juce::Colour (0xFF000000).withAlpha (0.45f));
         g.drawRoundedRectangle (knobBay, 5.0f, 1.0f);
 
-        const char* knobTitles[] = { "COMPLEXITY", "SWING", "HUMAN", "MIDI NOTE", "MIDI CH", "RATIO" };
+        const auto curMapMode = (processor.apvts.getRawParameterValue ("drumMapMode") != nullptr)
+            ? static_cast<DrumForge::DrumMapMode> (
+                  juce::jlimit (0, static_cast<int> (DrumForge::DrumMapMode::Count) - 1,
+                                static_cast<int> (processor.apvts.getRawParameterValue ("drumMapMode")->load())))
+            : DrumForge::DrumMapMode::AbletonDrumRack;
+        const bool isVolca = DrumForge::isVolcaMapMode (curMapMode);
+
+        const char* knobTitles[] = {
+            "COMPLEXITY", "SWING", "HUMAN",
+            isVolca ? "VOLCA PART" : "MIDI NOTE",
+            "MIDI CH", "RATIO"
+        };
         g.setColour (TEXT_DARK);
         int tkx = 16;
         for (int i = 0; i < 6; ++i)
@@ -808,7 +860,9 @@ private:
         const int nSteps      = juce::jlimit (4, 32, getNumSteps());
 
         const auto mapMode = (processor.apvts.getRawParameterValue ("drumMapMode") != nullptr)
-            ? static_cast<DrumForge::DrumMapMode> (juce::jlimit (0, 2, static_cast<int> (processor.apvts.getRawParameterValue ("drumMapMode")->load())))
+            ? static_cast<DrumForge::DrumMapMode> (
+                  juce::jlimit (0, static_cast<int> (DrumForge::DrumMapMode::Count) - 1,
+                                static_cast<int> (processor.apvts.getRawParameterValue ("drumMapMode")->load())))
             : DrumForge::DrumMapMode::AbletonDrumRack;
 
         const juce::String pfx = "t" + juce::String (trackIndex) + "_";
@@ -847,10 +901,24 @@ private:
                 g.setColour (juce::Colours::white.withAlpha (0.60f));
                 g.drawHorizontalLine (static_cast<int> (innerPill.getY() + 0.5f), innerPill.getX() + 2.0f, innerPill.getRight() - 2.0f);
 
-                // Articulation Badge + Note Name
+                // Articulation Badge + Note Name (or Korg Volca Sample 2 Part 1..10!)
                 const juce::String artBadge = DrumForge::getArticulationBadge (track.role, step.articulation);
                 const int midiNote = DrumForge::computeDrumMidiNote (track.role, step.articulation, laneBaseNote, mapMode);
-                const juce::String noteStr = DrumForge::getMidiNoteName (midiNote);
+                juce::String noteStr;
+                if (DrumForge::isVolcaMultiChannelMode (mapMode))
+                {
+                    const int part = DrumForge::computeVolcaPartNumber (track.role, step.articulation, laneBaseNote);
+                    noteStr = "P" + juce::String (part);
+                }
+                else if (mapMode == DrumForge::DrumMapMode::VolcaSample2Single)
+                {
+                    const int part = DrumForge::computeVolcaPartNumber (track.role, step.articulation, laneBaseNote);
+                    noteStr = (nSteps > 16) ? ("P" + juce::String (part)) : ("P" + juce::String (part) + ":" + juce::String (midiNote));
+                }
+                else
+                {
+                    noteStr = DrumForge::getMidiNoteName (midiNote);
+                }
 
                 g.setColour (TEXT_DARK);
                 const float badgeFontSz = (nSteps > 16) ? 7.8f : 10.0f;

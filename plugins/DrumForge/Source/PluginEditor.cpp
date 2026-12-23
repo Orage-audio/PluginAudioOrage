@@ -23,13 +23,15 @@ DrumForgeAudioProcessorEditor::DrumForgeAudioProcessorEditor (DrumForgeAudioProc
     addAndMakeVisible (masterArtistBox);
 
     const juce::StringArray mapModes {
-        "Ableton Drum Rack (C1..D#2)",
-        "General MIDI (GM Kit)",
-        "4-Pad Direct (Lane Note)"
+        "Ableton Drum Rack",
+        "General MIDI Kit",
+        "4-Pad Direct Note",
+        "Volca Sample 2 (Multi)",
+        "Volca Sample 2 (Single)"
     };
     drumMapBox.addItemList (mapModes, 1);
     drumMapBox.setLookAndFeel (&customLookAndFeel);
-    drumMapBox.setTooltip ("MIDI Note Mapping: Ableton 16-Pad Drum Rack (C1..D#2), General MIDI Kit, or 4-Pad Direct");
+    drumMapBox.setTooltip ("MIDI Drum Map: Ableton 16-Pad, General MIDI, 4-Pad Direct, Korg Volca Sample 2 Multi-Ch (Ch 1..10 + CC7 Velocity) or Single-Ch (Notes 48..57)");
     addAndMakeVisible (drumMapBox);
 
     // 2. Global Header Action Buttons
@@ -107,8 +109,19 @@ DrumForgeAudioProcessorEditor::DrumForgeAudioProcessorEditor (DrumForgeAudioProc
     drumMapBox.onChange = [this]()
     {
         audioProcessor.updatePlaybackSnapshot();
+        const int modeIdx = drumMapBox.getSelectedId() - 1;
+        if (modeIdx == static_cast<int> (DrumForge::DrumMapMode::VolcaSample2Multi)
+            || modeIdx == static_cast<int> (DrumForge::DrumMapMode::VolcaSample2Single))
+        {
+            if (audioProcessor.autoRouteVolcaUsbIfDetected())
+            {
+                for (auto& s : strips)
+                    if (s != nullptr) s->updateOutputDeviceList();
+            }
+        }
         for (auto& s : strips)
             if (s != nullptr) s->repaint();
+        repaint();
     };
 
     // 4. The 4 Dedicated Horizontal Drum Sequence Lanes
@@ -138,6 +151,12 @@ DrumForgeAudioProcessorEditor::DrumForgeAudioProcessorEditor (DrumForgeAudioProc
                 files.add (tempFile.getFullPathName());
                 performExternalDragDropOfFiles (files, true);
             }
+        };
+
+        strips[static_cast<size_t>(i)]->onOutputDevicesChanged = [this]()
+        {
+            for (auto& s : strips)
+                if (s != nullptr) s->updateOutputDeviceList();
         };
 
         addAndMakeVisible (*strips[static_cast<size_t>(i)]);
@@ -246,7 +265,7 @@ void DrumForgeAudioProcessorEditor::paint (juce::Graphics& g)
         masterIdx = juce::jlimit (0, 7, static_cast<int> (pMaster->load()));
     const auto activeStyle = static_cast<DrumForge::ArtistStyle> (masterIdx);
 
-    juce::String status = "DaMA DrumForge v1.0 | Bar " + juce::String (curBar) + "/8 | "
+    juce::String status = "Orage DrumForge v1.1 | Bar " + juce::String (curBar) + "/8 | "
                         + juce::String (bpm, 1) + " BPM (" + (isPlaying ? "RUNNING" : "STOPPED") + ") | "
                         + DrumForge::getArtistDescription (activeStyle);
 
@@ -272,20 +291,20 @@ void DrumForgeAudioProcessorEditor::resized()
     const int headH = 23;
 
     int x = 172;
-    masterArtistBox.setBounds (x, headY, 166, headH);
-    x += 171;
+    masterArtistBox.setBounds (x, headY, 164, headH);
+    x += 169;
 
-    drumMapBox.setBounds (x, headY, 148, headH);
-    x += 154;
+    drumMapBox.setBounds (x, headY, 168, headH);
+    x += 173;
 
     fullKitGenBtn.setBounds (x, headY, 116, headH);
     x += 121;
 
-    fillBtn.setBounds (x, headY, 92, headH);
-    x += 97;
+    fillBtn.setBounds (x, headY, 90, headH);
+    x += 95;
 
-    evolve8BarBtn.setBounds (x, headY, 100, headH);
-    x += 105;
+    evolve8BarBtn.setBounds (x, headY, 98, headH);
+    x += 103;
 
     runBtn.setBounds (x, headY, 76, headH);
     x += 81;

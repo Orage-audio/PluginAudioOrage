@@ -44,11 +44,23 @@ enum class DrumRole : int
 //==============================================================================
 enum class DrumMapMode : int
 {
-    AbletonDrumRack = 0, // Maps all articulations into Ableton's 16 visible pads C1 (36) .. D#2 (51)
-    GeneralMidi     = 1, // Standard GM Drum Map (36..75)
-    Focused4Pad     = 2, // Each lane triggers strictly its own Base MIDI Note knob (e.g. 36, 38, 42, 46)
+    AbletonDrumRack    = 0, // Maps all articulations into Ableton's 16 visible pads C1 (36) .. D#2 (51)
+    GeneralMidi        = 1, // Standard GM Drum Map (36..76)
+    Focused4Pad        = 2, // Each lane triggers strictly its own Base MIDI Note knob (e.g. 36, 38, 42, 47)
+    VolcaSample2Multi  = 3, // Korg Volca Sample 2 Multi-Ch (Factory Default: Ch 1..10 = Part 1..10 + CC7 Level Velocity)
+    VolcaSample2Single = 4, // Korg Volca Sample 2 Single-Ch Mode (Notes 48..57 = Part 1..10 on selected MIDI Ch)
     Count
 };
+
+inline bool isVolcaMapMode (DrumMapMode mode) noexcept
+{
+    return mode == DrumMapMode::VolcaSample2Multi || mode == DrumMapMode::VolcaSample2Single;
+}
+
+inline bool isVolcaMultiChannelMode (DrumMapMode mode) noexcept
+{
+    return mode == DrumMapMode::VolcaSample2Multi;
+}
 
 //==============================================================================
 // Articulation Index (0..3) per Role
@@ -148,6 +160,61 @@ inline int getDefaultBaseMidiNoteForRole (DrumRole role)
     }
 }
 
+//==============================================================================
+// Korg Volca Sample 2 Part Mapping (1..10)
+// Exploits Volca Sample 2's native Hardware Choke Group on Part 9 (Closed Hat) & Part 10 (Open Hat)
+//==============================================================================
+inline int computeVolcaPartNumber (DrumRole role, int articulation, int laneBaseNote)
+{
+    articulation = juce::jlimit (0, 3, articulation);
+    laneBaseNote = juce::jlimit (12, 108, laneBaseNote);
+
+    const int defaultRoot = getDefaultBaseMidiNoteForRole (role);
+    const int userOffset  = laneBaseNote - defaultRoot;
+
+    int basePart = 1;
+    switch (role)
+    {
+        case DrumRole::KickSub:
+            // All Kick articulations -> Part 1 (Velocity/Accent/Ghost controlled via CC 7 Level!)
+            basePart = 1;
+            break;
+
+        case DrumRole::SnareRim:
+            if (articulation == 0)      basePart = 2; // Main Snare  -> Part 2
+            else if (articulation == 2) basePart = 3; // Hand Clap   -> Part 3
+            else if (articulation == 1) basePart = 4; // Rimshot     -> Part 4
+            else                        basePart = 2; // Ghost Snare -> Part 2 (soft via CC 7)
+            break;
+
+        case DrumRole::HatsCymbal:
+            if (articulation == 0)      basePart = 9;  // Closed Hat -> Part 9 (Hardware Choke Group!)
+            else if (articulation == 1) basePart = 10; // Open Hat   -> Part 10 (Hardware Choke Group!)
+            else if (articulation == 2) basePart = 9;  // Pedal Hat  -> Part 9 (chokes Part 10!)
+            else                        basePart = 8;  // Ride / Cymbal -> Part 8
+            break;
+
+        case DrumRole::PercFoley:
+        default:
+            if (articulation == 0)      basePart = 5; // Shaker / Tamb    -> Part 5
+            else if (articulation == 1) basePart = 6; // Woodblock / Clave -> Part 6
+            else if (articulation == 2) basePart = 7; // Low/Mid Tom/Conga -> Part 7
+            else                        basePart = 8; // Foley / Click/FX  -> Part 8
+            break;
+    }
+
+    return juce::jlimit (1, 10, basePart + userOffset);
+}
+
+inline int computeDrumMidiChannel (DrumRole role, int articulation, int laneBaseNote,
+                                   int laneMidiChannel, DrumMapMode mapMode)
+{
+    if (mapMode == DrumMapMode::VolcaSample2Multi)
+        return computeVolcaPartNumber (role, articulation, laneBaseNote); // Ch 1..10 = Part 1..10
+
+    return juce::jlimit (1, 16, laneMidiChannel);
+}
+
 inline int computeDrumMidiNote (DrumRole role, int articulation, int laneBaseNote, DrumMapMode mapMode)
 {
     articulation = juce::jlimit (0, 3, articulation);
@@ -155,6 +222,14 @@ inline int computeDrumMidiNote (DrumRole role, int articulation, int laneBaseNot
 
     if (mapMode == DrumMapMode::Focused4Pad)
         return laneBaseNote;
+
+    if (isVolcaMapMode (mapMode))
+    {
+        // Official Korg Volca Sample 2 Single-Channel Note Map: Note 48 (C3) .. 57 (A3) = Part 1..10
+        // In Multi-Channel Mode any note triggers the part on Ch 1..10, so 48..57 stays clean & consistent.
+        const int part = computeVolcaPartNumber (role, articulation, laneBaseNote);
+        return 48 + (part - 1);
+    }
 
     // Offset relative to default role root so user's MIDI NOTE knob transposes the lane intelligently
     const int defaultRoot = getDefaultBaseMidiNoteForRole (role);
